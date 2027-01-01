@@ -107,9 +107,8 @@ export function FormatLab() {
           aria-labelledby={`format-tab-${tab.id}`}
           hidden={active !== tab.id}
           className="format-lab__panel"
-          tabIndex={0}
         >
-          <pre aria-label={`${tab.label} 示例`}>
+          <pre aria-label={`${tab.label} 示例`} tabIndex={0}>
             <code dangerouslySetInnerHTML={{ __html: highlightCode(tab.code, tab.lang) }} />
           </pre>
           <div className="format-lab__note">

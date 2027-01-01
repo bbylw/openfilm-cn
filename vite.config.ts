@@ -29,9 +29,42 @@ function spaFallback(): Plugin {
   };
 }
 
+/** Preload the two display faces that paint the first screen (hero title + latin italic). */
+function fontPreload(): Plugin {
+  let base = "/";
+  const critical = [
+    /openfilm-serif-sc-900-[\w-]+\.woff2$/,
+    /instrument-serif-latin-400-italic-[\w-]+\.woff2$/,
+  ];
+  return {
+    name: "openfilm-font-preload",
+    apply: "build",
+    enforce: "post",
+    configResolved(config) {
+      base = config.base.endsWith("/") ? config.base : `${config.base}/`;
+    },
+    writeBundle(options, bundle) {
+      const outDir = options.dir ?? resolve("dist");
+      const indexFile = resolve(outDir, "index.html");
+      const html = readFileSync(indexFile, "utf8");
+      const fonts = Object.keys(bundle).filter((fileName) =>
+        critical.some((pattern) => pattern.test(fileName)),
+      );
+      if (fonts.length === 0) return;
+      const links = fonts
+        .map(
+          (fileName) =>
+            `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}${fileName}" />`,
+        )
+        .join("\n    ");
+      writeFileSync(indexFile, html.replace("</head>", `    ${links}\n  </head>`));
+    },
+  };
+}
+
 export default defineConfig({
   base: process.env.PAGES_BASE || "/",
-  plugins: [react(), spaFallback()],
+  plugins: [react(), fontPreload(), spaFallback()],
   build: {
     target: "es2022",
     cssMinify: "lightningcss",
@@ -60,6 +93,7 @@ export default defineConfig({
       "node_modules/**",
       "dist/**",
       "public/**",
+      "scripts/**",
       "src/content/**",
       "src/data/plugins.json",
     ],

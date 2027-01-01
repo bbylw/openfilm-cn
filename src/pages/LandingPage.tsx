@@ -647,7 +647,7 @@ export function LandingPage() {
               <div className="contact__grid">
                 <figure>
                   <img
-                    src={withBase("/media/studio-frame-title.jpg")}
+                    src={withBase("/media/studio-frame-title.webp")}
                     width={1280}
                     height={720}
                     loading="lazy"
@@ -660,7 +660,7 @@ export function LandingPage() {
                 </figure>
                 <figure>
                   <img
-                    src={withBase("/media/studio-frame-select.jpg")}
+                    src={withBase("/media/studio-frame-select.webp")}
                     width={1280}
                     height={720}
                     loading="lazy"

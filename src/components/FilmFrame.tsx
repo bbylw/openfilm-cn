@@ -128,7 +128,7 @@ function drawOpenScene(ctx: CanvasRenderingContext2D, t: number) {
   // Tiny mono slate line on canvas
   ctx.save();
   ctx.fillStyle = "rgba(20,18,16,0.62)";
-  ctx.font = '500 17px "JetBrains Mono", monospace';
+  ctx.font = '500 17px "JetBrains Mono Variable", monospace';
   ctx.fillText("FIRST FILM / TAKE 03 / 24 FPS", 96, 100);
   ctx.restore();
 
@@ -474,7 +474,7 @@ function drawEndScene(ctx: CanvasRenderingContext2D, localT: number) {
   // Bottom rule
   ctx.fillStyle = "#141210";
   ctx.fillRect(96, 790, 1408, 2);
-  ctx.font = '500 17px "JetBrains Mono", monospace';
+  ctx.font = '500 17px "JetBrains Mono Variable", monospace';
   ctx.fillStyle = "rgba(20,18,16,0.78)";
   ctx.fillText("OPEN SOURCE AI VIDEO AGENT", 96, 824);
   ctx.textAlign = "right";
@@ -614,7 +614,11 @@ export function FilmFrame({
   const filter = grade && !compare ? gradeToCss(grade) : "none";
 
   return (
-    <div className={`film ${className}`.trim()} role="img" aria-label={label}>
+    <div
+      className={`film ${className}`.trim()}
+      role={interactive ? "group" : "img"}
+      aria-label={label}
+    >
       <div className="film__stage" style={{ filter }}>
         <canvas ref={canvasRef} className="film__canvas" aria-hidden="true" />
 

@@ -455,7 +455,11 @@ export function StudioDemo() {
                 ))}
               </div>
             </div>
-            <aside className="studio__side studio__side--board" aria-label="画布卡片详情">
+            <div
+              role="group"
+              className="studio__side studio__side--board"
+              aria-label="画布卡片详情"
+            >
               <div className="studio__panel-head">
                 <span className="studio__panel-eyebrow">ITEM / 当前条目</span>
                 <span className="studio__panel-count">
@@ -483,12 +487,12 @@ export function StudioDemo() {
               <p className="studio__side-note">
                 每张卡片都是普通文件。参考图、文案、声音与镜头并排摆开，准备好再按顺序放进时间线。
               </p>
-            </aside>
+            </div>
           </>
         ) : (
           <>
             {mode === "edit" && (
-              <aside className="studio__side studio__side--layers" aria-label="图层面板">
+              <div role="group" className="studio__side studio__side--layers" aria-label="图层面板">
                 <div className="studio__panel-head">
                   <span className="studio__panel-eyebrow">LAYERS / 图层</span>
                   <span className="studio__panel-count">{LAYERS.length}</span>
@@ -521,7 +525,7 @@ export function StudioDemo() {
                   })}
                 </div>
                 <p className="studio__side-note">点击画面里的文字或分镜，同样可以选中图层。</p>
-              </aside>
+              </div>
             )}
 
             <div className="studio__viewport">
@@ -558,7 +562,11 @@ export function StudioDemo() {
             </div>
 
             {mode === "edit" && (
-              <aside className="studio__side studio__side--inspector" aria-label="检查器">
+              <div
+                role="group"
+                className="studio__side studio__side--inspector"
+                aria-label="检查器"
+              >
                 <div className="studio__panel-head">
                   <span className="studio__panel-eyebrow">INSPECTOR / 检查器</span>
                   <span className="studio__panel-count">01</span>
@@ -731,11 +739,11 @@ export function StudioDemo() {
                   <i aria-hidden="true" />
                   已写入 film.html 的 overrides
                 </div>
-              </aside>
+              </div>
             )}
 
             {mode === "screening" && (
-              <aside className="studio__side studio__side--agent" aria-label="指着说">
+              <div role="group" className="studio__side studio__side--agent" aria-label="指着说">
                 <div className="studio__panel-head">
                   <span className="studio__panel-eyebrow">POINT &amp; SAY / 指着说</span>
                   <span className="studio__panel-count">AI</span>
@@ -775,11 +783,11 @@ export function StudioDemo() {
                     </div>
                   ))}
                 </div>
-              </aside>
+              </div>
             )}
 
             {mode === "color" && (
-              <aside className="studio__side studio__side--color" aria-label="调色面板">
+              <div role="group" className="studio__side studio__side--color" aria-label="调色面板">
                 <div className="studio__panel-head">
                   <span className="studio__panel-eyebrow">COLOR / 调色</span>
                   <button
@@ -936,7 +944,7 @@ export function StudioDemo() {
                     <span>支持相机 Log 素材与 .cube LUT。预览是什么样，导出就是什么样。</span>
                   </div>
                 </div>
-              </aside>
+              </div>
             )}
 
             <div className="studio__timeline">
@@ -964,18 +972,7 @@ export function StudioDemo() {
                   <span>V1</span>
                   <span>A1</span>
                 </div>
-                <div
-                  className="studio__scrub"
-                  role="slider"
-                  tabIndex={0}
-                  aria-label="时间线播放头"
-                  aria-valuemin={0}
-                  aria-valuemax={FILM_DURATION}
-                  aria-valuenow={Number(t.toFixed(2))}
-                  aria-valuetext={`${formatTimecode(t)}，${currentScene.label}`}
-                  onPointerDown={handleScrubPointer}
-                  onKeyDown={handleScrubKey}
-                >
+                <div className="studio__scrub" onPointerDown={handleScrubPointer}>
                   <div className="studio__ruler" aria-hidden="true">
                     {SCENES.map((scene) => (
                       <span
@@ -1038,9 +1035,16 @@ export function StudioDemo() {
                   <div
                     className="studio__playhead"
                     style={{ left: `${(t / FILM_DURATION) * 100}%` }}
-                    aria-hidden="true"
+                    role="slider"
+                    tabIndex={0}
+                    aria-label="时间线播放头"
+                    aria-valuemin={0}
+                    aria-valuemax={FILM_DURATION}
+                    aria-valuenow={Number(t.toFixed(2))}
+                    aria-valuetext={`${formatTimecode(t)}，${currentScene.label}`}
+                    onKeyDown={handleScrubKey}
                   >
-                    <i />
+                    <i aria-hidden="true" />
                   </div>
                 </div>
               </div>

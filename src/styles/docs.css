@@ -393,6 +393,7 @@
   font-weight: 500;
   font-size: 12.5px;
   color: var(--ivory);
+  text-wrap: balance;
   transition: color 0.2s var(--ease);
 }
 
@@ -568,8 +569,14 @@
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 2px;
+  outline: none;
   scrollbar-width: thin;
   scrollbar-color: rgba(245, 237, 223, 0.2) transparent;
+}
+
+.doc-table-wrap:focus-visible {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 1px var(--signal);
 }
 
 .doc-body table {

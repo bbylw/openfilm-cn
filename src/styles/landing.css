@@ -1613,7 +1613,7 @@
   font-family: var(--font-mono);
   font-size: 8.5px;
   letter-spacing: 0.08em;
-  color: var(--ivory-faint);
+  color: #a89b88;
 }
 
 .room__link {
@@ -1972,7 +1972,7 @@
 
 .art-cut__clip--ember {
   background: #d84a24;
-  color: #160d08;
+  color: #120a06;
 }
 
 .art-cut__clip--dark {
@@ -3043,7 +3043,7 @@
   color: var(--ivory-mute);
 }
 
-.credits__col h3 {
+.credits__col-title {
   margin-bottom: 14px;
   font-family: var(--font-mono);
   font-size: 9.5px;
@@ -3086,7 +3086,12 @@
   user-select: none;
 }
 
-.credits__word span {
+.credits__word::before {
+  content: "OpenFilm";
+}
+
+.credits__word::after {
+  content: ".";
   color: rgba(231, 168, 78, 0.34);
 }
 
@@ -3105,7 +3110,7 @@
 }
 
 .credits__build {
-  color: var(--ivory-faint);
+  color: var(--ivory-mute);
 }
 
 .credits__top-link {
@@ -3240,11 +3245,15 @@
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.1em;
-  opacity: 0.65;
+  color: #a89b88;
 }
 
 .studio__tab:hover {
   color: var(--ivory);
+}
+
+.studio__tab:hover .studio__tab-en {
+  color: #d6cab8;
 }
 
 .studio__tab.is-active {
@@ -3253,8 +3262,7 @@
 }
 
 .studio__tab.is-active .studio__tab-en {
-  color: var(--signal-deep);
-  opacity: 1;
+  color: #6b4314;
 }
 
 .studio__body {
@@ -4416,11 +4424,6 @@
   -webkit-user-select: none;
 }
 
-.studio__scrub:focus-visible {
-  outline: 2px solid var(--signal-bright);
-  outline-offset: 4px;
-}
-
 .studio__ruler {
   position: relative;
   height: 18px;
@@ -4501,13 +4504,13 @@
 .studio__clip.is-active {
   background: var(--signal);
   border-color: var(--signal-bright);
-  color: #fff6ed;
+  color: #1a1208;
 }
 
 .studio__clip-num {
   font-family: var(--font-mono);
   font-size: 8px;
-  color: var(--ivory-mute);
+  color: #b6a894;
 }
 
 .studio__clip-name {
@@ -4521,12 +4524,12 @@
 .studio__clip-dur {
   font-family: var(--font-mono);
   font-size: 8px;
-  color: var(--ivory-mute);
+  color: #b6a894;
 }
 
 .studio__clip.is-active .studio__clip-num,
 .studio__clip.is-active .studio__clip-dur {
-  color: #ffd9cb;
+  color: #4a3316;
 }
 
 .studio__track--audio {
@@ -4563,7 +4566,9 @@
   z-index: 3;
   width: 1px;
   background: var(--signal-bright);
-  pointer-events: none;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
 }
 
 .studio__playhead::before {
@@ -4575,6 +4580,22 @@
   height: 9px;
   background: var(--signal-bright);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Enlarged, invisible hit strip so the 1px line stays easy to grab and focus. */
+.studio__playhead::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -11px;
+  width: 23px;
+  border-radius: 2px;
+}
+
+.studio__playhead:focus-visible::after {
+  background: rgba(255, 196, 112, 0.16);
+  box-shadow: inset 0 0 0 1px var(--signal-bright);
 }
 
 .studio__playhead i {
@@ -5044,8 +5065,7 @@ button.film__layer {
 .format-lab__file {
   font-family: var(--font-mono);
   font-size: 9px;
-  color: var(--ivory-mute);
-  opacity: 0.8;
+  color: #b3a593;
 }
 
 .format__proof {
@@ -5260,6 +5280,11 @@ button.film__layer {
   color: var(--ink);
 }
 
+.poster--music .poster__kicker {
+  color: #3a2609;
+  opacity: 1;
+}
+
 .poster-music__type {
   display: flex;
   flex-direction: column;
@@ -5283,7 +5308,7 @@ button.film__layer {
   font-weight: 400;
   font-size: 1.15em;
   line-height: 0.9;
-  color: #f3ecdf;
+  color: #15100b;
   letter-spacing: 0;
 }
 
@@ -5361,7 +5386,7 @@ button.film__layer {
   left: 34%;
   background: var(--signal);
   border-color: var(--signal);
-  color: #fff5ec;
+  color: var(--ink);
 }
 
 .poster-explainer__ring--c {
@@ -7932,9 +7957,12 @@ button.film__layer {
   }
 }
 
-/* Canvas board: keep the script note fully legible above the audio card */
+/* Canvas board: clear the frame-code stamp above, then sit the cards in a stepped
+   left-right rhythm with the caption tucked into the empty lower-right corner. */
 .art-canvas__note--b {
-  top: 11%;
+  top: 16%;
+  right: 6%;
+  width: 35%;
 }
 
 .art-canvas__note--b p {
@@ -7943,8 +7971,19 @@ button.film__layer {
 
 .art-canvas__note--c {
   bottom: 7%;
-  left: 18%;
-  width: 43%;
+  left: 12%;
+  width: 42%;
+}
+
+.art-canvas__note--c em {
+  color: #b8a78f;
+}
+
+.art-canvas__hint {
+  right: 5.5%;
+  bottom: 5%;
+  left: auto;
+  transform: none;
 }
 
 @media (max-width: 520px) {

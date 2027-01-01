@@ -63,7 +63,7 @@ export function SiteFooter() {
 
           {COLUMNS.map((column) => (
             <div key={column.title} className="credits__col">
-              <h3>{column.title}</h3>
+              <p className="credits__col-title">{column.title}</p>
               <ul>
                 {column.links.map((link) =>
                   "to" in link ? (
@@ -83,12 +83,10 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="credits__word" aria-hidden="true">
-          OpenFilm<span>.</span>
-        </div>
+        <div className="credits__word" aria-hidden="true" />
 
         <div className="credits__bottom">
-          <span>© 2026 OpenFilm 贡献者 · MIT 许可证</span>
+          <span>© {new Date().getFullYear()} OpenFilm 贡献者 · MIT 许可证</span>
           <span className="credits__build">A FILM BY YOUR CODING AGENT · 24 FPS</span>
           <Link to="/#top" className="credits__top-link">
             回到开头

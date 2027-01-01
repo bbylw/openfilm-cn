@@ -8,6 +8,11 @@ import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { NotFound } from "./NotFound";
 
+const SHORTCUT_LABEL =
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform)
+    ? "⌘ K"
+    : "Ctrl K";
+
 const SEARCH_INDEX = new Map(
   DOCS.map((doc) => [
     doc.slug,
@@ -428,7 +433,7 @@ export function DocsPage() {
                 </button>
               ) : (
                 <kbd className="docs-search__kbd" aria-hidden="true">
-                  Ctrl K
+                  {SHORTCUT_LABEL}
                 </kbd>
               )}
             </div>

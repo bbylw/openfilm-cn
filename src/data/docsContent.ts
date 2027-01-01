@@ -122,10 +122,15 @@ export function renderMarkdown(markdown: string): { html: string; toc: TocItem[]
     }
   });
 
+  let tableIndex = 0;
   doc.querySelectorAll("table").forEach((table) => {
     if (table.parentElement?.classList.contains("doc-table-wrap")) return;
+    tableIndex += 1;
     const wrap = doc.createElement("div");
     wrap.className = "doc-table-wrap";
+    wrap.tabIndex = 0;
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", `数据表格 ${tableIndex}，可横向滚动`);
     table.replaceWith(wrap);
     wrap.appendChild(table);
   });

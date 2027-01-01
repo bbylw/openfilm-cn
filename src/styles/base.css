@@ -79,11 +79,12 @@
 
   --font-serif: "OpenFilm Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
   --font-display: "Instrument Serif", "OpenFilm Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
-  --font-poster: "Bebas Neue", "Instrument Sans", "OpenFilm Sans SC", sans-serif;
+  --font-poster: "Bebas Neue", "Instrument Sans Variable", "OpenFilm Sans SC", sans-serif;
   --font-sans:
-    "Instrument Sans", "OpenFilm Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei",
-    sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    "Instrument Sans Variable", "OpenFilm Sans SC", "Noto Sans CJK SC", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --container: 1320px;
   --gutter: clamp(20px, 4vw, 48px);
@@ -93,7 +94,7 @@
 
   --sh-keyword: #ff9e6b;
   --sh-string: #f0c98c;
-  --sh-comment: #7b6f60;
+  --sh-comment: #928575;
   --sh-class: #ffd18c;
   --sh-identifier: #f5eddf;
   --sh-sign: #b9ad9a;
