@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import plugins from "../data/plugins.json";
+import { SearchGlyph } from "./Glyphs";
 
 type Plugin = {
   id: string;
@@ -25,21 +26,6 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 const CATEGORY_ORDER = ["all", "edit", "material", "picture", "sound", "tool", "connector"];
 const PAGE_SIZE = 9;
-
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="m13 13 4.2 4.2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 export function EcosystemDirectory() {
   const [query, setQuery] = useState("");
@@ -72,7 +58,7 @@ export function EcosystemDirectory() {
     <div className="eco" id="eco-directory">
       <div className="eco__toolbar">
         <label className="eco__search">
-          <SearchIcon />
+          <SearchGlyph />
           <span className="sr-only">搜索插件、连接器与工作台</span>
           <input
             type="search"

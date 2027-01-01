@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useInView, usePrefersReducedMotion } from "../lib/hooks";
+import { PlayPauseGlyph } from "./Glyphs";
 
 const TOTAL = 24;
 const FPS = 24;
@@ -791,16 +792,7 @@ export function HeroCinema() {
           aria-pressed={playing}
           onClick={togglePlay}
         >
-          {playing ? (
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <rect x="3" y="2.5" width="3.4" height="11" rx="0.6" />
-              <rect x="9.6" y="2.5" width="3.4" height="11" rx="0.6" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M4.2 2.4 13 8l-8.8 5.6Z" />
-            </svg>
-          )}
+          <PlayPauseGlyph playing={playing} />
         </button>
 
         <div className="cinema__chapters" role="tablist" aria-label="影片章节">

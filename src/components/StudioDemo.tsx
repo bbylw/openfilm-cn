@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -22,7 +23,9 @@ import {
   type TitleColor,
 } from "../data/film";
 import { useInView, usePrefersReducedMotion } from "../lib/hooks";
+import { BoardMoodScene, BoardShotScene } from "./Artwork";
 import { FilmFrame } from "./FilmFrame";
+import { EyeGlyph, LayerGlyph, PlayPauseGlyph, ProjectGlyph } from "./Glyphs";
 
 type Mode = "edit" | "screening" | "canvas" | "color";
 type BoardId = "mood" | "script" | "sound" | "shot";
@@ -34,11 +37,11 @@ const MODES: Array<{ id: Mode; zh: string; en: string }> = [
   { id: "color", zh: "调色", en: "COLOR" },
 ];
 
-const LAYERS: Array<{ id: LayerId; icon: string; label: string; meta: string }> = [
-  { id: "title", icon: "T", label: "标题", meta: "第 1 镜 · 文字" },
-  { id: "subtitle", icon: "T", label: "副标题", meta: "第 2 镜 · 文字" },
-  { id: "split", icon: "▦", label: "第三镜", meta: "第 3 镜 · 分镜" },
-  { id: "end", icon: "■", label: "片尾", meta: "第 4 镜 · 文字" },
+const LAYERS: Array<{ id: LayerId; label: string; meta: string }> = [
+  { id: "title", label: "标题", meta: "第 1 镜 · 文字" },
+  { id: "subtitle", label: "副标题", meta: "第 2 镜 · 文字" },
+  { id: "split", label: "第三镜", meta: "第 3 镜 · 分镜" },
+  { id: "end", label: "片尾", meta: "第 4 镜 · 文字" },
 ];
 
 const LAYER_LABEL: Record<LayerId, string> = {
@@ -100,23 +103,29 @@ const SOUND_BARS = Array.from({ length: 38 }, (_, i) => {
   return Math.round(amp);
 });
 
-function PlayIcon({ playing }: { playing: boolean }) {
-  return playing ? (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <rect x="3" y="2.5" width="3.4" height="11" rx="0.6" />
-      <rect x="9.6" y="2.5" width="3.4" height="11" rx="0.6" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4.2 2.4 13 8l-8.8 5.6Z" />
-    </svg>
-  );
+function smoothScopeLine(points: Array<[number, number]>) {
+  if (points.length === 0) return "";
+  let d = `M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const p0 = points[Math.max(0, i - 1)];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[Math.min(points.length - 1, i + 2)];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
 }
 
 export function StudioDemo() {
   const [rootRef, inView] = useInView<HTMLDivElement>({ threshold: 0.18 });
   const reducedMotion = usePrefersReducedMotion();
   const autoStarted = useRef(false);
+  const rawScopeId = useId();
+  const scopeFillId = `scope-fill-${rawScopeId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   const [mode, setMode] = useState<Mode>("edit");
   const [t, setT] = useState(0.9);
@@ -304,26 +313,33 @@ export function StudioDemo() {
   const isCanvas = mode === "canvas";
   const showFilterOverlay = mode === "color" && compare;
 
-  const waveformPaths = useMemo(() => {
+  const scope = useMemo(() => {
     const c = grade.contrast / 100;
     const s = Math.max(0.25, grade.saturation / 100);
     const w = grade.warm / 60;
-    const lines: string[] = [];
-    for (let line = 0; line < 3; line += 1) {
-      const pts: string[] = [];
-      for (let i = 0; i <= 28; i += 1) {
-        const x = (i / 28) * 244 + 8;
-        const base =
-          72 +
-          Math.sin(i * 0.72 + line * 1.9) * 16 * c * s +
-          Math.sin(i * 0.27 + line) * 9 +
-          (line - 1) * 10 * w;
-        const y = Math.max(8, Math.min(132, base));
-        pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`);
+    const defs = [
+      { key: "amber", color: "#e7a84e", opacity: 0.5, width: 1.1, phase: 0.5, gain: 0.82 },
+      { key: "luma", color: "#f3ecdf", opacity: 0.92, width: 1.35, phase: 2.15, gain: 0.94 },
+      { key: "chroma", color: "#ff5b33", opacity: 0.98, width: 1.7, phase: 3.7, gain: 1.04 },
+    ];
+    const traces = defs.map((trace, index) => {
+      const pts: Array<[number, number]> = [];
+      const amp = Math.min(34, 21 * (0.72 + 0.3 * c) * (0.82 + 0.26 * s) * trace.gain);
+      const sep = 4 + 8 * Math.max(0, s - 0.55) + 3 * Math.abs(w);
+      for (let i = 0; i <= 46; i += 1) {
+        const x = 26 + (i / 46) * 232;
+        const env = 0.56 + 0.44 * Math.sin(i * 0.24 + trace.phase * 0.6);
+        const wave =
+          Math.sin(i * 0.58 + trace.phase) * 0.52 +
+          Math.sin(i * 1.31 + trace.phase * 1.6) * 0.3 +
+          Math.sin(i * 2.37 + trace.phase * 0.5) * 0.13;
+        const drift = (index - 1) * sep + w * (index - 1) * -6;
+        const y = Math.max(18, Math.min(138, 78 + drift + wave * env * amp));
+        pts.push([x, y]);
       }
-      lines.push(pts.join(" "));
-    }
-    return lines;
+      return { ...trace, d: smoothScopeLine(pts) };
+    });
+    return { traces, lumaFill: `${traces[1].d} L258 138 L26 138 Z` };
   }, [grade]);
 
   const activeBoard = BOARD_ITEMS.find((item) => item.id === boardSelected) ?? BOARD_ITEMS[0];
@@ -343,7 +359,7 @@ export function StudioDemo() {
         </div>
         <div className="studio__project">
           <span className="studio__project-icon" aria-hidden="true">
-            ▤
+            <ProjectGlyph />
           </span>
           <span className="studio__project-name">first-film / film.html</span>
           <span className="studio__demo-tag">交互演示</span>
@@ -412,17 +428,7 @@ export function StudioDemo() {
                   >
                     <span className="board-card__pin" aria-hidden="true" />
                     <span className="board-card__art" aria-hidden="true">
-                      {item.id === "mood" && (
-                        <>
-                          <i className="board-sun" />
-                          <i className="board-ridge board-ridge--a" />
-                          <i className="board-ridge board-ridge--b" />
-                          <i className="board-car">
-                            <b />
-                            <b />
-                          </i>
-                        </>
-                      )}
+                      {item.id === "mood" && <BoardMoodScene />}
                       {item.id === "script" && (
                         <span className="board-script">
                           <em>一句描述</em>
@@ -439,9 +445,7 @@ export function StudioDemo() {
                       )}
                       {item.id === "shot" && (
                         <>
-                          <i className="board-sun board-sun--cream" />
-                          <i className="board-ridge board-ridge--a" />
-                          <i className="board-ridge board-ridge--b" />
+                          <BoardShotScene />
                           <span className="board-shot-num">03</span>
                         </>
                       )}
@@ -511,14 +515,14 @@ export function StudioDemo() {
                         aria-pressed={active}
                       >
                         <span className="studio__layer-icon" aria-hidden="true">
-                          {layer.icon}
+                          <LayerGlyph kind={layer.id} />
                         </span>
                         <span className="studio__layer-text">
                           <strong>{label}</strong>
                           <small>{layer.meta}</small>
                         </span>
                         <span className="studio__layer-eye" aria-hidden="true">
-                          ◉
+                          <EyeGlyph />
                         </span>
                       </button>
                     );
@@ -800,53 +804,106 @@ export function StudioDemo() {
                   </button>
                 </div>
                 <div className="studio__scopes" aria-hidden="true">
-                  <svg viewBox="0 0 260 140" role="presentation">
-                    <rect
-                      x="0.5"
-                      y="0.5"
-                      width="259"
-                      height="139"
+                  <svg viewBox="0 0 280 156" role="presentation">
+                    <defs>
+                      <linearGradient id={scopeFillId} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stopColor="#f3ecdf" stopOpacity="0.15" />
+                        <stop offset="0.56" stopColor="#f3ecdf" stopOpacity="0.035" />
+                        <stop offset="1" stopColor="#f3ecdf" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <g
                       fill="none"
-                      stroke="currentColor"
-                      strokeOpacity="0.16"
-                    />
-                    <line
-                      x1="8"
-                      y1="35"
-                      x2="252"
-                      y2="35"
-                      stroke="currentColor"
-                      strokeOpacity="0.08"
-                      strokeDasharray="2 4"
-                    />
-                    <line
-                      x1="8"
-                      y1="70"
-                      x2="252"
-                      y2="70"
-                      stroke="currentColor"
-                      strokeOpacity="0.08"
-                      strokeDasharray="2 4"
-                    />
-                    <line
-                      x1="8"
-                      y1="105"
-                      x2="252"
-                      y2="105"
-                      stroke="currentColor"
-                      strokeOpacity="0.08"
-                      strokeDasharray="2 4"
-                    />
-                    {waveformPaths.map((d, i) => (
-                      <path
-                        key={i}
-                        d={d}
-                        fill="none"
-                        stroke={i === 1 ? "#F0522D" : "rgba(243,236,223,0.78)"}
-                        strokeWidth={i === 1 ? 1.8 : 1.1}
-                        strokeLinejoin="round"
+                      stroke="#f5eddf"
+                      strokeOpacity="0.15"
+                      strokeWidth="0.75"
+                      strokeDasharray="1 4.5"
+                    >
+                      <line x1="26" y1="34" x2="258" y2="34" />
+                      <line x1="26" y1="57" x2="258" y2="57" />
+                      <line x1="26" y1="103" x2="258" y2="103" />
+                      <line x1="26" y1="126" x2="258" y2="126" />
+                      <line
+                        x1="26"
+                        y1="80"
+                        x2="258"
+                        y2="80"
+                        strokeDasharray="none"
+                        strokeOpacity="0.13"
                       />
+                      <line
+                        x1="84"
+                        y1="18"
+                        x2="84"
+                        y2="140"
+                        strokeDasharray="none"
+                        strokeOpacity="0.055"
+                      />
+                      <line
+                        x1="142"
+                        y1="18"
+                        x2="142"
+                        y2="140"
+                        strokeDasharray="none"
+                        strokeOpacity="0.055"
+                      />
+                      <line
+                        x1="200"
+                        y1="18"
+                        x2="200"
+                        y2="140"
+                        strokeDasharray="none"
+                        strokeOpacity="0.055"
+                      />
+                    </g>
+                    <path
+                      d="M10 22v-8a4 4 0 0 1 4-4h8M258 10h8a4 4 0 0 1 4 4v8M270 134v8a4 4 0 0 1-4 4h-8M22 146h-8a4 4 0 0 1-4-4v-8"
+                      fill="none"
+                      stroke="#f5eddf"
+                      strokeOpacity="0.3"
+                      strokeWidth="1"
+                    />
+                    <path d={scope.lumaFill} fill={`url(#${scopeFillId})`} />
+                    {scope.traces.map((trace) => (
+                      <g key={trace.key}>
+                        <path
+                          d={trace.d}
+                          fill="none"
+                          stroke={trace.color}
+                          strokeOpacity={trace.opacity * 0.16}
+                          strokeWidth={trace.width + 4}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d={trace.d}
+                          fill="none"
+                          stroke={trace.color}
+                          strokeOpacity={trace.opacity}
+                          strokeWidth={trace.width}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </g>
                     ))}
+                    <g
+                      fontFamily="var(--font-mono)"
+                      fontSize="5.6"
+                      letterSpacing="0.05em"
+                      fill="#f5eddf"
+                      fillOpacity="0.34"
+                      textAnchor="end"
+                    >
+                      <text x="273" y="36">
+                        100
+                      </text>
+                      <text x="273" y="82">
+                        50
+                      </text>
+                      <text x="273" y="128">
+                        0
+                      </text>
+                    </g>
                   </svg>
                   <span className="studio__scope-label">WAVEFORM · 波形</span>
                 </div>
@@ -956,7 +1013,7 @@ export function StudioDemo() {
                   aria-pressed={playing}
                   onClick={() => setPlaying((prev) => !prev)}
                 >
-                  <PlayIcon playing={playing} />
+                  <PlayPauseGlyph playing={playing} />
                 </button>
                 <span className="studio__timecode" aria-live="off">
                   {formatTimecode(t)}

@@ -6,6 +6,7 @@ import { useDocumentScrollProgress, useEscape } from "../lib/hooks";
 import { Link, navigate, usePageMeta, useRoute } from "../lib/router";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { SearchGlyph } from "../components/Glyphs";
 import { NotFound } from "./NotFound";
 
 const SHORTCUT_LABEL =
@@ -34,18 +35,7 @@ function filterDocs(query: string) {
 }
 
 function SearchIcon() {
-  return (
-    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-      <circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M12.8 12.8 17 17"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <SearchGlyph size={16} />;
 }
 
 function DocNavList({

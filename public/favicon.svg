@@ -1,15 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="18" fill="#0F0C0A"/>
-  <g transform="translate(5 4)">
-    <mask id="g" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-      <rect width="100" height="100" fill="#fff"/>
-      <path d="M17 12H37Q40 12 40 15V27Q40 29 38.5 30.5L31 37V88Q31 92 27 92Q23 92 23 88V37L15.5 30.5Q14 29 14 27V15Q14 12 17 12Z" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
-    </mask>
-    <g fill="#F8F0E2" mask="url(#g)">
-      <rect x="22" y="12" width="64" height="20" rx="5"/>
-      <rect x="25" y="44" width="47" height="19" rx="5"/>
-    </g>
-    <path fill="#F8F0E2" d="M17 12H37Q40 12 40 15V27Q40 29 38.5 30.5L31 37V88Q31 92 27 92Q23 92 23 88V37L15.5 30.5Q14 29 14 27V15Q14 12 17 12Z"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1611"/>
+      <stop offset=".55" stop-color="#0d0a08"/>
+      <stop offset="1" stop-color="#070605"/>
+    </linearGradient>
+    <radialGradient id="warm" cx=".8" cy=".14" r=".62">
+      <stop offset="0" stop-color="#ff5b33" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ff5b33" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dot" cx=".36" cy=".32" r=".78">
+      <stop offset="0" stop-color="#ff8763"/>
+      <stop offset=".55" stop-color="#ff5b33"/>
+      <stop offset="1" stop-color="#d63717"/>
+    </radialGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="url(#bg)"/>
+  <rect width="100" height="100" rx="22" fill="url(#warm)"/>
+  <rect x="1.25" y="1.25" width="97.5" height="97.5" rx="20.75" fill="none" stroke="#f5eddf" stroke-opacity=".1" stroke-width="1.5"/>
+  <g transform="translate(10 9) scale(.92) translate(-12 -6)">
+    <path fill="#f8f0e2" d="M24 12H78a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H32v12h26a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H32v18a7 7 0 0 1-14 0V18a6 6 0 0 1 6-6Z"/>
   </g>
-  <circle cx="82" cy="20" r="9" fill="#FF5B33"/>
+  <circle cx="86" cy="16" r="9.8" fill="#ff5b33" fill-opacity=".14"/>
+  <circle cx="86" cy="16" r="7.2" fill="url(#dot)"/>
 </svg>

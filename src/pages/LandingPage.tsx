@@ -1,4 +1,13 @@
 import { useEffect, type CSSProperties, type ReactNode } from "react";
+import {
+  AuraLamp,
+  CanvasThumb,
+  ExplainerDiagram,
+  LaunchDisc,
+  MotionChart,
+  ScreeningScene,
+  StorybookScene,
+} from "../components/Artwork";
 import { CopyCommand } from "../components/Copy";
 import { EcosystemDirectory } from "../components/EcosystemDirectory";
 import { FormatLab } from "../components/FormatLab";
@@ -163,14 +172,7 @@ function SceneHead({
 function ScreeningArt() {
   return (
     <div className="art art--screening" aria-hidden="true">
-      <span className="art-screening__sun" />
-      <span className="art-screening__ridge art-screening__ridge--far" />
-      <span className="art-screening__ridge art-screening__ridge--near" />
-      <span className="art-screening__road" />
-      <span className="art-screening__car">
-        <i />
-        <i />
-      </span>
+      <ScreeningScene />
       <span className="art-screening__hotspot">
         <i />
       </span>
@@ -192,7 +194,7 @@ function CutArt() {
   return (
     <div className="art art--cut" aria-hidden="true">
       <div className="art-cut__ruler">
-        {Array.from({ length: 14 }, (_, i) => (
+        {Array.from({ length: 21 }, (_, i) => (
           <i key={i} />
         ))}
       </div>
@@ -233,11 +235,11 @@ function CutArt() {
         <div className="art-cut__row">
           <span className="art-cut__head">A1</span>
           <div className="art-cut__lane art-cut__lane--audio">
-            {Array.from({ length: 44 }, (_, i) => (
+            {Array.from({ length: 48 }, (_, i) => (
               <i
                 key={i}
                 style={{
-                  height: `${18 + Math.abs(Math.sin(i * 0.5) * Math.cos(i * 0.17 + 0.5)) * 74}%`,
+                  height: `${14 + (Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21 + 0.4)) * 0.72 + Math.abs(Math.sin(i * 0.27 + 1.1)) * 0.28) * 78}%`,
                 }}
               />
             ))}
@@ -254,7 +256,9 @@ function CanvasArt() {
     <div className="art art--canvas" aria-hidden="true">
       <div className="art-canvas__note art-canvas__note--a">
         <i className="art-canvas__pin" />
-        <div className="art-canvas__thumb" />
+        <div className="art-canvas__thumb">
+          <CanvasThumb />
+        </div>
         <strong>画面参考</strong>
         <em>黄昏 · 3.2 秒</em>
       </div>
@@ -272,11 +276,11 @@ function CanvasArt() {
       <div className="art-canvas__note art-canvas__note--c">
         <i className="art-canvas__pin" />
         <span className="art-canvas__wave">
-          {Array.from({ length: 22 }, (_, i) => (
+          {Array.from({ length: 26 }, (_, i) => (
             <i
               key={i}
               style={{
-                height: `${20 + Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 70}%`,
+                height: `${14 + (Math.abs(Math.sin(i * 0.62) * Math.cos(i * 0.24 + 0.3)) * 0.74 + Math.abs(Math.sin(i * 0.3 + 0.8)) * 0.26) * 78}%`,
               }}
             />
           ))}
@@ -293,16 +297,18 @@ function ColorArt() {
   return (
     <div className="art art--color" aria-hidden="true">
       <div className="art-color__wheel">
+        <span className="art-color__wheel-ticks" />
         <i />
       </div>
       <div className="art-color__side">
         <span className="art-color__label">GRADE / 日落暖调</span>
         <div className="art-color__scope">
-          {Array.from({ length: 18 }, (_, i) => (
+          {Array.from({ length: 20 }, (_, i) => (
             <i
               key={i}
+              className={i === 4 || i === 9 || i === 13 || i === 17 ? "is-signal" : ""}
               style={{
-                height: `${22 + Math.abs(Math.sin(i * 0.8 + 0.4)) * 68}%`,
+                height: `${16 + (Math.pow(Math.sin((i + 1) * 0.44), 2) * 0.64 + Math.pow(Math.sin((i + 1) * 0.17 + 1.05), 2) * 0.3) * 78}%`,
               }}
             />
           ))}
@@ -790,6 +796,7 @@ export function LandingPage() {
                     <span>20</span>
                     <i>″</i>
                   </div>
+                  <LaunchDisc />
                   <span className="poster-launch__stamp">4K · 60FPS</span>
                   <span className="poster-launch__line" />
                 </div>
@@ -819,16 +826,19 @@ export function LandingPage() {
                       ON <em>BEAT</em>
                     </span>
                   </div>
+                  <span className="poster-music__kicker">44.1 KHZ · STEREO</span>
                   <div className="poster-music__wave">
-                    {Array.from({ length: 44 }, (_, i) => (
+                    {Array.from({ length: 46 }, (_, i) => (
                       <i
                         key={i}
+                        className={i >= 33 ? "is-ivory" : ""}
                         style={{
-                          height: `${18 + Math.abs(Math.sin(i * 0.54) * Math.cos(i * 0.19 + 0.4)) * 62}%`,
+                          height: `${14 + (Math.pow(Math.abs(Math.sin(i * 0.46) * Math.cos(i * 0.19 + 0.4)), 0.9) * 0.66 + Math.pow(Math.abs(Math.sin(i * 0.22 + 0.9)), 1.4) * 0.34) * 82}%`,
                         }}
                       />
                     ))}
                   </div>
+                  <span className="poster-music__time">02:14</span>
                 </div>
                 <div className="poster__body">
                   <h3>音乐视频</h3>
@@ -850,10 +860,7 @@ export function LandingPage() {
                   <span className="poster__num">03</span>
                   <span className="poster__kicker">EXPLAINER</span>
                   <div className="poster-explainer__diagram">
-                    <span className="poster-explainer__ring poster-explainer__ring--a">01</span>
-                    <span className="poster-explainer__ring poster-explainer__ring--b">02</span>
-                    <span className="poster-explainer__ring poster-explainer__ring--c">03</span>
-                    <i />
+                    <ExplainerDiagram />
                   </div>
                   <span className="poster-explainer__caption">三步，一张图讲清。</span>
                 </div>
@@ -873,10 +880,7 @@ export function LandingPage() {
                   <span className="poster__num">04</span>
                   <span className="poster__kicker">COMMERCIAL</span>
                   <span className="poster-commercial__word">AURA</span>
-                  <div className="poster-commercial__product">
-                    <i />
-                    <b />
-                  </div>
+                  <AuraLamp />
                   <span className="poster-commercial__tag">EXACT TYPE · BRAND SAFE</span>
                 </div>
                 <div className="poster__body">
@@ -899,9 +903,7 @@ export function LandingPage() {
                   <span className="poster__num">05</span>
                   <span className="poster__kicker">PICTURE BOOK</span>
                   <div className="poster-storybook__arch">
-                    <span className="poster-storybook__moon" />
-                    <span className="poster-storybook__water" />
-                    <span className="poster-storybook__boat" />
+                    <StorybookScene />
                   </div>
                   <p className="poster-storybook__line">月亮跟着小船，走了一整夜。</p>
                 </div>
@@ -926,15 +928,7 @@ export function LandingPage() {
                   <span className="poster__kicker">MOTION GRAPHICS</span>
                   <span className="poster-motion__big">142</span>
                   <span className="poster-motion__unit">KM · 7 DAYS</span>
-                  <div className="poster-motion__bars">
-                    {Array.from({ length: 10 }, (_, i) => (
-                      <i
-                        key={i}
-                        className={i === 6 ? "is-signal" : ""}
-                        style={{ height: `${18 + Math.abs(Math.sin(i * 0.7 + 0.5)) * 70}%` }}
-                      />
-                    ))}
-                  </div>
+                  <MotionChart />
                 </div>
                 <div className="poster__body">
                   <h3>数据动态</h3>
