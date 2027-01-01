@@ -8234,9 +8234,11 @@ button.film__layer {
 }
 
 .art-cut__playhead {
-  top: 16%;
-  bottom: 6%;
+  top: calc(50.55% - 45.5px);
+  bottom: auto;
+  left: 52.8%;
   width: 1px;
+  height: 88px;
   background: linear-gradient(
     180deg,
     #ffd898 0%,
@@ -8244,6 +8246,18 @@ button.film__layer {
     rgba(255, 196, 112, 0.12) 100%
   );
   box-shadow: 0 0 9px rgba(255, 196, 112, 0.58);
+  animation: playhead-glow 5s ease-in-out infinite;
+}
+
+@keyframes playhead-glow {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 .art-cut__playhead::before {
