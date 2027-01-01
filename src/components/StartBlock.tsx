@@ -2,15 +2,22 @@ import { useState } from "react";
 import { CopyButton } from "./Copy";
 import { highlightCode } from "../lib/highlight";
 import { Link } from "../lib/router";
+import { MonitorGlyph, PlugGlyph, PluginGlyph, TerminalGlyph } from "./Glyphs";
 
 type RouteId = "agent" | "desktop" | "mcp" | "plugin";
 
-const ROUTES: Array<{ id: RouteId; zh: string; en: string; file: string }> = [
-  { id: "agent", zh: "编程智能体", en: "AGENT", file: "~/my-film" },
-  { id: "desktop", zh: "桌面版", en: "DESKTOP", file: "OpenFilm.app" },
-  { id: "mcp", zh: "MCP 应用", en: "MCP", file: "mcp.json" },
-  { id: "plugin", zh: "编辑器插件", en: "PLUGIN", file: "plugins" },
-];
+const ROUTES = [
+  { id: "agent", zh: "编程智能体", en: "AGENT", file: "~/my-film", Icon: TerminalGlyph },
+  { id: "desktop", zh: "桌面版", en: "DESKTOP", file: "OpenFilm.app", Icon: MonitorGlyph },
+  { id: "mcp", zh: "MCP 应用", en: "MCP", file: "mcp.json", Icon: PlugGlyph },
+  { id: "plugin", zh: "编辑器插件", en: "PLUGIN", file: "plugins", Icon: PluginGlyph },
+] satisfies Array<{
+  id: RouteId;
+  zh: string;
+  en: string;
+  file: string;
+  Icon: typeof TerminalGlyph;
+}>;
 
 const AGENT_COPY = `npx skills add openfilm/openfilm
 
@@ -98,20 +105,30 @@ export function StartBlock() {
               className={`start__route${route === item.id ? " is-active" : ""}`}
               onClick={() => setRoute(item.id)}
               onKeyDown={(event) => {
-                if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+                const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+                if (!keys.includes(event.key)) return;
                 event.preventDefault();
                 const index = ROUTES.findIndex((r) => r.id === route);
                 const next =
-                  event.key === "ArrowRight"
-                    ? (index + 1) % ROUTES.length
-                    : (index - 1 + ROUTES.length) % ROUTES.length;
+                  event.key === "Home"
+                    ? 0
+                    : event.key === "End"
+                      ? ROUTES.length - 1
+                      : event.key === "ArrowRight"
+                        ? (index + 1) % ROUTES.length
+                        : (index - 1 + ROUTES.length) % ROUTES.length;
                 setRoute(ROUTES[next].id);
                 const parent = event.currentTarget.parentElement;
                 parent?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
               }}
             >
-              <span>{item.zh}</span>
-              <em>{item.en}</em>
+              <span className="start__route-icon" aria-hidden="true">
+                <item.Icon size={17} />
+              </span>
+              <span className="start__route-label">
+                <span>{item.zh}</span>
+                <em>{item.en}</em>
+              </span>
             </button>
           ))}
         </div>

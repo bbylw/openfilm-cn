@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import plugins from "../data/plugins.json";
-import { SearchGlyph } from "./Glyphs";
+import {
+  AssetGlyph,
+  ColorGlyph,
+  CutGlyph,
+  PlugGlyph,
+  ReelGlyph,
+  SearchGlyph,
+  SoundGlyph,
+  ToolGlyph,
+} from "./Glyphs";
 
 type Plugin = {
   id: string;
@@ -25,6 +34,16 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const CATEGORY_ORDER = ["all", "edit", "material", "picture", "sound", "tool", "connector"];
+const CATEGORY_ICONS: Record<string, typeof CutGlyph> = {
+  all: ReelGlyph,
+  edit: CutGlyph,
+  material: AssetGlyph,
+  picture: ColorGlyph,
+  sound: SoundGlyph,
+  tool: ToolGlyph,
+  connector: PlugGlyph,
+};
+
 const PAGE_SIZE = 9;
 
 export function EcosystemDirectory() {
@@ -89,6 +108,12 @@ export function EcosystemDirectory() {
               aria-pressed={active}
               onClick={() => setCategory(id)}
             >
+              <span className="eco__cat-icon" aria-hidden="true">
+                {(() => {
+                  const Icon = CATEGORY_ICONS[id] ?? ToolGlyph;
+                  return <Icon size={14} />;
+                })()}
+              </span>
               <span>{CATEGORY_LABELS[id]}</span>
               <em>{counts.get(id) ?? 0}</em>
             </button>
@@ -107,6 +132,12 @@ export function EcosystemDirectory() {
               rel="noreferrer"
             >
               <div className="eco-card__top">
+                <span className="eco-card__cat-icon" aria-hidden="true">
+                  {(() => {
+                    const Icon = CATEGORY_ICONS[item.category] ?? ToolGlyph;
+                    return <Icon size={15} />;
+                  })()}
+                </span>
                 <span className="eco-card__name">{item.name}</span>
                 <span className="eco-card__cat">{CATEGORY_LABELS[item.category] ?? "工具"}</span>
               </div>

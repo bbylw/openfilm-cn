@@ -1,13 +1,18 @@
 import { useEffect, type CSSProperties, type ReactNode } from "react";
 import {
   AuraLamp,
-  CanvasThumb,
   ExplainerDiagram,
   LaunchDisc,
   MotionChart,
-  ScreeningScene,
   StorybookScene,
 } from "../components/Artwork";
+import { AssetGlyph, ExampleGlyph, PluginGlyph, SkillGlyph } from "../components/Glyphs";
+import {
+  RoomCanvasArt,
+  RoomColorArt,
+  RoomCutArt,
+  RoomScreeningArt,
+} from "../components/RoomArtwork";
 import { CopyCommand } from "../components/Copy";
 import { EcosystemDirectory } from "../components/EcosystemDirectory";
 import { FormatLab } from "../components/FormatLab";
@@ -65,24 +70,28 @@ const EDITORS = [
 const COMMUNITY_TYPES = [
   {
     num: "01",
+    icon: "plugin",
     zh: "插件",
     en: "Plugins",
     body: "给 OpenFilm 加上新的编辑器，以及连接外部服务的连接器。官方自带的四个编辑器同样按插件方式实现。",
   },
   {
     num: "02",
+    icon: "skill",
     zh: "技能",
     en: "Skills",
     body: "教智能体拍某一类片子的方法。什么时候读、怎么找素材、镜头怎么切，都写在一个文件夹里。",
   },
   {
     num: "03",
+    icon: "asset",
     zh: "素材",
     en: "Assets",
     body: "音乐、音效、转场、特效、文字样式、贴纸和模板。分享到社区后，任何人都能直接拿来用。",
   },
   {
     num: "04",
+    icon: "example",
     zh: "示例",
     en: "Examples",
     body: "完整的项目，可以照着学，也可以拿来改。打开一个文件夹，就看到它的轨道、镜头和素材。",
@@ -169,166 +178,18 @@ function SceneHead({
   );
 }
 
-function ScreeningArt() {
-  return (
-    <div className="art art--screening" aria-hidden="true">
-      <ScreeningScene />
-      <span className="art-screening__hotspot">
-        <i />
-      </span>
-      <span className="art-screening__pointer" />
-      <div className="art-screening__copy">
-        <span className="art-screening__kicker">SHOT 02 · 放映中</span>
-        <p>
-          第三镜，
-          <br />
-          <em>再亮一点。</em>
-        </p>
-      </div>
-      <span className="art-screening__sub">指着画面，说一句就行</span>
-    </div>
-  );
-}
-
-function CutArt() {
-  return (
-    <div className="art art--cut" aria-hidden="true">
-      <div className="art-cut__ruler">
-        {Array.from({ length: 21 }, (_, i) => (
-          <i key={i} />
-        ))}
-      </div>
-      <div className="art-cut__tc">
-        <span>00:07:08</span>
-        <em>24 FPS</em>
-      </div>
-      <div className="art-cut__tracks">
-        <div className="art-cut__row">
-          <span className="art-cut__head">V1</span>
-          <div className="art-cut__lane">
-            <span
-              className="art-cut__clip art-cut__clip--gold"
-              style={{ left: "0%", width: "24%" }}
-            >
-              <b>01 标题</b>
-            </span>
-            <span
-              className="art-cut__clip art-cut__clip--cream"
-              style={{ left: "26%", width: "22%" }}
-            >
-              <b>02 日出</b>
-            </span>
-            <span
-              className="art-cut__clip art-cut__clip--ember"
-              style={{ left: "50%", width: "30%" }}
-            >
-              <b>03 分屏</b>
-            </span>
-            <span
-              className="art-cut__clip art-cut__clip--dark"
-              style={{ left: "82%", width: "18%" }}
-            >
-              <b>04 开拍</b>
-            </span>
-          </div>
-        </div>
-        <div className="art-cut__row">
-          <span className="art-cut__head">A1</span>
-          <div className="art-cut__lane art-cut__lane--audio">
-            {Array.from({ length: 48 }, (_, i) => (
-              <i
-                key={i}
-                style={{
-                  height: `${14 + (Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21 + 0.4)) * 0.72 + Math.abs(Math.sin(i * 0.27 + 1.1)) * 0.28) * 78}%`,
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-      <span className="art-cut__playhead" />
-    </div>
-  );
-}
-
-function CanvasArt() {
-  return (
-    <div className="art art--canvas" aria-hidden="true">
-      <div className="art-canvas__note art-canvas__note--a">
-        <i className="art-canvas__pin" />
-        <div className="art-canvas__thumb">
-          <CanvasThumb />
-        </div>
-        <strong>画面参考</strong>
-        <em>黄昏 · 3.2 秒</em>
-      </div>
-      <div className="art-canvas__note art-canvas__note--b">
-        <i className="art-canvas__pin" />
-        <span className="art-canvas__tag">SCRIPT</span>
-        <p>
-          一句描述
-          <br />
-          三个镜头
-          <br />
-          <em>一声开拍。</em>
-        </p>
-      </div>
-      <div className="art-canvas__note art-canvas__note--c">
-        <i className="art-canvas__pin" />
-        <span className="art-canvas__wave">
-          {Array.from({ length: 26 }, (_, i) => (
-            <i
-              key={i}
-              style={{
-                height: `${14 + (Math.abs(Math.sin(i * 0.62) * Math.cos(i * 0.24 + 0.3)) * 0.74 + Math.abs(Math.sin(i * 0.3 + 0.8)) * 0.26) * 78}%`,
-              }}
-            />
-          ))}
-        </span>
-        <strong>环境铺底</strong>
-        <em>淡入 1s</em>
-      </div>
-      <span className="art-canvas__hint">选一张，送上时间线</span>
-    </div>
-  );
-}
-
-function ColorArt() {
-  return (
-    <div className="art art--color" aria-hidden="true">
-      <div className="art-color__wheel">
-        <span className="art-color__wheel-ticks" />
-        <i />
-      </div>
-      <div className="art-color__side">
-        <span className="art-color__label">GRADE / 日落暖调</span>
-        <div className="art-color__scope">
-          {Array.from({ length: 20 }, (_, i) => (
-            <i
-              key={i}
-              className={i === 4 || i === 9 || i === 13 || i === 17 ? "is-signal" : ""}
-              style={{
-                height: `${16 + (Math.pow(Math.sin((i + 1) * 0.44), 2) * 0.64 + Math.pow(Math.sin((i + 1) * 0.17 + 1.05), 2) * 0.3) * 78}%`,
-              }}
-            />
-          ))}
-        </div>
-        <div className="art-color__ramp" />
-        <span className="art-color__meta">LOG / .CUBE LUT / 4K</span>
-      </div>
-      <div className="art-color__split">
-        <span>RAW</span>
-        <span>GRADED</span>
-      </div>
-    </div>
-  );
-}
-
 const EDITOR_ART = {
-  screening: ScreeningArt,
-  edit: CutArt,
-  canvas: CanvasArt,
-  color: ColorArt,
+  screening: RoomScreeningArt,
+  edit: RoomCutArt,
+  canvas: RoomCanvasArt,
+  color: RoomColorArt,
+} as const;
+
+const COMMUNITY_ICONS = {
+  plugin: PluginGlyph,
+  skill: SkillGlyph,
+  asset: AssetGlyph,
+  example: ExampleGlyph,
 } as const;
 
 function Dust() {
@@ -964,7 +825,15 @@ export function LandingPage() {
             <div className="community-types" data-reveal>
               {COMMUNITY_TYPES.map((type) => (
                 <article key={type.num} className="community-type">
-                  <span className="community-type__num">{type.num}</span>
+                  <div className="community-type__top">
+                    <span className="community-type__num">{type.num}</span>
+                    <span className="community-type__icon" aria-hidden="true">
+                      {(() => {
+                        const Icon = COMMUNITY_ICONS[type.icon as keyof typeof COMMUNITY_ICONS];
+                        return <Icon size={34} />;
+                      })()}
+                    </span>
+                  </div>
                   <h3>
                     {type.zh}
                     <em>{type.en}</em>

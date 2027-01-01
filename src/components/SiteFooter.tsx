@@ -48,8 +48,7 @@ export function SiteFooter() {
           <div className="credits__intro">
             <div className="credits__brand">
               <span className="credits__mark">
-                <BrandMark />
-                <i aria-hidden="true" />
+                <BrandMark withRec />
               </span>
               <span>OpenFilm</span>
             </div>

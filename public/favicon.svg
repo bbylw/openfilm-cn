@@ -5,22 +5,22 @@
       <stop offset=".55" stop-color="#0d0a08"/>
       <stop offset="1" stop-color="#070605"/>
     </linearGradient>
-    <radialGradient id="warm" cx=".8" cy=".14" r=".62">
-      <stop offset="0" stop-color="#ff5b33" stop-opacity=".24"/>
+    <radialGradient id="warm" cx=".82" cy=".16" r=".68">
+      <stop offset="0" stop-color="#ff6a3d" stop-opacity=".28"/>
       <stop offset="1" stop-color="#ff5b33" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="dot" cx=".36" cy=".32" r=".78">
-      <stop offset="0" stop-color="#ff8763"/>
+      <stop offset="0" stop-color="#ff9678"/>
       <stop offset=".55" stop-color="#ff5b33"/>
       <stop offset="1" stop-color="#d63717"/>
     </radialGradient>
   </defs>
   <rect width="100" height="100" rx="22" fill="url(#bg)"/>
   <rect width="100" height="100" rx="22" fill="url(#warm)"/>
-  <rect x="1.25" y="1.25" width="97.5" height="97.5" rx="20.75" fill="none" stroke="#f5eddf" stroke-opacity=".1" stroke-width="1.5"/>
-  <g transform="translate(10 9) scale(.92) translate(-12 -6)">
+  <rect x="1.2" y="1.2" width="97.6" height="97.6" rx="20.8" fill="none" stroke="#f5eddf" stroke-opacity=".11" stroke-width="1.4"/>
+  <g transform="translate(0.74 9.33) scale(0.83)">
     <path fill="#f8f0e2" d="M24 12H78a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H32v12h26a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H32v18a7 7 0 0 1-14 0V18a6 6 0 0 1 6-6Z"/>
+    <circle cx="93.5" cy="23" r="12" fill="#ff5b33" fill-opacity=".16"/>
+    <circle cx="93.5" cy="23" r="7.2" fill="url(#dot)" stroke="#0d0a08" stroke-width="1.1"/>
   </g>
-  <circle cx="86" cy="16" r="9.8" fill="#ff5b33" fill-opacity=".14"/>
-  <circle cx="86" cy="16" r="7.2" fill="url(#dot)"/>
 </svg>

@@ -2,36 +2,41 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { CopyButton } from "./Copy";
 import { highlightCode } from "../lib/highlight";
 
-const FILM_HTML = `<meta name="viewport" content="width=1920, height=1080">
+const FILM_HTML = `<meta name="viewport"
+  content="width=1920, height=1080">
 <section>
   <iframe src="title.html#t=0,4"
-          overrides='[{"at":"h1","text":"Aura Pods",
-                      "style":{"color":"#ffc06a"}}]'></iframe>
+    overrides='[{"at":"h1",
+      "text":"Aura Pods"}]'>
+  </iframe>
 </section>
 <section>
-  <video src="assets/footage.mp4#t=12,18" at="4"
-         style="left: 160px; top: 90px; width: 1600px; height: 700px"></video>
+  <video
+    src="assets/footage.mp4#t=12,18"
+    at="4" style="width:1600px">
+  </video>
 </section>
 <section>
-  <audio src="assets/music.mp3" volume="0.6"></audio>
+  <audio src="assets/music.mp3"
+    volume="0.6"></audio>
 </section>`;
 
 const SHOT_JS = `window.film = {
   frame(t) {
-    /* 画出第 t 秒的完整画面 */
-    // CSS、SVG、Canvas、WebGL、three.js 都可以用
+    // 画出第 t 秒的完整画面
+    // CSS / SVG / Canvas / WebGL
   },
 };`;
 
 const FOLDER_TREE = `winter-trip/
-├── film.html          # 轨道、位置、时间与样式
-├── title.html         # 第 1 镜：标题，一个网页
-├── days.html          # 第 2 镜：分屏，一个网页
+├── film.html      # 轨道与样式
+├── title.html     # 第 1 镜 · 网页
+├── days.html      # 第 2 镜 · 分屏
 ├── assets/
 │   ├── footage.mp4
 │   ├── music.mp3
-│   └── narration.vtt  # 逐词计时字幕
-└── .openfilm/         # 版本历史、缓存与对话`;
+│   └── narration.vtt  # 字幕
+└── .openfilm/     # 版本与缓存`;
 
 const TABS = [
   { id: "film", label: "film.html", lang: "html", code: FILM_HTML, note: "一部片子的时间线" },
@@ -41,7 +46,7 @@ const TABS = [
     label: "文件夹",
     lang: "plaintext",
     code: FOLDER_TREE,
-    note: "普通文件，可读、可复制、可版本管理",
+    note: "普通文件，可直接修改",
   },
 ] as const;
 

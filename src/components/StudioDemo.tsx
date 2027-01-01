@@ -142,6 +142,7 @@ export function StudioDemo() {
   const [selected, setSelected] = useState<LayerId>("title");
   const [grade, setGrade] = useState<GradeState>(DEFAULT_GRADE);
   const [compare, setCompare] = useState(false);
+  const [scopeMode, setScopeMode] = useState<"wave" | "vec">("wave");
   const [boardSelected, setBoardSelected] = useState<BoardId>("mood");
   const [logs, setLogs] = useState<Array<{ id: number; target: string; text: string }>>([
     { id: 0, target: "已打开", text: "first-film / film.html · 4 个图层 · 12 秒" },
@@ -327,7 +328,7 @@ export function StudioDemo() {
       const amp = Math.min(34, 21 * (0.72 + 0.3 * c) * (0.82 + 0.26 * s) * trace.gain);
       const sep = 4 + 8 * Math.max(0, s - 0.55) + 3 * Math.abs(w);
       for (let i = 0; i <= 46; i += 1) {
-        const x = 26 + (i / 46) * 232;
+        const x = 34 + (i / 46) * 200;
         const env = 0.56 + 0.44 * Math.sin(i * 0.24 + trace.phase * 0.6);
         const wave =
           Math.sin(i * 0.58 + trace.phase) * 0.52 +
@@ -339,7 +340,42 @@ export function StudioDemo() {
       }
       return { ...trace, d: smoothScopeLine(pts) };
     });
-    return { traces, lumaFill: `${traces[1].d} L258 138 L26 138 Z` };
+    return { traces, lumaFill: `${traces[1].d} L234 138 L34 138 Z` };
+  }, [grade]);
+
+  const vecScope = useMemo(() => {
+    const w = grade.warm / 60; // 0..1 warm shift
+    const sat = Math.max(0.2, grade.saturation / 100);
+    const cx = 128;
+    const cy = 88;
+    const r = 54;
+    // golden-hour skin/warm hue sits in the orange-gold quadrant
+    const deg = -30 - (0.5 - w) * 38;
+    const ang = (deg * Math.PI) / 180;
+    const dist = (12 + sat * 20) * (r / 54);
+    const centerX = cx + Math.cos(ang) * dist;
+    const centerY = cy + Math.sin(ang) * dist;
+    const rx = (14 + sat * 12) * (0.8 + (grade.contrast - 80) / 220);
+    const ry = (7 + sat * 6) * (0.85 + (grade.contrast - 80) / 240);
+    const rotDeg = (ang * 180) / Math.PI + 90;
+
+    const dots: Array<[number, number, number]> = [];
+    for (let i = 0; i < 64; i += 1) {
+      const t1 = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+      const r1 = t1 - Math.floor(t1);
+      const t2 = Math.sin(i * 39.346 + 11.135) * 24634.6345;
+      const r2 = t2 - Math.floor(t2);
+      const rad = Math.sqrt(r1);
+      const theta = r2 * Math.PI * 2;
+      const ex = Math.cos(theta) * rad * rx * 0.9;
+      const ey = Math.sin(theta) * rad * ry * 0.9;
+      const a = (rotDeg * Math.PI) / 180;
+      const x = centerX + ex * Math.cos(a) - ey * Math.sin(a);
+      const y = centerY + ex * Math.sin(a) + ey * Math.cos(a);
+      dots.push([x, y, 0.4 + ((i * 7) % 10) * 0.05]);
+    }
+
+    return { cx, cy, r, centerX, centerY, rx, ry, rotDeg, dots };
   }, [grade]);
 
   const activeBoard = BOARD_ITEMS.find((item) => item.id === boardSelected) ?? BOARD_ITEMS[0];
@@ -803,109 +839,213 @@ export function StudioDemo() {
                     {compare ? "看调色后" : "对比原片"}
                   </button>
                 </div>
-                <div className="studio__scopes" aria-hidden="true">
-                  <svg viewBox="0 0 280 156" role="presentation">
-                    <defs>
-                      <linearGradient id={scopeFillId} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stopColor="#f3ecdf" stopOpacity="0.15" />
-                        <stop offset="0.56" stopColor="#f3ecdf" stopOpacity="0.035" />
-                        <stop offset="1" stopColor="#f3ecdf" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <g
-                      fill="none"
-                      stroke="#f5eddf"
-                      strokeOpacity="0.15"
-                      strokeWidth="0.75"
-                      strokeDasharray="1 4.5"
+                <div className="studio__scopes">
+                  <span className="studio__scope-label" aria-hidden="true">
+                    {scopeMode === "wave" ? "WAVEFORM · 波形" : "VECTOR · 矢量色度"}
+                  </span>
+                  <div className="studio__scope-switch" role="group" aria-label="示波器类型">
+                    <button
+                      type="button"
+                      className={scopeMode === "wave" ? "is-active" : ""}
+                      aria-pressed={scopeMode === "wave"}
+                      onClick={() => setScopeMode("wave")}
                     >
-                      <line x1="26" y1="34" x2="258" y2="34" />
-                      <line x1="26" y1="57" x2="258" y2="57" />
-                      <line x1="26" y1="103" x2="258" y2="103" />
-                      <line x1="26" y1="126" x2="258" y2="126" />
-                      <line
-                        x1="26"
-                        y1="80"
-                        x2="258"
-                        y2="80"
-                        strokeDasharray="none"
-                        strokeOpacity="0.13"
-                      />
-                      <line
-                        x1="84"
-                        y1="18"
-                        x2="84"
-                        y2="140"
-                        strokeDasharray="none"
-                        strokeOpacity="0.055"
-                      />
-                      <line
-                        x1="142"
-                        y1="18"
-                        x2="142"
-                        y2="140"
-                        strokeDasharray="none"
-                        strokeOpacity="0.055"
-                      />
-                      <line
-                        x1="200"
-                        y1="18"
-                        x2="200"
-                        y2="140"
-                        strokeDasharray="none"
-                        strokeOpacity="0.055"
-                      />
-                    </g>
-                    <path
-                      d="M10 22v-8a4 4 0 0 1 4-4h8M258 10h8a4 4 0 0 1 4 4v8M270 134v8a4 4 0 0 1-4 4h-8M22 146h-8a4 4 0 0 1-4-4v-8"
-                      fill="none"
-                      stroke="#f5eddf"
-                      strokeOpacity="0.3"
-                      strokeWidth="1"
-                    />
-                    <path d={scope.lumaFill} fill={`url(#${scopeFillId})`} />
-                    {scope.traces.map((trace) => (
-                      <g key={trace.key}>
-                        <path
-                          d={trace.d}
+                      波形
+                    </button>
+                    <button
+                      type="button"
+                      className={scopeMode === "vec" ? "is-active" : ""}
+                      aria-pressed={scopeMode === "vec"}
+                      onClick={() => setScopeMode("vec")}
+                    >
+                      矢量
+                    </button>
+                  </div>
+
+                  {scopeMode === "wave" ? (
+                    <>
+                      <svg viewBox="0 0 280 156" role="img" aria-label="亮度与色彩波形示波器">
+                        <defs>
+                          <linearGradient id={scopeFillId} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stopColor="#f3ecdf" stopOpacity="0.15" />
+                            <stop offset="0.56" stopColor="#f3ecdf" stopOpacity="0.035" />
+                            <stop offset="1" stopColor="#f3ecdf" stopOpacity="0" />
+                          </linearGradient>
+                        </defs>
+                        <g
                           fill="none"
-                          stroke={trace.color}
-                          strokeOpacity={trace.opacity * 0.16}
-                          strokeWidth={trace.width + 4}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+                          stroke="#f5eddf"
+                          strokeOpacity="0.15"
+                          strokeWidth="0.8"
+                          strokeDasharray="1 4.5"
+                        >
+                          <line x1="34" y1="34" x2="234" y2="34" />
+                          <line x1="34" y1="57" x2="234" y2="57" />
+                          <line x1="34" y1="103" x2="234" y2="103" />
+                          <line x1="34" y1="126" x2="234" y2="126" />
+                          <line
+                            x1="34"
+                            y1="80"
+                            x2="234"
+                            y2="80"
+                            strokeDasharray="none"
+                            strokeOpacity="0.16"
+                          />
+                          <line
+                            x1="84"
+                            y1="24"
+                            x2="84"
+                            y2="138"
+                            strokeDasharray="none"
+                            strokeOpacity="0.06"
+                          />
+                          <line
+                            x1="134"
+                            y1="24"
+                            x2="134"
+                            y2="138"
+                            strokeDasharray="none"
+                            strokeOpacity="0.06"
+                          />
+                          <line
+                            x1="184"
+                            y1="24"
+                            x2="184"
+                            y2="138"
+                            strokeDasharray="none"
+                            strokeOpacity="0.06"
+                          />
+                        </g>
+                        <path d={scope.lumaFill} fill={`url(#${scopeFillId})`} />
+                        {scope.traces.map((trace) => (
+                          <g key={trace.key}>
+                            <path
+                              d={trace.d}
+                              fill="none"
+                              stroke={trace.color}
+                              strokeOpacity={trace.opacity * 0.16}
+                              strokeWidth={trace.width + 4}
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <path
+                              d={trace.d}
+                              fill="none"
+                              stroke={trace.color}
+                              strokeOpacity={trace.opacity}
+                              strokeWidth={trace.width}
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </g>
+                        ))}
+                        <g
+                          fontFamily="var(--font-mono)"
+                          fontSize="15"
+                          fill="#c4b8a6"
+                          textAnchor="start"
+                        >
+                          <text x="240" y="39">
+                            100
+                          </text>
+                          <text x="240" y="85">
+                            50
+                          </text>
+                          <text x="240" y="131">
+                            0
+                          </text>
+                        </g>
+                      </svg>
+                    </>
+                  ) : (
+                    <svg viewBox="0 0 264 156" role="img" aria-label="矢量色度示波器">
+                      <g fill="none" stroke="#f5eddf" strokeOpacity="0.16" strokeWidth="1">
+                        <circle cx={vecScope.cx} cy={vecScope.cy} r={vecScope.r} />
+                        <circle
+                          cx={vecScope.cx}
+                          cy={vecScope.cy}
+                          r={vecScope.r * 0.5}
+                          strokeDasharray="2 4"
                         />
-                        <path
-                          d={trace.d}
-                          fill="none"
-                          stroke={trace.color}
-                          strokeOpacity={trace.opacity}
-                          strokeWidth={trace.width}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+                        <line
+                          x1={vecScope.cx - vecScope.r - 8}
+                          y1={vecScope.cy}
+                          x2={vecScope.cx + vecScope.r + 8}
+                          y2={vecScope.cy}
+                        />
+                        <line
+                          x1={vecScope.cx}
+                          y1={vecScope.cy - vecScope.r - 8}
+                          x2={vecScope.cx}
+                          y2={vecScope.cy + vecScope.r + 8}
                         />
                       </g>
-                    ))}
-                    <g
-                      fontFamily="var(--font-mono)"
-                      fontSize="5.6"
-                      letterSpacing="0.05em"
-                      fill="#f5eddf"
-                      fillOpacity="0.34"
-                      textAnchor="end"
-                    >
-                      <text x="273" y="36">
-                        100
-                      </text>
-                      <text x="273" y="82">
-                        50
-                      </text>
-                      <text x="273" y="128">
-                        0
-                      </text>
-                    </g>
-                  </svg>
-                  <span className="studio__scope-label">WAVEFORM · 波形</span>
+                      <line
+                        x1={vecScope.cx}
+                        y1={vecScope.cy}
+                        x2={vecScope.cx + vecScope.r * 0.92}
+                        y2={vecScope.cy - vecScope.r * 0.4}
+                        stroke="#ffc470"
+                        strokeOpacity="0.3"
+                        strokeDasharray="3 4"
+                      />
+                      {[
+                        { a: -15, c: "#ff5b33" },
+                        { a: 45, c: "#ffd24b" },
+                        { a: 105, c: "#6be384" },
+                        { a: 165, c: "#4be0d2" },
+                        { a: 225, c: "#5aa8ff" },
+                        { a: 285, c: "#e56bff" },
+                      ].map(({ a, c }) => {
+                        const rad = (a * Math.PI) / 180;
+                        const x = vecScope.cx + Math.cos(rad) * (vecScope.r * 0.84);
+                        const y = vecScope.cy + Math.sin(rad) * (vecScope.r * 0.84);
+                        return (
+                          <rect
+                            key={a}
+                            x={x - 5.5}
+                            y={y - 5.5}
+                            width="11"
+                            height="11"
+                            rx="2"
+                            fill="none"
+                            stroke={c}
+                            strokeOpacity="0.75"
+                            strokeWidth="1.2"
+                          />
+                        );
+                      })}
+                      <g
+                        transform={`rotate(${vecScope.rotDeg} ${vecScope.centerX} ${vecScope.centerY})`}
+                      >
+                        <ellipse
+                          cx={vecScope.centerX}
+                          cy={vecScope.centerY}
+                          rx={vecScope.rx}
+                          ry={vecScope.ry}
+                          fill="#ffc470"
+                          fillOpacity="0.13"
+                          stroke="#ffc470"
+                          strokeOpacity="0.62"
+                          strokeWidth="1.3"
+                        />
+                        <ellipse
+                          cx={vecScope.centerX}
+                          cy={vecScope.centerY}
+                          rx={vecScope.rx * 0.66}
+                          ry={vecScope.ry * 0.62}
+                          fill="#ffd591"
+                          fillOpacity="0.12"
+                        />
+                      </g>
+                      <g fill="#ffe9c4">
+                        {vecScope.dots.map(([x, y, op], i) => (
+                          <circle key={i} cx={x} cy={y} r="1.1" opacity={op} />
+                        ))}
+                      </g>
+                      <circle cx={vecScope.cx} cy={vecScope.cy} r="1.8" fill="#f5eddf" />
+                    </svg>
+                  )}
                 </div>
                 <div className="studio__presets" role="group" aria-label="调色预设">
                   {GRADE_PRESETS.map((preset) => {

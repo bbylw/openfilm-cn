@@ -6,7 +6,7 @@
       <stop offset="1" stop-color="#e7a84e" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="ember" cx="92%" cy="88%" r="42%">
-      <stop offset="0" stop-color="#e2411f" stop-opacity=".22"/>
+      <stop offset="0" stop-color="#e2411f" stop-opacity=".24"/>
       <stop offset="1" stop-color="#e2411f" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="sun" cx="38%" cy="34%" r="72%">
@@ -32,7 +32,6 @@
   <rect width="1200" height="630" fill="url(#ember)"/>
   <rect width="1200" height="630" fill="url(#grain)"/>
 
-  <!-- film perforations -->
   <rect width="1200" height="30" fill="#040302"/>
   <rect y="2" width="1200" height="26" fill="url(#holes)"/>
   <rect y="600" width="1200" height="30" fill="#040302"/>
@@ -41,43 +40,66 @@
   <line x1="0" y1="590" x2="1200" y2="590" stroke="#f5eddf" stroke-opacity=".08"/>
 
   <!-- marquee -->
-  <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="3.2">
+  <g font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="15" letter-spacing="3.2">
     <text x="72" y="86" fill="#ffc470">OPENFILM PICTURES · 夜场放映</text>
-    <text x="1128" y="86" text-anchor="end" fill="#978b7c">MIT · LOCAL-FIRST · 4K · 60 FPS</text>
+    <text x="1128" y="86" text-anchor="end" fill="#b8ab99">MIT · LOCAL-FIRST · 4K · 60 FPS</text>
   </g>
   <line x1="72" y1="104" x2="1128" y2="104" stroke="#f5eddf" stroke-opacity=".14"/>
 
   <!-- projector sun badge -->
-  <g transform="translate(992 286)">
+  <g transform="translate(992 268)">
     <circle r="126" fill="none" stroke="#e7a84e" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="4 9"/>
+    <circle r="112" fill="none" stroke="#e7a84e" stroke-opacity=".16" stroke-width="1"/>
     <circle r="96" fill="url(#sun)"/>
     <circle r="96" fill="none" stroke="#fff3dc" stroke-opacity=".55" stroke-width="1"/>
-    <text y="-40" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" letter-spacing="2.4" fill="#3a1f0b">SC.01 · NOW SHOWING</text>
-    <text y="34" text-anchor="middle" font-family="'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', serif" font-weight="900" font-size="54" letter-spacing="4" fill="#1c0f06">开拍</text>
+    <text y="-40" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="12" letter-spacing="2" fill="#3a1f0b">SC.01 · NOW SHOWING</text>
+    <text y="34" text-anchor="middle" font-family="'Noto Serif SC', 'Noto Serif CJK SC', serif" font-weight="900" font-size="54" letter-spacing="4" fill="#1c0f06">开拍</text>
     <circle cx="76" cy="-76" r="9" fill="#e2411f"/>
     <circle cx="76" cy="-76" r="16" fill="none" stroke="#e2411f" stroke-opacity=".5"/>
   </g>
 
+  <!-- vector timeline miniature (right bottom) -->
+  <g transform="translate(852 430)">
+    <line x1="0" y1="0" x2="296" y2="0" stroke="#f5eddf" stroke-opacity=".18" stroke-width="1"/>
+    <g stroke="#f5eddf" stroke-opacity=".24" stroke-width="1">
+      <line x1="0" y1="-5" x2="0" y2="0"/><line x1="59" y1="-3" x2="59" y2="0"/>
+      <line x1="118" y1="-5" x2="118" y2="0"/><line x1="178" y1="-3" x2="178" y2="0"/>
+      <line x1="237" y1="-5" x2="237" y2="0"/><line x1="295" y1="-5" x2="295" y2="0"/>
+    </g>
+    <rect x="0" y="8" width="86" height="26" rx="4" fill="#e7a84e" fill-opacity=".88"/>
+    <rect x="92" y="8" width="88" height="26" rx="4" fill="#f5eddf" fill-opacity=".14" stroke="#f5eddf" stroke-opacity=".34"/>
+    <rect x="186" y="8" width="110" height="26" rx="4" fill="#e2411f" fill-opacity=".88"/>
+    <g font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="12" letter-spacing="1.5">
+      <text x="10" y="26" fill="#1c0f06">01 CUT</text>
+      <text x="102" y="26" fill="#f5eddf">02 ROLL</text>
+      <text x="196" y="26" fill="#fff5ea">03 GRADE</text>
+    </g>
+    <path d="M0 58 Q8 44 16 58 T32 58 T48 52 T64 64 T80 56 T96 46 T112 62 T128 56 T144 50 T160 60 T176 54 T192 64 T208 48 T224 58 T240 52 T256 62 T272 54 T296 58" fill="none" stroke="#e7a84e" stroke-opacity=".55" stroke-width="1.4"/>
+    <line x1="142" y1="-8" x2="142" y2="74" stroke="#ffc470" stroke-width="1.6"/>
+    <path d="M136 -8 h12 l-6 8 Z" fill="#ffc470"/>
+  </g>
+
   <!-- title -->
-  <text x="72" y="176" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" letter-spacing="3.2" fill="#e7a84e">把想法写进片场 · 把句子剪成电影</text>
-  <g font-family="'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif" font-weight="900" fill="#f5eddf">
+  <text x="72" y="176" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="14" letter-spacing="3.2" fill="#e7a84e">把想法写进片场 · 把句子剪成电影</text>
+  <g font-family="'Noto Serif SC', 'Noto Serif CJK SC', serif" font-weight="900" fill="#f5eddf">
     <text x="66" y="292" font-size="112" letter-spacing="-2">把一句话，</text>
-    <text x="66" y="416" font-size="112" letter-spacing="-2">剪成一部片<tspan fill="#ff5b33">。</tspan></text>
+    <text x="66" y="416" font-size="112" letter-spacing="-2">剪成一部片</text>
+    <circle cx="632" cy="399" r="11" fill="#ff5b33"/>
   </g>
-  <g font-family="'Instrument Serif', 'DejaVu Serif', Georgia, serif" font-style="italic" font-size="50" fill="#ffc470">
-    <text x="76" y="480">Cut. Change. Render.</text>
+  <g font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="50" fill="#ffc470">
+    <text x="76" y="482">Cut. Change. Render.</text>
   </g>
-  <text x="76" y="528" font-family="'Noto Sans CJK SC', 'DejaVu Sans', sans-serif" font-size="21" fill="#cec3b1">开源的 AI 视频智能体 —— 智能体写页面、找素材、剪辑，你指着任何东西说一句，再亲手修改。</text>
+  <text x="76" y="527" font-family="'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" font-size="20" fill="#cec3b1">开源的 AI 视频智能体 —— 智能体写页面、找素材、剪辑，你指着任何东西说一句，再亲手修改。</text>
 
   <!-- footer -->
-  <line x1="72" y1="544" x2="1128" y2="544" stroke="#f5eddf" stroke-opacity=".14"/>
-  <g transform="translate(68 552) scale(0.40)">
+  <line x1="72" y1="538" x2="1128" y2="538" stroke="#f5eddf" stroke-opacity=".14"/>
+  <g transform="translate(66 545) scale(0.40)">
     <path fill="#ffc470" d="M24 12H78a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H32v12h26a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H32v18a7 7 0 0 1-14 0V18a6 6 0 0 1 6-6Z"/>
-    <circle cx="93" cy="16" r="8" fill="#ff5b33"/>
+    <circle cx="93.5" cy="23" r="7.6" fill="#ff5b33"/>
   </g>
-  <text x="116" y="586" font-family="'Instrument Serif', 'DejaVu Serif', Georgia, serif" font-size="36" fill="#f5eddf">OpenFilm</text>
-  <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="2.4">
-    <text x="1128" y="566" text-anchor="end" fill="#978b7c">FILM.HTML · FRAME(T) · OPENFILM STUDIO</text>
-    <text x="1128" y="586" text-anchor="end" fill="#ffc470">OPENFILM.NDJP.NET</text>
+  <text x="114" y="578" font-family="'Instrument Serif', Georgia, serif" font-size="36" fill="#f5eddf">OpenFilm</text>
+  <g font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="13" letter-spacing="2.2">
+    <text x="1128" y="562" text-anchor="end" fill="#b8ab99">FILM.HTML · FRAME(T) · OPENFILM STUDIO</text>
+    <text x="1128" y="582" text-anchor="end" fill="#ffc470">OPENFILM.NDJP.NET</text>
   </g>
 </svg>

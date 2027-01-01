@@ -60,7 +60,7 @@ const faces = [
 const FALLBACK_FONTS = {
   sans: {
     400: "NotoSansCJK-Regular.ttc",
-    500: "NotoSansCJK-Medium.ttc",
+    500: "NotoSansCJK-Regular.ttc",
     700: "NotoSansCJK-Bold.ttc",
   },
   serif: {
