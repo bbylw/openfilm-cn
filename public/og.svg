@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="OpenFilm — 把一句话，剪成一部片。">
+  <rect width="1200" height="630" fill="#EDE5D6"/>
+  <g stroke="#141210" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M90 0V630M180 0V630M270 0V630M360 0V630M450 0V630M540 0V630M630 0V630M720 0V630M810 0V630M900 0V630M990 0V630M1080 0V630"/>
+  </g>
+  <rect x="0" y="0" width="1200" height="12" fill="#DD3E1B"/>
+  <g font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="17" letter-spacing="2.4" fill="#141210">
+    <text x="72" y="74">OPEN SOURCE AI VIDEO AGENT</text>
+    <text x="1128" y="74" text-anchor="end">MIT · LOCAL FIRST · 1.2</text>
+  </g>
+  <line x1="72" y1="96" x2="1128" y2="96" stroke="#141210" stroke-opacity="0.25"/>
+  <g fill="#DD3E1B">
+    <circle cx="1016" cy="286" r="92"/>
+  </g>
+  <circle cx="1016" cy="286" r="120" fill="none" stroke="#DD3E1B" stroke-width="1.4" stroke-dasharray="4 8"/>
+  <g font-family="'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', serif" font-weight="900" fill="#141210">
+    <text x="68" y="304" font-size="132" letter-spacing="-2">把一句话，</text>
+    <text x="68" y="466" font-size="132" letter-spacing="-2">剪成一部片<tspan fill="#DD3E1B">。</tspan></text>
+  </g>
+  <g font-family="'Instrument Serif', 'Times New Roman', Georgia, serif" font-style="italic" font-size="46" fill="#3D372E">
+    <text x="76" y="530">The cutting room, written in HTML.</text>
+  </g>
+  <line x1="72" y1="560" x2="1128" y2="560" stroke="#141210" stroke-opacity="0.25"/>
+  <g transform="translate(72 576) scale(0.5)">
+    <g fill="#141210">
+      <rect x="22" y="12" width="64" height="20" rx="5"/>
+      <rect x="25" y="44" width="47" height="19" rx="5"/>
+      <path d="M17 12H37Q40 12 40 15V27Q40 29 38.5 30.5L31 37V88Q31 92 27 92Q23 92 23 88V37L15.5 30.5Q14 29 14 27V15Q14 12 17 12Z"/>
+    </g>
+    <circle cx="82" cy="17" r="6" fill="#DD3E1B"/>
+  </g>
+  <text x="132" y="604" font-family="'Instrument Serif', 'Times New Roman', Georgia, serif" font-size="40" fill="#141210">OpenFilm</text>
+  <g font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace" font-size="16" letter-spacing="2" fill="#3D372E">
+    <text x="1128" y="590" text-anchor="end">FILM.HTML · FRAME(T) · 191 PLUGINS</text>
+    <text x="1128" y="614" text-anchor="end" fill="#DD3E1B">TC 00:00:00:00 / 24 FPS</text>
+  </g>
+</svg>

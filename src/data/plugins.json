@@ -1,0 +1,1721 @@
+[
+ {
+  "id": "dashscope",
+  "name": "Alibaba",
+  "summary": "阿里云百炼提供千问语音转写，支持词级时间戳。选择 Filetrans 会将音频上传至阿里云私有临时存储，临时链接有效期为 48 小时。Qwen Audio 3.1 TTS Next 可生成音效。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "brave",
+  "name": "Brave Search",
+  "summary": "Brave 自己的独立搜索索引，通过 Brave Search API 提供。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "cartesia",
+  "name": "Cartesia",
+  "summary": "Cartesia 的 Sonic 语音：快速、自然、逐词计时的配音，支持四十多种语言。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "elevenlabs",
+  "name": "ElevenLabs",
+  "summary": "AI 音频领域的领先者：几十种语言的逼真配音，以及音乐、音效和逐词计时的文字稿。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "fal",
+  "name": "fal.ai",
+  "summary": "快速的生成式媒体平台：Seedance 和可灵视频、FLUX 图片、音乐和音效。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "firecrawl",
+  "name": "Firecrawl",
+  "summary": "搜索网页并将正文保存为 Markdown。Ultra 模式使用 Alexandria 的付费数据源时会额外消耗积分。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "fishaudio",
+  "name": "Fish Audio",
+  "summary": "Fish Audio 的 S3 Pro 和 Drama 3：逐词计时的配音，支持六十多种语言；还有庞大的音色库、用录音克隆声音，以及语音转写。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "google",
+  "name": "Google",
+  "summary": "Google 的 Gemini API（来自 Google AI Studio）：Gemini 配音与转写、Nano Banana 图片和 Veo 视频，一个 key 全部搞定。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "groq",
+  "name": "Groq",
+  "summary": "用自研芯片做极速推理：Whisper 转写和 Orpheus 音色，几秒就好。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "inworld",
+  "name": "Inworld",
+  "summary": "Inworld 的实时语音：富有表现力、逐词计时的配音，支持数百种语言；还有 MiniMax 海螺 3 Turbo 生成的带声音视频。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "keenable",
+  "name": "Keenable",
+  "summary": "为 Agent 提供网页搜索和网页读取。不填 key 也能用，填了 key 会放宽限额。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "azure",
+  "name": "Microsoft Azure",
+  "summary": "微软的云服务。Azure AI Speech 提供数百种自然音色，覆盖一百多种语言。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "nasa",
+  "name": "NASA",
+  "summary": "NASA 拍摄的太空、火箭和地球的照片与视频。免费，不需要密钥；使用时请注明来自 NASA。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "openai",
+  "name": "OpenAI",
+  "summary": "ChatGPT 的开发者。它的 API 能用 GPT Image 生成图片，并用 GPT 翻译字幕。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "summary": "一个 key 用上多家的模型：来自 Google、OpenAI、字节跳动、快手等的图片和视频，由 OpenRouter 计费。用自己的 key 时，Seedance 用不了音色录音和参考视频：OpenRouter 只从网址取这些文件，而 OpenFilm 没有地方替你存放。需要的话请用 fal 或 OpenFilm 的服务。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "pexels",
+  "name": "Pexels",
+  "summary": "由大量摄影师社区提供的免费图库照片，可免费用在你的影片里。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "pixabay",
+  "name": "Pixabay",
+  "summary": "免费的图库图片、插画和矢量图，可免费用在你的影片里。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "tavily",
+  "name": "Tavily",
+  "summary": "专为 AI Agent 打造的搜索 API：结果附带网页正文，拿来就能读。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "mimo",
+  "name": "Xiaomi MiMo",
+  "summary": "小米的 MiMo 模型：自然的语音合成和准确的转写，汉语场景表现最好。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "internet-archive",
+  "name": "互联网档案馆",
+  "summary": "公有领域的老影片：20 世纪的新闻片、广告片、教学片和政府影片。不需要密钥。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "film",
+  "name": "影片",
+  "summary": "影片本身：它的写法、播放器和引擎，各个编辑器都基于它。",
+  "category": "connector",
+  "service": false,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "doubao",
+  "name": "火山引擎",
+  "summary": "火山引擎上的豆包语音：语音识别、语音合成 3.0、双人对话和声音复刻。使用 Speech API Key，并在服务控制台开通对应产品。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "volcengine",
+  "name": "火山引擎",
+  "summary": "字节跳动在火山方舟上的官方模型：Seedance 有声视频（2.0 Fast、Mini、2.0、2.5 Flash 和 2.6，最长 30 秒）、Seedream 5.5 图片，以及 Seed-Audio 1.5 音效和音乐。使用方舟 API Key。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "media",
+  "name": "素材",
+  "summary": "项目的素材：你自己的、OpenFilm 的免费素材库，以及你连接的服务。",
+  "category": "connector",
+  "service": false,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "wikimedia-commons",
+  "name": "维基共享资源",
+  "summary": "地点、人物、艺术、地图和历史的免费图片与视频。不需要密钥；每个素材都附上作者和授权。",
+  "category": "connector",
+  "service": true,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "cut",
+  "name": "剪辑",
+  "summary": "做片子、剪片子：画面、时间线和导出。",
+  "category": "edit",
+  "service": false,
+  "workbench": "cut",
+  "hasMcp": false
+ },
+ {
+  "id": "screening",
+  "name": "放映",
+  "summary": "看片子，指着要改的地方说一句。不用会剪辑。",
+  "category": "edit",
+  "service": false,
+  "workbench": "screening",
+  "hasMcp": false
+ },
+ {
+  "id": "capcut",
+  "name": "CapCut",
+  "summary": "在 CapCut 中查找特效和字体，查看云端草稿的剪辑内容。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "cardboard",
+  "name": "Cardboard",
+  "summary": "用 Cardboard 剪辑：智能体剪你 Cardboard 项目里的素材，加上字幕、音效和标题，再导出成片。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "descript",
+  "name": "Descript",
+  "summary": "用 Descript 剪辑：智能体导入素材、转成文字稿、清理口误，剪出社媒短片并发布。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "eddie-ai",
+  "name": "Eddie AI",
+  "summary": "用 Eddie AI 出粗剪：智能体给几个小时的素材做场记，搭出故事，配上 B-roll、字幕和音乐。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "filestage",
+  "name": "Filestage",
+  "summary": "用 Filestage 审片：智能体看每一步审批走到哪了，读大家对片子的意见，再安排下一轮。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "frameio",
+  "name": "Frame.io",
+  "summary": "用 Frame.io 审片：智能体能读团队的批注、上传版本、取回素材。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "invideo",
+  "name": "invideo",
+  "summary": "在 invideo 里做视频：智能体上传素材、生成镜头、排好时间线，再导出来。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "kapwing",
+  "name": "Kapwing",
+  "summary": "用 Kapwing 剪辑：智能体把素材传上去，加字幕、翻译或配音，再把做好的视频拿回来。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "opusclip",
+  "name": "OpusClip",
+  "summary": "用 OpusClip 做短视频：智能体把长视频剪成带字幕的短片，修好后排期发布。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "picsart",
+  "name": "Picsart",
+  "summary": "用 Picsart 做成片：智能体把素材和照片接起来，加上调色、动效和动态标题，渲染好存进你的 Picsart Drive。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "premiere-pro",
+  "name": "Premiere Pro",
+  "summary": "剪切、重排视频并生成可编辑的 Premiere XML，核对素材与剪辑点。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "riverside",
+  "name": "Riverside",
+  "summary": "用 Riverside 剪辑：智能体剪你的录制，加人名条和品牌，剪出短片并发布。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "submagic",
+  "name": "Submagic",
+  "summary": "用 Submagic 做带字幕的短视频：智能体加上动态字幕、空镜、推拉和开头标题，或者把 YouTube 长视频剪成短片。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "sync-so",
+  "name": "sync.so",
+  "summary": "用 sync.so 对口型：智能体让画面里的人按新的声音张嘴，或者把视频配成别的语言。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "tella",
+  "name": "Tella",
+  "summary": "Tella 里的录屏：智能体剪你的录屏，加文字、布局和打码，再分享出去。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "videodb",
+  "name": "VideoDB",
+  "summary": "用 VideoDB 搜视频、剪片段：智能体按说了什么、画面里有什么找到片段，剪成短片。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "jianying",
+  "name": "剪映",
+  "summary": "让智能体用这台电脑上的剪映：把素材交给剪映的智能体去剪，打开你的草稿，导出的视频放进片子里。",
+  "category": "edit",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "avatar",
+  "name": "数字人",
+  "summary": "选择配好音色的数字人，输入文案生成口播视频，一键发送到剪辑。",
+  "category": "material",
+  "service": false,
+  "workbench": "avatar",
+  "hasMcp": false
+ },
+ {
+  "id": "canvas",
+  "name": "画布",
+  "summary": "做素材：在画布上摆开想法、参考和镜头，并生成。",
+  "category": "material",
+  "service": false,
+  "workbench": "canvas",
+  "hasMcp": false
+ },
+ {
+  "id": "blender",
+  "name": "Blender",
+  "summary": "让智能体用这台电脑上的 Blender：3D 标题、产品镜头和场景，直接渲染进你的项目。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "box",
+  "name": "Box",
+  "summary": "让智能体用你的 Box：在里面找素材，下载进片子，把成片传上去，开分享链接。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "brandfetch",
+  "name": "Brandfetch",
+  "summary": "从 Brandfetch 拿品牌素材：智能体查任何公司的 logo、颜色和字体，片子里不会用错。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "cloudinary",
+  "name": "Cloudinary",
+  "summary": "用你的 Cloudinary 媒体库：智能体找能用的图片和视频，做好的再传上去。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "coverr",
+  "name": "Coverr",
+  "summary": "用 Coverr 的免费视频素材：智能体按内容找镜头，竖屏的也有，选中的直接放进片子。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "depositphotos",
+  "name": "Depositphotos",
+  "summary": "用 Depositphotos 的素材：智能体搜照片、视频、音乐和音效，你选定的用套餐里的下载次数拿下来。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "dreamina",
+  "name": "Dreamina",
+  "summary": "用 Dreamina（即梦国际版）生成画面：智能体在你的画布上用 Seedream、Seedance 这些模型出图、出视频，花你自己的积分。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "dropbox",
+  "name": "Dropbox",
+  "summary": "让智能体用你的 Dropbox：找素材、图片和文档，放进片子里。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "egnyte",
+  "name": "Egnyte",
+  "summary": "用 Egnyte 里的文件：智能体在公司文件夹里找素材和文档，做好的再存回去。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "frontify",
+  "name": "Frontify",
+  "summary": "Frontify 里的品牌：智能体按你的品牌规范来，在片子里用你的标志、图片和模板。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "godot",
+  "name": "Godot",
+  "summary": "在 Godot 4 中搭建场景，制作物体和相机动画，渲染后回到 OpenFilm 剪辑。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "heygen",
+  "name": "HeyGen",
+  "summary": "用 HeyGen 做数字人视频：智能体写好稿子让你的数字人来讲，或者把视频翻译成别的语言。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "houdini",
+  "name": "Houdini",
+  "summary": "在 Houdini Apprentice 中制作物体和相机动画，渲染后带回 OpenFilm 剪辑，也可检查缓存序列。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "icons8",
+  "name": "Icons8",
+  "summary": "用 Icons8 的图标和插画：智能体找一套风格统一的图标，还有 Ouch 插画，用在标题、列表和信息图里。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "kling",
+  "name": "Kling AI",
+  "summary": "用 Kling AI（可灵国际站）做视频：智能体用你的账号把文字或图片做成镜头，花你自己的积分。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "libtv",
+  "name": "LibTV",
+  "summary": "在画布上排分镜，生成图片、视频和音频。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "magnific",
+  "name": "Magnific",
+  "summary": "用 Magnific（原 Freepik）：智能体在它的图库里找素材，也能生成图片、视频和声音，把图放大变清晰，花你自己的积分。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "mapbox",
+  "name": "Mapbox",
+  "summary": "用 Mapbox 做地图：智能体找地点、规划路线，给片子画出带标记和路线的地图。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "shutterstock",
+  "name": "Shutterstock",
+  "summary": "搜 Shutterstock：智能体找视频素材、图片、音乐和音效，给你看预览来挑。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "sketchup",
+  "name": "SketchUp",
+  "summary": "用 SketchUp 建 3D 模型：智能体按你的描述、草图或平面图建一个新模型，存成 SketchUp 文件。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "storyblocks",
+  "name": "Storyblocks",
+  "summary": "用 Storyblocks 的素材：智能体搜视频、音乐、音效、图片和模板，选中的用你的套餐下载来用。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "unity",
+  "name": "Unity",
+  "summary": "在 Unity 中搭建场景，制作物体和相机动画，渲染后回到 OpenFilm 剪辑。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "unreal-engine",
+  "name": "Unreal Engine",
+  "summary": "在虚幻引擎中布景、制作物体和相机动画，渲染后送回 OpenFilm 剪辑。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "unsplash",
+  "name": "Unsplash",
+  "summary": "在 Unsplash 找图：智能体给你的片子搜免费的高清照片和插画，挑中的存进你的收藏集。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "vecteezy",
+  "name": "Vecteezy",
+  "summary": "用 Vecteezy 的矢量图、照片和视频：智能体找合适的，选中的下载来用，还能存进你的收藏。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "veed",
+  "name": "VEED",
+  "summary": "用 VEED 让虚拟人讲稿子：你挑一个现成的虚拟人和声音，智能体把稿子变成口播视频。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "qiantu",
+  "name": "千图",
+  "summary": "用千图找素材、出图：智能体在千图的正版素材库里搜图片、插画和模板，也能用你的点数生成图片和视频。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "jimeng",
+  "name": "即梦",
+  "summary": "用即梦生成画面：智能体在你的即梦画布上用 Seedream、Seedance 这些模型出图、出视频，花你自己的积分。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "keling",
+  "name": "可灵",
+  "summary": "用可灵做视频：智能体用你的可灵账号把文字或图片做成镜头，花你自己的灵感值。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "baidu-netdisk",
+  "name": "百度网盘",
+  "summary": "让智能体用你的百度网盘：找素材，把网盘文件或分享链接下载进片子，上传成片，开分享链接。",
+  "category": "material",
+  "service": false,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "adobe",
+  "name": "Adobe",
+  "summary": "让智能体用 Adobe 的创作工具：Express、Firefly、Photoshop 修图和 Adobe Stock。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "after-effects",
+  "name": "After Effects",
+  "summary": "在 After Effects 中制作动画标题、渲染视频和检查合成。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "beautiful-ai",
+  "name": "Beautiful.ai",
+  "summary": "用 Beautiful.ai 做演示文稿：智能体用模板做、改演示文稿，导出，再分享链接。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "boords",
+  "name": "Boords",
+  "summary": "用 Boords 做分镜：智能体把脚本变成一格一格的分镜，读每一格上的批注，再开一个审阅链接。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "brightdeck",
+  "name": "Brightdeck",
+  "summary": "用 Brightdeck 做演示文稿：智能体先和你定好大纲，再做出幻灯片，导出 PowerPoint 或 PDF。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "canva",
+  "name": "Canva",
+  "summary": "用 Canva 的设计：智能体为片子找或做封面、缩略图和社交帖子。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "davinci-resolve",
+  "name": "DaVinci Resolve",
+  "summary": "把剪辑导入本机的 DaVinci Resolve Studio，给片段调色，再把渲染结果带回 OpenFilm 项目。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "eraser",
+  "name": "Eraser",
+  "summary": "在 Eraser 里画技术图：智能体画架构图、流程图和时序图，导出成 PNG 或 SVG。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "excalidraw",
+  "name": "Excalidraw+",
+  "summary": "在 Excalidraw+ 里画手绘风的图：智能体在你的工作区画流程图、图表和幻灯片，再变成图片拿回来。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "figma",
+  "name": "Figma",
+  "summary": "从 Figma 拿设计：智能体读你的画框、颜色和字体，做出一致的标题、封面和图形。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "flourish",
+  "name": "Flourish",
+  "summary": "让智能体用你的 Flourish 图表：读出图里的数字和样式，在片子里做成动画，也能新建、更新图表。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "gamma",
+  "name": "Gamma",
+  "summary": "用 Gamma 做演示和页面：智能体为你的片子做提案演示稿或一页说明。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "lottiefiles",
+  "name": "LottieFiles",
+  "summary": "用 LottieFiles Creator 做矢量动画：智能体把你的 logo、图标或插画做成动画，图层都能再改，能导出 Lottie 或视频。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "lucid",
+  "name": "Lucid",
+  "summary": "在 Lucid 里画图：智能体画流程图、思维导图、组织架构图，也能找到你已有的图，把其中一页变成图片放进片子。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "mermaid",
+  "name": "Mermaid",
+  "summary": "用 Mermaid 把文字变成图：智能体写出图的代码、检查对不对，变成图片拿回来，也能存进你的账号。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "miro",
+  "name": "Miro",
+  "summary": "用 Miro 里的故事板和情绪板：智能体读你的白板，也能把分镜计划贴回去。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "moda",
+  "name": "Moda",
+  "summary": "用 Moda 做设计：智能体按你的品牌做幻灯片、广告、社媒图和动态图形，都能在 Moda 里接着改。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "orshot",
+  "name": "Orshot",
+  "summary": "用 Orshot 套模板出图：智能体把内容填进你的模板，批量做成图片、视频和 PDF，还能直接发出去。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "pixso",
+  "name": "Pixso",
+  "summary": "让智能体用你的 Pixso 设计稿：读懂设计，把图层导出成 PNG、JPEG 或 SVG，也能把页面变回设计稿。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "spline",
+  "name": "Spline",
+  "summary": "在 Spline 里做 3D：智能体搭物体、做动画、改你的场景，再渲染成图片或视频。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "stewdio",
+  "name": "Stewdio",
+  "summary": "用 Stewdio 做动态图形：智能体按你说的做动画和品牌素材，之后可以在 Stewdio 的编辑器里细调。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "subframe",
+  "name": "Subframe",
+  "summary": "用 Subframe 设计界面：智能体在 Subframe 的画布上排出应用界面、仪表盘和网页。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "tldraw",
+  "name": "tldraw",
+  "summary": "在 tldraw 的白板上一起画：智能体在你的画板上画，你看着它动手，它还能挪动内容、写评论。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "whimsical",
+  "name": "Whimsical",
+  "summary": "在 Whimsical 里画流程图、思维导图和线框图：智能体来画、改你的画板，再把画板变成图片放进片子。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "canva-cn",
+  "name": "可画",
+  "summary": "用可画做设计：智能体为片子找或做封面、海报和社媒图，做好的能在可画里接着改。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "gaoding",
+  "name": "稿定",
+  "summary": "用稿定做图：智能体做封面、海报和商品图，也能抠图，素材从你的稿定素材库里取、做好存回去。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "huaban",
+  "name": "花瓣",
+  "summary": "用你的花瓣画板：智能体看你收集的参考图，照着定片子的风格，新找到的也能收进画板。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "mastergo",
+  "name": "莫高设计 MasterGo",
+  "summary": "让智能体用你的莫高设计稿：读出布局、颜色、文字和矢量图形，在片子里照样做出来、动起来。",
+  "category": "picture",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "cleanvoice",
+  "name": "Cleanvoice",
+  "summary": "用 Cleanvoice 清理人声：智能体去掉「嗯啊」、结巴、长停顿、口水音和回声，音量也调匀。",
+  "category": "sound",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "epidemic-sound",
+  "name": "Epidemic Sound",
+  "summary": "用 Epidemic Sound 给片子配乐：智能体找合适的音乐和音效，把曲子剪到片长，还能配旁白。",
+  "category": "sound",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "happyscribe",
+  "name": "HappyScribe",
+  "summary": "用 HappyScribe 转写：智能体把录音录像转成文字，查找、改正句子，再把文稿或字幕拿回来。",
+  "category": "sound",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "loudly",
+  "name": "Loudly",
+  "summary": "用 Loudly 做音乐：智能体按你的描述写配乐或歌曲，拆分轨道、改编、做母带，再下载下来。",
+  "category": "sound",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "scriptivox",
+  "name": "Scriptivox",
+  "summary": "用 Scriptivox 转写：智能体把录音录像转成带说话人和时间的文字，导出 SRT 或 WebVTT 字幕。",
+  "category": "sound",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "sound",
+  "name": "声音",
+  "summary": "用本地 AI 修复人声，也可以让 AI 把整部影片的声音一次调好。",
+  "category": "sound",
+  "service": false,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "aigei",
+  "name": "爱给网",
+  "summary": "在爱给网找音效和配乐：智能体搜音效、音乐、视频和图片素材，先给你听、给你看，再把选中的拿来用。",
+  "category": "sound",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "browser",
+  "name": "浏览器",
+  "summary": "聊天旁边的网页：查资料、找参考，不用离开项目。",
+  "category": "tool",
+  "service": false,
+  "workbench": "browser",
+  "hasMcp": false
+ },
+ {
+  "id": "one-of-ten",
+  "name": "1of10",
+  "summary": "用 1of10 找选题：智能体找出 YouTube 上比自家平时火得多的视频，再给你写标题、选题和封面。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "airtable",
+  "name": "Airtable",
+  "summary": "用 Airtable 里的内容日历和进度表：智能体读你的记录，做完片子再更新回去。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "asana",
+  "name": "Asana",
+  "summary": "让智能体用你的 Asana：看任务里的要求、评论和附件，把成片传到任务上，写评论。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "atlassian",
+  "name": "Atlassian",
+  "summary": "用 Jira 和 Confluence：智能体读页面和工单里的脚本、需求，片子做好再更新回去。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "basecamp",
+  "name": "Basecamp",
+  "summary": "用你的 Basecamp 项目：智能体读需求和讨论，勾掉做完的待办，再发一条片子的进度。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "beehiiv",
+  "name": "beehiiv",
+  "summary": "用 beehiiv 上的邮件通讯：智能体读你发过的内容和数据，帮你策划更容易火的视频。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "bitly",
+  "name": "Bitly",
+  "summary": "用 Bitly 做短链接和二维码：智能体给片子生成链接，把二维码放到画面上，还能告诉你有多少人点。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "brevo",
+  "name": "Brevo",
+  "summary": "用 Brevo 发邮件：智能体围绕你的片子写好群发邮件、存成草稿，还能看以前的效果。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "brightcove",
+  "name": "Brightcove",
+  "summary": "Brightcove 上的视频：智能体管理视频、字幕和播放器，再看观看数据。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "buffer",
+  "name": "Buffer",
+  "summary": "用 Buffer 发帖：智能体为你的视频写好帖子，排到各个平台上。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "bundle-social",
+  "name": "bundle.social",
+  "summary": "用 bundle.social 发布：智能体把片子传上去，发到或排到你在那里绑定的账号，一共支持 14 个平台。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "circleback",
+  "name": "Circleback",
+  "summary": "让智能体用你的 Circleback 会议：带说话人和时间的文字稿、纪要、待办，还有录像的下载链接。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "clickup",
+  "name": "ClickUp",
+  "summary": "用 ClickUp 里的任务和文档：智能体读需求和脚本，片子做完更新任务。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "composio",
+  "name": "Composio",
+  "summary": "这里没有的应用，可以借你自己的 Composio 账号来用：在那边绑好应用，智能体就能读取和操作。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "craft",
+  "name": "Craft",
+  "summary": "让智能体用你的 Craft：读写文档、每日笔记和任务，比如脚本、分镜表和计划。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "deepl",
+  "name": "DeepL",
+  "summary": "用 DeepL 翻译：智能体把字幕、标题和稿子译成别的语言，也能帮你改正、润色文字。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "evernote",
+  "name": "Evernote",
+  "summary": "Evernote 笔记：智能体在你的笔记里找视频的点子和资料，再把笔记和待办写回去。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "fastmail",
+  "name": "Fastmail",
+  "summary": "让智能体用你的 Fastmail：搜索和读邮件、起草回复，打理日历和联系人。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "fathom",
+  "name": "Fathom",
+  "summary": "让智能体用你的 Fathom 会议：找到谁说过什么，读带时间的文字稿，每一刻都有链接。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "fellow",
+  "name": "Fellow",
+  "summary": "让智能体用你的 Fellow 会议：搜索会议，读议程、摘要、文字稿和待办。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "fibery",
+  "name": "Fibery",
+  "summary": "让智能体用你的 Fibery 工作区：查找和编辑条目，为你的流程搭数据库，做报表。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "files-com",
+  "name": "Files.com",
+  "summary": "从 Files.com 分享：智能体在你的 Files.com 里找文件和文件夹，做成分享链接发出去，可设收件人和通知。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "fireflies",
+  "name": "Fireflies",
+  "summary": "用 Fireflies 的通话逐字稿：智能体在你的会议里找金句和反馈，用来写脚本、改片子。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "flomo",
+  "name": "flomo 浮墨笔记",
+  "summary": "让智能体用你的 flomo 笔记：按关键词或意思找到你随手记下的想法，写成稿子。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "flowus",
+  "name": "FlowUs 息流",
+  "summary": "让智能体用你的 FlowUs 息流：搜索、读取页面来写稿，也能把稿子和表格写回去。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "framer",
+  "name": "Framer",
+  "summary": "你的 Framer 网站：智能体把视频和文字放到页面上，你说发布再发布。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "github",
+  "name": "GitHub",
+  "summary": "在 GitHub 上协作：智能体读你的代码库，开和回复议题，审拉取请求。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "grain",
+  "name": "Grain",
+  "summary": "让智能体用你的 Grain 会议：搜通话、读文字稿和笔记、找原话、剪片段。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "granola",
+  "name": "Granola",
+  "summary": "用 Granola 的会议笔记：智能体读你开会说过的话，写脚本、需求和修改清单。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "hugging-face",
+  "name": "Hugging Face",
+  "summary": "给智能体接上 Hugging Face：找开源模型、数据集和论文，用你挑好的 AI 应用（Spaces）。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "jotform",
+  "name": "Jotform",
+  "summary": "让智能体用你的 Jotform：做表单和表格，汇总别人填的内容，准备要签字的文件，比如肖像授权书。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "kajabi",
+  "name": "Kajabi",
+  "summary": "Kajabi 上的课程：智能体围绕你的视频起草课程、落地页、文章和邮件。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "kit",
+  "name": "Kit",
+  "summary": "用 Kit 发邮件通讯：智能体为你的新视频写好邮件，排期发送，再看邮件的数据。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "klaviyo",
+  "name": "Klaviyo",
+  "summary": "店铺发视频邮件用 Klaviyo：智能体起草带视频的邮件、挑出要发的人群，还能看之前的效果。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "krisp",
+  "name": "Krisp",
+  "summary": "让智能体用你的 Krisp 会议：搜索、读纪要和文字稿，还能拿到录音的下载链接。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "lark",
+  "name": "Lark",
+  "summary": "Lark 文档和群聊：智能体读你的脚本和需求，写文档，在群里找大家说过的话。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "linear",
+  "name": "Linear",
+  "summary": "用 Linear 里的任务和项目：智能体读上线了什么来做发布视频，也把视频的活记成任务。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "livestorm",
+  "name": "Livestorm",
+  "summary": "用 Livestorm 办网络研讨会：智能体建活动和场次、帮人报名，读出出席、聊天和提问。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "mailchimp",
+  "name": "Mailchimp",
+  "summary": "用 Mailchimp 把片子发到邮箱：智能体写好邮件，放上能点开片子的封面图，发完再看效果。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "mailerlite",
+  "name": "MailerLite",
+  "summary": "让智能体用你的 MailerLite：围绕片子起草一期邮件，管理订阅者和表单，还能看效果。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "make",
+  "name": "Make",
+  "summary": "用你的 Make 场景：智能体运行你在 Make 里搭好的自动化，连到上千个应用。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "metricool",
+  "name": "Metricool",
+  "summary": "用 Metricool 管社媒：智能体给你的视频排好帖子，再看各平台的数据。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "monday",
+  "name": "monday.com",
+  "summary": "用 monday.com 上的制作看板：智能体读你的条目，片子做到哪一步就更新到哪一步。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "mux",
+  "name": "Mux",
+  "summary": "把视频放到 Mux：智能体上传你的片子，拿到播放链接，也能看观看数据。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "notion",
+  "name": "Notion",
+  "summary": "从 Notion 拿脚本和分镜表：智能体读你的页面，也能把做好的写回去。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "otter",
+  "name": "Otter.ai",
+  "summary": "让智能体用你的 Otter.ai 记录：搜索对话，读标明说话人的文字稿。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "plaud",
+  "name": "Plaud",
+  "summary": "让智能体用你的 Plaud 录音：列出录音，读每一条的摘要，还有带说话人和时间的文字稿。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "read-ai",
+  "name": "Read AI",
+  "summary": "Read AI 会议记录：智能体读会议的总结和逐字稿，用来写脚本、需求和修改清单。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "readwise",
+  "name": "Readwise",
+  "summary": "让智能体用你的 Readwise：找到你划过的句子、摘录和存下的文章，照着你读过的写稿子。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "restream",
+  "name": "Restream",
+  "summary": "用 Restream 直播：智能体把直播设到 YouTube、Twitch 等 30 多个平台，再从直播里剪短片。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "shopify",
+  "name": "Shopify",
+  "summary": "给 Shopify 商品加视频：你点头后，智能体把成片上传到店铺，放到商品页上。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "smartsheet",
+  "name": "Smartsheet",
+  "summary": "让智能体用你的 Smartsheet：读排期表或分镜表，片子有进展就更新，还能写评论。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "tactiq",
+  "name": "Tactiq",
+  "summary": "让智能体用你的 Tactiq 会议：找到会议，引用原话，带说话人、时间和直达那一刻的链接。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "tally",
+  "name": "Tally",
+  "summary": "让智能体用你的 Tally：做报名、试镜、反馈表单，你说发布才发布，还能读收到的内容。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "tldv",
+  "name": "tl;dv",
+  "summary": "让智能体用你的 tl;dv 会议：搜通话，读文字稿、笔记和参会人。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "todoist",
+  "name": "Todoist",
+  "summary": "用 Todoist 里的待办：智能体读你的视频点子，把下一步加成任务。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "trello",
+  "name": "Trello",
+  "summary": "Trello 看板：智能体读你的视频卡片和清单，做完一项就往前挪一格。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "typeform",
+  "name": "Typeform",
+  "summary": "让智能体用你的 Typeform：写问卷或报名表，给你看过再发布，还能读回收到的答案。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "typefully",
+  "name": "Typefully",
+  "summary": "用 Typefully 发帖：智能体为你的视频写好 X、LinkedIn、Threads、Bluesky 上的帖子和长串，排期发布。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "upload-post",
+  "name": "Upload-Post",
+  "summary": "用 Upload-Post 发布：智能体把片子传一次，就发到你在那里绑定的各个账号，现在发或定时发。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "vidiq",
+  "name": "vidIQ",
+  "summary": "用 vidIQ 做 YouTube 选题：智能体找关键词、热门和爆款视频，帮你策划有人看的视频。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "vimeo",
+  "name": "Vimeo",
+  "summary": "用 Vimeo 发布：智能体上传片子、填标题和简介，还能看数据。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "webflow",
+  "name": "Webflow",
+  "summary": "用你的 Webflow 网站：智能体把视频和文案放到你的页面和 CMS 里。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "wetransfer",
+  "name": "WeTransfer",
+  "summary": "用 WeTransfer 发文件：智能体用你自己的 WeTransfer 账号把文件发出去，给你下载链接，或直接发邮件。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "windsor-ai",
+  "name": "Windsor.ai",
+  "summary": "用 Windsor.ai 发帖和看数据：智能体把内容发到 Instagram、Facebook、YouTube、LinkedIn 和 Threads，再对比各帖的表现。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "wispr-flow",
+  "name": "Wispr Flow",
+  "summary": "让智能体用你的 Wispr Flow 笔记：读会议摘要、文字稿和随手记，管理你的任务。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "wistia",
+  "name": "Wistia",
+  "summary": "让智能体用你的 Wistia：上传做好的片子，在文字稿里找片段、剪出来，再看观众看到了哪。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "wix",
+  "name": "Wix",
+  "summary": "用你的 Wix 网站：智能体把视频、文章和文案加到网站上，并保持更新。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "wordpress",
+  "name": "WordPress.com",
+  "summary": "用你的 WordPress.com 网站：智能体围绕视频写文章，放到你的网站上。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "wrike",
+  "name": "Wrike",
+  "summary": "让智能体用你的 Wrike：读需求和评论，给片子建任务，把成片附上去送审。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "zapier",
+  "name": "Zapier",
+  "summary": "经 Zapier 连上千个应用：你在 Zapier 里设好的应用，从 Google 表格到 Slack，智能体都能用。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "zernio",
+  "name": "Zernio",
+  "summary": "用 Zernio 发布：智能体把片子传上去，发到或排到 TikTok、YouTube、Instagram 等平台，之后再看数据。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "wecom",
+  "name": "企业微信",
+  "summary": "让智能体用你的企业微信：从微盘取素材，把成片传到微盘，你同意后发进会话。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "weibo",
+  "name": "微博",
+  "summary": "在这里用微博：智能体发文字和图片、看评论、回评论，还能查大家在聊什么。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "iqiyihao",
+  "name": "爱奇艺号",
+  "summary": "发到你的爱奇艺号：你确认标题和封面后，智能体上传发布，之后帮你看审核结果和播放数据。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": false
+ },
+ {
+  "id": "computer",
+  "name": "电脑操作",
+  "summary": "查看和操作你指定的桌面应用。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "tencent-meeting",
+  "name": "腾讯会议",
+  "summary": "用腾讯会议的录制和纪要：智能体找到那场会，读逐字稿和智能纪要，挑出能用的话。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "tencent-docs",
+  "name": "腾讯文档",
+  "summary": "腾讯文档：智能体读你的脚本和表格，为片子做文档、表格、幻灯片和思维导图。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ },
+ {
+  "id": "feishu",
+  "name": "飞书",
+  "summary": "飞书文档和群聊：智能体读你的脚本和需求，写文档，在群里找大家说过的话。",
+  "category": "tool",
+  "service": false,
+  "workbench": null,
+  "hasMcp": true
+ }
+]
