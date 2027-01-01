@@ -1,7 +1,8 @@
-import { useEffect, type CSSProperties } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { CopyCommand } from "../components/Copy";
 import { EcosystemDirectory } from "../components/EcosystemDirectory";
 import { FormatLab } from "../components/FormatLab";
+import { HeroCinema } from "../components/HeroCinema";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { StartBlock } from "../components/StartBlock";
@@ -17,7 +18,7 @@ const EDITORS = [
     en: "Screening",
     lead: "大屏看片，指着说。",
     body: "点一个时刻、拖过一段，或在画面上圈出一块，智能体就知道你指的是哪里。不用会剪辑，也能把想法说清楚。",
-    footer: "看片 · 指向 · 说一下句",
+    footer: "看片 · 指向 · 说一句",
     action: "在放映视角里试一试",
   },
   {
@@ -36,7 +37,7 @@ const EDITORS = [
     zh: "画布",
     en: "Canvas",
     lead: "把想法先摆开。",
-    body: "笔记、图片、片段、声音并排放在白板上，用你选的服务逐个生成，再按顺序送上时间线。",
+    body: "笔记、图片、片段、声音并排铺在画布上，用你选的服务逐个生成，再按顺序送上时间线。",
     footer: "参考 · 素材 · 分镜",
     action: "在画布视角里试一试",
   },
@@ -110,211 +111,210 @@ const DOC_LINKS = [
   },
 ];
 
+const TICKER = [
+  "OPENFILM PICTURES",
+  "把一句话，剪成一部片",
+  "四间剪辑室",
+  "指着说，说一句就改",
+  "film.html",
+  "开放格式",
+  "MIT · 本地优先",
+  "4K · 60FPS",
+  "CUT. CHANGE. RENDER.",
+];
+
 function openStudio(mode: string) {
   window.dispatchEvent(new CustomEvent("openfilm:studio-mode", { detail: mode }));
 }
 
+function SceneHead({
+  code,
+  zh,
+  en,
+  id,
+  title,
+  lead,
+}: {
+  code: string;
+  zh: string;
+  en: string;
+  id: string;
+  title: ReactNode;
+  lead: string;
+}) {
+  return (
+    <header className="scene-head" data-reveal>
+      <div className="scene-head__meta">
+        <span className="scene-head__code">{code}</span>
+        <span className="scene-head__rule" aria-hidden="true" />
+        <span className="scene-head__zh">{zh}</span>
+        <em className="scene-head__en">{en}</em>
+      </div>
+      <div className="scene-head__body">
+        <h2 className="scene-head__title" id={id}>
+          {title}
+        </h2>
+        <p className="scene-head__lead">{lead}</p>
+      </div>
+    </header>
+  );
+}
+
 function ScreeningArt() {
   return (
-    <svg
-      className="editor-card__svg editor-card__svg--screening"
-      viewBox="0 0 300 188"
-      aria-hidden="true"
-    >
-      <rect
-        x="16"
-        y="12"
-        width="268"
-        height="164"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.22"
-      />
-      <path
-        d="M16 44V12h32M252 12h32v32M284 144v32h-32M48 176H16v-32"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-      />
-      <text x="32" y="48" className="svg-mono">
-        POINT &amp; SAY
-      </text>
-      <circle cx="246" cy="48" r="7" className="svg-fill-signal" />
-      <circle
-        cx="130"
-        cy="100"
-        r="35"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeDasharray="3 5"
-      />
-      <circle cx="130" cy="100" r="21" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M124 88 146 100l-22 12Z" fill="currentColor" />
-      <path
-        d="m206 84 10 25 5-9 10-2Z"
-        fill="#DD3E1B"
-        stroke="#EDE5D6"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <rect x="48" y="140" width="90" height="3" className="svg-fill-signal" />
-      <text x="48" y="160" className="svg-mono svg-mono--faint">
-        SCENE 02 · 00:14
-      </text>
-    </svg>
+    <div className="art art--screening" aria-hidden="true">
+      <span className="art-screening__sun" />
+      <span className="art-screening__ridge art-screening__ridge--far" />
+      <span className="art-screening__ridge art-screening__ridge--near" />
+      <span className="art-screening__road" />
+      <span className="art-screening__car">
+        <i />
+        <i />
+      </span>
+      <span className="art-screening__hotspot">
+        <i />
+      </span>
+      <span className="art-screening__pointer" />
+      <div className="art-screening__copy">
+        <span className="art-screening__kicker">SHOT 02 · 放映中</span>
+        <p>
+          第三镜，
+          <br />
+          <em>再亮一点。</em>
+        </p>
+      </div>
+      <span className="art-screening__sub">指着画面，说一句就行</span>
+    </div>
   );
 }
 
 function CutArt() {
   return (
-    <svg
-      className="editor-card__svg editor-card__svg--cut"
-      viewBox="0 0 300 188"
-      aria-hidden="true"
-    >
-      <text x="18" y="24" className="svg-mono svg-mono--faint">
-        V1 / TITLES
-      </text>
-      <rect x="18" y="32" width="70" height="26" rx="2" fill="currentColor" />
-      <rect x="92" y="32" width="102" height="26" rx="2" className="svg-fill-signal" />
-      <rect x="198" y="32" width="58" height="26" rx="2" fill="currentColor" fillOpacity="0.82" />
-      <text x="18" y="86" className="svg-mono svg-mono--faint">
-        V2 / FOOTAGE
-      </text>
-      <rect x="18" y="94" width="110" height="30" rx="2" fill="currentColor" fillOpacity="0.88" />
-      <rect x="132" y="94" width="64" height="30" rx="2" fill="#B67B45" />
-      <rect x="200" y="94" width="88" height="30" rx="2" fill="currentColor" fillOpacity="0.7" />
-      <text x="18" y="148" className="svg-mono svg-mono--faint">
-        A1 / MUSIC
-      </text>
-      <rect x="18" y="156" width="270" height="18" rx="2" fill="currentColor" fillOpacity="0.1" />
-      <g className="svg-fill-signal" opacity="0.9">
-        {Array.from({ length: 38 }, (_, i) => (
-          <rect
-            key={i}
-            x={24 + i * 7}
-            y={165 - (3 + Math.abs(Math.sin(i * 0.6) * Math.cos(i * 0.17)) * 6)}
-            width="3"
-            height={6 + Math.abs(Math.sin(i * 0.6) * Math.cos(i * 0.17)) * 12}
-          />
+    <div className="art art--cut" aria-hidden="true">
+      <div className="art-cut__ruler">
+        {Array.from({ length: 14 }, (_, i) => (
+          <i key={i} />
         ))}
-      </g>
-      <line x1="182" y1="18" x2="182" y2="180" className="svg-stroke-signal" strokeWidth="2" />
-      <path d="m175 18 14 0-7 11z" className="svg-fill-signal" />
-      <text x="190" y="26" className="svg-mono svg-mono--signal">
-        00:05:12
-      </text>
-    </svg>
+      </div>
+      <div className="art-cut__tc">
+        <span>00:07:08</span>
+        <em>24 FPS</em>
+      </div>
+      <div className="art-cut__tracks">
+        <div className="art-cut__row">
+          <span className="art-cut__head">V1</span>
+          <div className="art-cut__lane">
+            <span
+              className="art-cut__clip art-cut__clip--gold"
+              style={{ left: "0%", width: "24%" }}
+            >
+              <b>01 标题</b>
+            </span>
+            <span
+              className="art-cut__clip art-cut__clip--cream"
+              style={{ left: "26%", width: "22%" }}
+            >
+              <b>02 日出</b>
+            </span>
+            <span
+              className="art-cut__clip art-cut__clip--ember"
+              style={{ left: "50%", width: "30%" }}
+            >
+              <b>03 分屏</b>
+            </span>
+            <span
+              className="art-cut__clip art-cut__clip--dark"
+              style={{ left: "82%", width: "18%" }}
+            >
+              <b>04 开拍</b>
+            </span>
+          </div>
+        </div>
+        <div className="art-cut__row">
+          <span className="art-cut__head">A1</span>
+          <div className="art-cut__lane art-cut__lane--audio">
+            {Array.from({ length: 44 }, (_, i) => (
+              <i
+                key={i}
+                style={{
+                  height: `${18 + Math.abs(Math.sin(i * 0.5) * Math.cos(i * 0.17 + 0.5)) * 74}%`,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <span className="art-cut__playhead" />
+    </div>
   );
 }
 
 function CanvasArt() {
   return (
-    <svg
-      className="editor-card__svg editor-card__svg--canvas"
-      viewBox="0 0 300 188"
-      aria-hidden="true"
-    >
-      <path
-        d="M92 72C130 82 142 118 176 114"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.4"
-        strokeDasharray="4 5"
-      />
-      <path
-        d="M210 74c16 22 22 34 28 54"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.4"
-        strokeDasharray="4 5"
-      />
-      <g transform="rotate(-4 86 72)">
-        <rect
-          x="26"
-          y="30"
-          width="120"
-          height="86"
-          rx="3"
-          fill="#F5EFE3"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <circle cx="86" cy="26" r="6" className="svg-fill-signal" />
-        <rect x="42" y="58" width="52" height="5" fill="currentColor" />
-        <rect x="42" y="72" width="86" height="3" fill="currentColor" fillOpacity="0.35" />
-        <rect x="42" y="82" width="64" height="3" fill="currentColor" fillOpacity="0.35" />
-        <rect x="42" y="98" width="38" height="8" className="svg-fill-signal" />
-      </g>
-      <g transform="rotate(3 204 84)">
-        <rect x="154" y="38" width="104" height="92" rx="3" fill="currentColor" />
-        <circle cx="206" cy="34" r="6" className="svg-fill-signal" />
-        <circle cx="226" cy="70" r="18" fill="#DD3E1B" />
-        <path
-          d="M164 114c18-26 30-26 44-8 12-20 28-22 42-2v26h-86Z"
-          fill="#F5EFE3"
-          fillOpacity="0.88"
-        />
-      </g>
-      <g transform="rotate(-2 230 152)">
-        <rect x="180" y="132" width="90" height="34" rx="3" fill="#DD3E1B" />
-        <rect x="192" y="144" width="38" height="3" fill="#F3ECDF" />
-        <rect x="192" y="152" width="56" height="3" fill="#F3ECDF" fillOpacity="0.6" />
-      </g>
-      <text x="22" y="160" className="svg-mono">
-        04 CARDS / IDEAS
-      </text>
-    </svg>
+    <div className="art art--canvas" aria-hidden="true">
+      <div className="art-canvas__note art-canvas__note--a">
+        <i className="art-canvas__pin" />
+        <div className="art-canvas__thumb" />
+        <strong>画面参考</strong>
+        <em>黄昏 · 3.2 秒</em>
+      </div>
+      <div className="art-canvas__note art-canvas__note--b">
+        <i className="art-canvas__pin" />
+        <span className="art-canvas__tag">SCRIPT</span>
+        <p>
+          一句描述
+          <br />
+          三个镜头
+          <br />
+          <em>一声开拍。</em>
+        </p>
+      </div>
+      <div className="art-canvas__note art-canvas__note--c">
+        <i className="art-canvas__pin" />
+        <span className="art-canvas__wave">
+          {Array.from({ length: 22 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                height: `${20 + Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 70}%`,
+              }}
+            />
+          ))}
+        </span>
+        <strong>环境铺底</strong>
+        <em>淡入 1s</em>
+      </div>
+      <span className="art-canvas__hint">选一张，送上时间线</span>
+    </div>
   );
 }
 
 function ColorArt() {
   return (
-    <svg
-      className="editor-card__svg editor-card__svg--color"
-      viewBox="0 0 300 188"
-      aria-hidden="true"
-    >
-      <circle
-        cx="84"
-        cy="96"
-        r="56"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.18"
-        strokeWidth="16"
-      />
-      <path d="M84 40a56 56 0 0 1 48 28" fill="none" stroke="#DD3E1B" strokeWidth="16" />
-      <path d="M132 68a56 56 0 0 1 0 56" fill="none" stroke="#B67B45" strokeWidth="16" />
-      <path d="M132 124a56 56 0 0 1-48 28" fill="none" stroke="#6E6B4B" strokeWidth="16" />
-      <circle cx="84" cy="96" r="26" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <line x1="84" y1="60" x2="84" y2="132" stroke="currentColor" strokeOpacity="0.35" />
-      <line x1="48" y1="96" x2="120" y2="96" stroke="currentColor" strokeOpacity="0.35" />
-      <circle cx="102" cy="82" r="5.5" className="svg-fill-signal" />
-      <rect
-        x="170"
-        y="30"
-        width="112"
-        height="128"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.3"
-      />
-      <g className="svg-stroke-signal" strokeWidth="1.6" fill="none">
-        <path d="M180 86c14-2 18-28 30-28s16 44 34 42 20-34 30-26" />
-      </g>
-      <g stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.1" fill="none">
-        <path d="M180 100c16 4 22 22 36 20s22-34 38-28 16 30 24 26" />
-        <path d="M180 116c14 0 22-18 36-16s22 26 38 22 18-18 26-14" />
-      </g>
-      <text x="178" y="50" className="svg-mono">
-        WAVEFORM
-      </text>
-      <text x="178" y="146" className="svg-mono svg-mono--faint">
-        LOG + .CUBE LUT
-      </text>
-    </svg>
+    <div className="art art--color" aria-hidden="true">
+      <div className="art-color__wheel">
+        <i />
+      </div>
+      <div className="art-color__side">
+        <span className="art-color__label">GRADE / 日落暖调</span>
+        <div className="art-color__scope">
+          {Array.from({ length: 18 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                height: `${22 + Math.abs(Math.sin(i * 0.8 + 0.4)) * 68}%`,
+              }}
+            />
+          ))}
+        </div>
+        <div className="art-color__ramp" />
+        <span className="art-color__meta">LOG / .CUBE LUT / 4K</span>
+      </div>
+      <div className="art-color__split">
+        <span>RAW</span>
+        <span>GRADED</span>
+      </div>
+    </div>
   );
 }
 
@@ -325,26 +325,30 @@ const EDITOR_ART = {
   color: ColorArt,
 } as const;
 
+function Dust() {
+  return (
+    <div className="stage__dust" aria-hidden="true">
+      {Array.from({ length: 14 }, (_, i) => (
+        <i key={i} />
+      ))}
+    </div>
+  );
+}
+
 export function LandingPage() {
-  const reducedMotion = usePrefersReducedMotion();
   usePageMeta(
     "OpenFilm — 开源的 AI 视频智能体",
-    "OpenFilm 把 Claude Code、Codex 或任何编程智能体变成视频智能体，再给你一间能亲手改一切的剪辑室。一部片子就是一个带 film.html 的文件夹，每个镜头是一个网页。",
+    "把一句话，剪成一部片。OpenFilm 把任意编程智能体变成视频智能体，配一间能亲手修改一切的剪辑室。MIT 开源，本地优先。",
     "/",
   );
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const root = document.documentElement;
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    if (reducedMotion) {
-      nodes.forEach((node) => node.classList.add("is-visible"));
-      return;
-    }
+    if (reducedMotion) return;
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (!("IntersectionObserver" in window) || !targets.length) return;
     root.classList.add("reveal-ready");
-    if (typeof IntersectionObserver === "undefined") {
-      nodes.forEach((node) => node.classList.add("is-visible"));
-      return () => root.classList.remove("reveal-ready");
-    }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -354,9 +358,9 @@ export function LandingPage() {
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
-    nodes.forEach((node) => observer.observe(node));
+    for (const target of targets) observer.observe(target);
     return () => {
       observer.disconnect();
       root.classList.remove("reveal-ready");
@@ -368,216 +372,212 @@ export function LandingPage() {
       <SiteHeader />
 
       <main id="main" tabIndex={-1}>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__grain" aria-hidden="true" />
-          <div className="container hero__grid">
-            <div className="hero__main">
-              <p className="hero__kicker">
-                <span className="hero__rec" aria-hidden="true" />
-                <span>开源的 AI 视频智能体</span>
-                <em>Open source AI video agent</em>
-              </p>
-              <h1 className="hero__title" id="hero-title">
-                <span className="hero__title-line">把一句话，</span>
-                <span className="hero__title-line hero__title-line--indent">
-                  剪成一部片<span className="hero__dot">。</span>
+        <section className="stage" aria-labelledby="hero-title">
+          <div className="stage__beam" aria-hidden="true" />
+          <Dust />
+          <div className="container stage__inner">
+            <div className="stage__marquee" data-reveal>
+              <span className="stage__marquee-left">OPENFILM PICTURES 呈献</span>
+              <span className="stage__marquee-mid">
+                <i aria-hidden="true" /> 开源的 AI 视频智能体
+              </span>
+              <span className="stage__marquee-right">REEL 01 · 24 FPS · 2.39:1</span>
+            </div>
+
+            <div className="stage__poster">
+              <h1 className="stage__title" id="hero-title">
+                <span className="stage__title-line">把一句话，</span>
+                <span className="stage__title-line stage__title-line--shift">
+                  剪成一部片<span className="stage__dot">。</span>
                 </span>
               </h1>
-              <div className="hero__lower">
-                <p className="hero__lead">
+              <div className="stage__aside">
+                <p className="stage__latin">
+                  <em>Cut. Change. Render.</em>
+                </p>
+                <p className="stage__lead">
                   OpenFilm 把 Claude Code、Codex
                   或任何编程智能体变成视频智能体，再给你一间能亲手改一切的剪辑室。
                 </p>
-                <div className="hero__actions">
-                  <CopyCommand
-                    command="npx skills add openfilm/openfilm"
-                    label="安装技能"
-                    className="hero__command"
-                  />
-                  <div className="hero__buttons">
-                    <Link to="/docs/quickstart" className="btn btn--ink">
-                      开始制作
-                      <span aria-hidden="true">+</span>
-                    </Link>
-                    <a
-                      href="https://openfilm.dev/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn--ghost"
-                    >
-                      下载桌面版
-                    </a>
-                  </div>
-                  <p className="hero__fineprint">
-                    需要 Node 22.2+ 与 ffmpeg · 制作、编辑与渲染都在本地完成
-                  </p>
+                <div className="stage__actions">
+                  <Link to="/docs/quickstart" className="btn btn--gold">
+                    开始制作
+                    <span aria-hidden="true">+</span>
+                  </Link>
+                  <a
+                    href="https://openfilm.dev/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn--outline"
+                  >
+                    下载桌面版
+                  </a>
                 </div>
               </div>
             </div>
 
-            <aside className="hero__slate" aria-label="场记单">
-              <div className="hero__slate-top">
-                <span>CALL SHEET / 场记单</span>
-                <span>NO. 001</span>
-              </div>
-              <div className="hero__slate-title">
-                <span>片名</span>
-                <strong>第一部片</strong>
-                <em>First Film</em>
-              </div>
-              <dl className="hero__slate-list">
-                <div>
-                  <dt>导演</dt>
-                  <dd>你的编程智能体</dd>
-                </div>
-                <div>
-                  <dt>片长</dt>
-                  <dd>20 秒，或任意</dd>
-                </div>
-                <div>
-                  <dt>画幅</dt>
-                  <dd>16:9 · 最高 4K / 60fps</dd>
-                </div>
-                <div>
-                  <dt>格式</dt>
-                  <dd>film.html + 网页</dd>
-                </div>
-                <div>
-                  <dt>许可</dt>
-                  <dd>MIT · 本地优先</dd>
-                </div>
-              </dl>
-              <div className="hero__slate-bottom">
-                <span className="hero__slate-ready">
-                  <i aria-hidden="true" /> READY
-                </span>
-                <span>TC 00:00:00:00</span>
-              </div>
-            </aside>
-          </div>
-
-          <div className="container hero__studio" id="studio">
-            <div className="hero__studio-head">
-              <span className="hero__studio-label">
-                <i aria-hidden="true" />
-                THE CUTTING ROOM / 剪辑台
-              </span>
-              <span className="hero__studio-hint">
-                可直接操作：点选图层、拖时间线，或换一个视角
-              </span>
+            <div className="stage__cinema">
+              <HeroCinema />
             </div>
-            <StudioDemo />
+
+            <div className="stage__foot" data-reveal>
+              <CopyCommand
+                command="npx skills add openfilm/openfilm"
+                label="安装技能"
+                className="stage__command"
+              />
+              <ul className="stage__meta" aria-label="项目要点">
+                <li>
+                  <strong>MIT</strong>
+                  <span>开源许可</span>
+                </li>
+                <li>
+                  <strong>本地优先</strong>
+                  <span>无需账户</span>
+                </li>
+                <li>
+                  <strong>4K · 60fps</strong>
+                  <span>最高规格</span>
+                </li>
+                <li>
+                  <strong>12.9k</strong>
+                  <span>GitHub 星标</span>
+                </li>
+              </ul>
+              <p className="stage__fineprint">
+                需要 Node 22.2+ 与 ffmpeg · 制作、编辑与渲染都在本地完成
+              </p>
+            </div>
           </div>
         </section>
 
-        <div className="ticker" aria-hidden="true">
-          <div className="ticker__track">
+        <div className="filmstrip" aria-hidden="true">
+          <div className="filmstrip__track">
             {[0, 1].map((copy) => (
-              <div className="ticker__group" key={copy}>
-                <span>智能体做片子</span>
-                <i />
-                <span>你在旁边看着</span>
-                <i />
-                <span>指着任何东西说一句</span>
-                <i />
-                <span>再亲手修改</span>
-                <i />
-                <span className="ticker__serif">Cut. Change. Render.</span>
-                <i />
-                <span>MIT 许可</span>
-                <i />
-                <span>最高 4K · 60fps</span>
-                <i />
+              <div className="filmstrip__group" key={copy}>
+                {TICKER.map((item, index) => (
+                  <span key={`${copy}-${item}`} className={index % 3 === 0 ? "is-poster" : ""}>
+                    {item}
+                    <i />
+                  </span>
+                ))}
               </div>
             ))}
           </div>
         </div>
 
-        <section className="editors section" id="editors" aria-labelledby="editors-title">
+        <section className="scene scene--rooms" id="editors" aria-labelledby="editors-title">
           <div className="container">
-            <header className="section-head" data-reveal>
-              <div className="section-head__main">
-                <p className="eyebrow">
-                  <span>02</span> 四间编辑室 <em>Four rooms, one film</em>
-                </p>
-                <h2 className="section-title" id="editors-title">
+            <SceneHead
+              code="SC.01"
+              zh="四间剪辑室"
+              en="Four rooms, one film"
+              id="editors-title"
+              title={
+                <>
                   同一部片子，
                   <br />
-                  <span className="section-title__italic">四种</span>看它的方式。
-                </h2>
-              </div>
-              <p className="section-head__lead">
-                每个编辑器都是处理同一部片子的一种方式，在每一个里，都是你和智能体协同工作。四个官方编辑器都遵循社区的开放标准，任何人都能开发自己的那一间。
-              </p>
-            </header>
+                  <span className="gold">四种</span>看它的方式。
+                </>
+              }
+              lead="每个编辑器都是处理同一部片子的一种方式，在每一个里，都是你和智能体协同工作。四个官方编辑器都遵循社区的开放标准，任何人都能开发自己的那一间。"
+            />
 
-            <div className="editors__grid">
+            <div className="rooms">
               {EDITORS.map((editor, index) => {
                 const Art = EDITOR_ART[editor.mode];
                 return (
                   <article
                     key={editor.mode}
-                    className={`editor-card editor-card--${editor.mode}`}
+                    className={`room room--${editor.mode}`}
                     data-reveal
                     style={{ "--delay": `${index * 70}ms` } as CSSProperties}
                   >
-                    <div className="editor-card__top">
-                      <span className="editor-card__num">{editor.num}</span>
-                      <span className="editor-card__en">{editor.en}</span>
-                    </div>
-                    <div className="editor-card__art">
+                    <div className="room__screen">
                       <Art />
+                      <span className="room__code">
+                        SC.{editor.num} / {editor.en}
+                      </span>
                     </div>
-                    <div className="editor-card__body">
-                      <h3 className="editor-card__title">{editor.zh}</h3>
-                      <p className="editor-card__lead">{editor.lead}</p>
-                      <p className="editor-card__desc">{editor.body}</p>
-                    </div>
-                    <div className="editor-card__foot">
-                      <span className="editor-card__meta">{editor.footer}</span>
-                      <Link
-                        to="/#studio"
-                        className="editor-card__link"
-                        onClick={() => openStudio(editor.mode)}
-                        aria-label={`${editor.action}：${editor.zh}`}
-                      >
-                        {editor.action}
-                      </Link>
+                    <div className="room__body">
+                      <div className="room__head">
+                        <h3>{editor.zh}</h3>
+                        <em>{editor.en}</em>
+                      </div>
+                      <p className="room__lead">{editor.lead}</p>
+                      <p className="room__desc">{editor.body}</p>
+                      <div className="room__foot">
+                        <span className="room__meta">{editor.footer}</span>
+                        <Link
+                          to="/#studio"
+                          className="room__link"
+                          onClick={() => openStudio(editor.mode)}
+                          aria-label={`${editor.action}：${editor.zh}`}
+                        >
+                          进这间看看
+                          <i aria-hidden="true">+</i>
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 );
               })}
             </div>
-            <p className="editors__footnote">
-              <span className="editors__footnote-mark" aria-hidden="true">
-                +
-              </span>
+            <p className="rooms__foot" data-reveal>
+              <span aria-hidden="true">✦</span>
               四个编辑器共用一个素材库：你自己的素材按文件夹管理，链接而不复制，挪了位置也能找回；旁边是
               OpenFilm 免费的音乐、音效、声音和贴纸。
             </p>
           </div>
         </section>
 
-        <section className="story" id="workflow" aria-labelledby="story-title">
-          <span className="story__watermark" aria-hidden="true">
-            Point &amp; Say
-          </span>
-          <div className="container story__grid">
-            <div className="story__copy" data-reveal>
-              <p className="eyebrow eyebrow--light">
-                <span>03</span> 协作 <em>You point. It edits.</em>
-              </p>
-              <h2 className="section-title section-title--light" id="story-title">
-                你不用学会
-                <br />
-                剪辑软件。
-                <br />
-                <em className="story__title-em">指一下，说一句。</em>
-              </h2>
-              <p className="story__lead">
-                一个片段、某一刻、时间线上的一段、画面里的一块、一句字幕、画布上的一张卡片。指给它，说你想怎么改，智能体就知道你说的是哪里。
-              </p>
-              <ol className="story__steps">
+        <section className="scene scene--studio" id="studio" aria-labelledby="studio-title">
+          <div className="container">
+            <SceneHead
+              code="SC.02"
+              zh="剪辑台"
+              en="The cutting room"
+              id="studio-title"
+              title={
+                <>
+                  坐下来，
+                  <br />
+                  <span className="gold">亲手剪一帧。</span>
+                </>
+              }
+              lead="这不是一段录像。点选画面里的标题、拖动时间线、换一个调色预设，或者切到放映视角，指着一个图层说一句。四个视角，同一部片子，全部在浏览器里直接操作。"
+            />
+            <div className="cutbay" data-reveal>
+              <div className="cutbay__top">
+                <span className="cutbay__label">
+                  <i aria-hidden="true" /> LIVE DEMO · 可直接操作
+                </span>
+                <span className="cutbay__hint">点选图层 · 拖时间线 · 四个视角自由切换</span>
+              </div>
+              <StudioDemo />
+            </div>
+          </div>
+        </section>
+
+        <section className="scene scene--story" id="workflow" aria-labelledby="story-title">
+          <div className="container">
+            <SceneHead
+              code="SC.03"
+              zh="协作"
+              en="You point. It edits."
+              id="story-title"
+              title={
+                <>
+                  你不用学会剪辑软件。
+                  <br />
+                  <span className="gold">指一下，说一句。</span>
+                </>
+              }
+              lead="一个片段、某一刻、时间线上的一段、画面里的一块、一句字幕、画布上的一张卡片。指给它，说你想怎么改，智能体就知道你说的是哪里。"
+            />
+
+            <div className="story__grid">
+              <ol className="story__steps" data-reveal>
                 <li>
                   <span className="story__step-num">01</span>
                   <div>
@@ -600,132 +600,186 @@ export function LandingPage() {
                   </div>
                 </li>
               </ol>
+
+              <figure className="story__monitor" data-reveal>
+                <div className="story__monitor-head">
+                  <span className="story__monitor-cam">
+                    <i aria-hidden="true" /> CAM A · 官方 Studio 实录
+                  </span>
+                  <span className="story__monitor-meta">REC 00:07:08 · 16:9 · 1080P</span>
+                </div>
+                <div className="story__viewfinder">
+                  <img
+                    src={withBase("/media/studio-point-and-say.webp")}
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    alt="OpenFilm Studio 界面：智能体把冬季公路短片的第三镜改成三天分屏，画面与时间线随之更新。"
+                  />
+                </div>
+                <div className="story__monitor-foot">
+                  <span>winter-trip / 第三镜</span>
+                  <span className="story__monitor-live">
+                    <i aria-hidden="true" /> 说完即改 · 实时预览
+                  </span>
+                </div>
+                <figcaption className="story__caption">
+                  <span className="story__quote-mark" aria-hidden="true">
+                    “
+                  </span>
+                  <div>
+                    <p className="story__quote">把第三镜改成三天分屏。</p>
+                    <p className="story__quote-note">
+                      一句话之后，预览与时间线里的第三镜同时变成三格。你改哪个字，它就在同一份
+                      film.html 里接着做。
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
             </div>
 
-            <figure className="story__figure" data-reveal>
-              <div className="story__frame">
-                <div className="story__frame-bar">
-                  <div className="story__frame-dots" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                  <span>官方 Studio 实录 · winter-trip</span>
-                  <span className="story__frame-time">00:07:08</span>
-                </div>
-                <img
-                  src={withBase("/media/studio-point-and-say.webp")}
-                  width={1280}
-                  height={720}
-                  loading="lazy"
-                  decoding="async"
-                  alt="OpenFilm Studio 界面：智能体把冬季公路短片的第三镜改成三天分屏，画面与时间线随之更新。"
-                />
+            <div className="contact" data-reveal>
+              <div className="contact__bar">
+                <span>CONTACT SHEET / 片场联系表</span>
+                <span>OFFICIAL STUDIO · 3 FRAMES</span>
               </div>
-              <figcaption className="story__caption">
-                <span className="story__quote-mark" aria-hidden="true">
-                  “
-                </span>
-                <div>
-                  <p className="story__quote">把第三镜改成三天分屏。</p>
-                  <p className="story__quote-note">
-                    一句话之后，预览与时间线里的第三镜同时变成三格。你改哪个字，它就在同一份
-                    film.html 里接着做。
+              <div className="contact__grid">
+                <figure>
+                  <img
+                    src={withBase("/media/studio-frame-title.jpg")}
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    alt="OpenFilm Studio 里正在播放冬季公路短片《INTO THE WHITE》，下方时间线排列着标题、视频与音轨。"
+                  />
+                  <figcaption>
+                    <span>01</span>片头标题正在时间线里成形
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src={withBase("/media/studio-frame-select.jpg")}
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    alt="OpenFilm Studio 中选中片头标题图层，右侧检查器显示文字、位置、字体与字号属性。"
+                  />
+                  <figcaption>
+                    <span>02</span>在画面里点中标题，检查器给出精确属性
+                  </figcaption>
+                </figure>
+                <figure className="contact__quote">
+                  <span className="contact__quote-label">FRAME 03 · 一句原话</span>
+                  <p>
+                    “把第三镜改成
+                    <br />
+                    三天分屏。”
                   </p>
-                </div>
-              </figcaption>
-            </figure>
+                  <em>说完，预览与时间线一起变成三格。</em>
+                </figure>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="format section" id="format" aria-labelledby="format-title">
-          <div className="container format__grid">
-            <div className="format__copy" data-reveal>
-              <p className="eyebrow">
-                <span>04</span> 开放格式 <em>One film, one folder</em>
-              </p>
-              <h2 className="section-title" id="format-title">
-                一部片子，
-                <br />
-                就是一个<span className="format__underline">文件夹</span>。
-              </h2>
-              <p className="format__lead">
-                没有私有工程格式，没有锁进云端的时间线。轨道、位置、时间与样式写在{" "}
-                <code>film.html</code> 里；每个镜头是一个网页，只靠一个函数 <code>frame(t)</code>{" "}
-                画出任意时刻。
-              </p>
-              <ul className="format__points">
-                <li>
-                  <span>01</span>
-                  <div>
-                    <h3>同一个 t，永远画出同一画面</h3>
-                    <p>
-                      浏览器能画的都能用：CSS、SVG、Canvas、WebGL、three.js、视频。任何机器渲染一致，智能体也能逐帧检查。
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <span>02</span>
-                  <div>
-                    <h3>你的改动不会丢</h3>
-                    <p>
-                      你手动改的文字、颜色、位置、大小，存在片段的 <code>overrides</code>{" "}
-                      里，不动页面代码。智能体重写页面后，照样生效。
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <span>03</span>
-                  <div>
-                    <h3>像代码一样阅读、复制和修改</h3>
-                    <p>
-                      没有账户，也能离线制作和渲染。接上你已经在用的服务，生成配音、音乐、图片和视频即可。
-                    </p>
-                  </div>
-                </li>
-              </ul>
-              <Link to="/docs/film-format" className="text-link">
-                读影片格式说明
-              </Link>
-            </div>
+        <section className="scene scene--format" id="format" aria-labelledby="format-title">
+          <div className="container">
+            <SceneHead
+              code="SC.04"
+              zh="开放格式"
+              en="One film, one folder"
+              id="format-title"
+              title={
+                <>
+                  一部片子，
+                  <br />
+                  就是一个<span className="gold">文件夹</span>。
+                </>
+              }
+              lead="没有私有工程格式，没有锁进云端的时间线。轨道、位置、时间与样式写在 film.html 里；每个镜头是一个网页，只靠一个函数 frame(t) 画出任意时刻。"
+            />
+            <div className="format__grid">
+              <div className="format__copy" data-reveal>
+                <ul className="format__points">
+                  <li>
+                    <span>01</span>
+                    <div>
+                      <h3>同一个 t，永远画出同一画面</h3>
+                      <p>
+                        浏览器能画的都能用：CSS、SVG、Canvas、WebGL、three.js、视频。任何机器渲染一致，智能体也能逐帧检查。
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>02</span>
+                    <div>
+                      <h3>你的改动不会丢</h3>
+                      <p>
+                        你手动改的文字、颜色、位置、大小，存在片段的 <code>overrides</code>{" "}
+                        里，不动页面代码。智能体重写页面后，照样生效。
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>03</span>
+                    <div>
+                      <h3>像代码一样阅读、复制和修改</h3>
+                      <p>
+                        没有账户，也能离线制作和渲染。接上你已经在用的服务，生成配音、音乐、图片和视频即可。
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+                <Link to="/docs/film-format" className="text-link">
+                  读影片格式说明
+                </Link>
+              </div>
 
-            <div className="format__lab" data-reveal>
-              <FormatLab />
-              <div className="format__proof">
-                <div>
-                  <strong>1920 × 1080</strong>
-                  <span>默认画幅</span>
-                </div>
-                <div>
-                  <strong>最高 4K / 60fps</strong>
-                  <span>逐帧渲染</span>
-                </div>
-                <div>
-                  <strong>0 个私有格式</strong>
-                  <span>全部是普通文件</span>
+              <div className="format__lab" data-reveal>
+                <FormatLab />
+                <div className="format__proof">
+                  <div>
+                    <strong>1920 × 1080</strong>
+                    <span>默认画幅</span>
+                  </div>
+                  <div>
+                    <strong>最高 4K / 60fps</strong>
+                    <span>逐帧渲染</span>
+                  </div>
+                  <div>
+                    <strong>0 个私有格式</strong>
+                    <span>全部是普通文件</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="posters-section section" id="poster" aria-labelledby="poster-title">
+        <section className="scene scene--posters" id="poster" aria-labelledby="poster-title">
           <div className="container">
-            <header className="section-head section-head--poster" data-reveal>
-              <div className="section-head__main">
-                <p className="eyebrow">
-                  <span>05</span> 片单 <em>What can you make</em>
-                </p>
-                <h2 className="section-title" id="poster-title">
+            <div className="marquee" aria-hidden="true">
+              {Array.from({ length: 18 }, (_, i) => (
+                <i key={i} />
+              ))}
+            </div>
+            <SceneHead
+              code="SC.05"
+              zh="片单"
+              en="Now showing"
+              id="poster-title"
+              title={
+                <>
                   从一句描述，
                   <br />
-                  到一部<span className="section-title__italic">成片</span>。
-                </h2>
-              </div>
-              <p className="section-head__lead">
-                整部片子可以从一句话开始，也可以从你已经拍好的素材开始。说清楚讲什么，剩下的交给智能体；哪一格不顺眼，再指给它改。
-              </p>
-            </header>
+                  到一部<span className="gold">成片</span>。
+                </>
+              }
+              lead="整部片子可以从一句话开始，也可以从你已经拍好的素材开始。说清楚讲什么，剩下的交给智能体；哪一格不顺眼，再指给它改。"
+            />
 
             <div className="posters">
               <article className="poster poster--launch" data-reveal>
@@ -896,24 +950,22 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="ecosystem section" id="ecosystem" aria-labelledby="ecosystem-title">
+        <section className="scene scene--eco" id="ecosystem" aria-labelledby="ecosystem-title">
           <div className="container">
-            <header className="section-head" data-reveal>
-              <div className="section-head__main">
-                <p className="eyebrow">
-                  <span>06</span> 社区 <em>An open standard</em>
-                </p>
-                <h2 className="section-title" id="ecosystem-title">
+            <SceneHead
+              code="SC.06"
+              zh="社区"
+              en="An open standard"
+              id="ecosystem-title"
+              title={
+                <>
                   社区不是市场，
                   <br />
-                  是每个人都能加的<span className="section-title__italic">开放标准</span>。
-                </h2>
-              </div>
-              <p className="section-head__lead">
-                插件、技能、素材、示例，每一样都是普通文件夹。在 OpenFilm
-                的社区窗口里添加，或者自己做一个。审核员读过之后才上架，审核在 48 小时内答复。
-              </p>
-            </header>
+                  是每个人都能加的<span className="gold">开放标准</span>。
+                </>
+              }
+              lead="插件、技能、素材、示例，每一样都是普通文件夹。在 OpenFilm 的社区窗口里添加，或者自己做一个。审核员读过之后才上架，审核在 48 小时内答复。"
+            />
 
             <div className="community-types" data-reveal>
               {COMMUNITY_TYPES.map((type) => (
@@ -982,50 +1034,48 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="start-section section" id="start" aria-label="开始使用 OpenFilm">
+        <section className="start-section" id="start" aria-label="开始使用 OpenFilm">
           <div className="container">
             <StartBlock />
           </div>
         </section>
 
         <section
-          className="docs-teaser section"
+          className="scene scene--manual"
           id="docs-teaser"
           aria-labelledby="docs-teaser-title"
         >
           <div className="container">
-            <header className="section-head" data-reveal>
-              <div className="section-head__main">
-                <p className="eyebrow">
-                  <span>08</span> 手册 <em>Read the manual</em>
-                </p>
-                <h2 className="section-title" id="docs-teaser-title">
+            <SceneHead
+              code="SC.08"
+              zh="手册"
+              en="Read the manual"
+              id="docs-teaser-title"
+              title={
+                <>
                   把第一部片做完，
                   <br />
-                  也把下一间<span className="section-title__italic">编辑室</span>做出来。
-                </h2>
-              </div>
-              <p className="section-head__lead">
-                从四步快速开始，到 film.html
-                的每条轨道、每个字段，再到亲自写一个插件。所有文档都在这里，搜索一下就能找到。
-              </p>
-            </header>
+                  也把下一间<span className="gold">编辑室</span>做出来。
+                </>
+              }
+              lead="从四步快速开始，到 film.html 的每条轨道、每个字段，再到亲自写一个插件。所有文档都在这里，搜索一下就能找到。"
+            />
 
-            <div className="doc-rows">
+            <div className="program__rows">
               {DOC_LINKS.map((doc) => (
-                <Link key={doc.to} to={doc.to} className="doc-row" data-reveal>
-                  <span className="doc-row__num">{doc.num}</span>
-                  <span className="doc-row__title">{doc.title}</span>
-                  <span className="doc-row__desc">{doc.desc}</span>
-                  <span className="doc-row__meta">{doc.meta}</span>
-                  <span className="doc-row__arrow" aria-hidden="true">
+                <Link key={doc.to} to={doc.to} className="program__row" data-reveal>
+                  <span className="program__num">{doc.num}</span>
+                  <span className="program__title">{doc.title}</span>
+                  <span className="program__desc">{doc.desc}</span>
+                  <span className="program__meta">{doc.meta}</span>
+                  <span className="program__plus" aria-hidden="true">
                     +
                   </span>
                 </Link>
               ))}
             </div>
-            <div className="docs-teaser__more">
-              <Link to="/docs/overview" className="btn btn--ink">
+            <div className="program__more">
+              <Link to="/docs/overview" className="btn btn--gold">
                 打开完整手册
                 <span aria-hidden="true">+</span>
               </Link>

@@ -3,17 +3,18 @@ import { Link } from "../lib/router";
 
 const COLUMNS = [
   {
-    title: "探索",
+    title: "今夜片单",
     links: [
+      { label: "四间剪辑室", to: "/#editors" },
       { label: "剪辑台", to: "/#studio" },
-      { label: "四间编辑室", to: "/#editors" },
+      { label: "指着说", to: "/#workflow" },
       { label: "开放格式", to: "/#format" },
-      { label: "能拍什么", to: "/#poster" },
+      { label: "片单", to: "/#poster" },
       { label: "生态目录", to: "/#ecosystem" },
     ],
   },
   {
-    title: "手册",
+    title: "放映手册",
     links: [
       { label: "概览", to: "/docs/overview" },
       { label: "快速开始", to: "/docs/quickstart" },
@@ -22,16 +23,31 @@ const COLUMNS = [
       { label: "命令行", to: "/docs/cli" },
     ],
   },
+  {
+    title: "片场之外",
+    links: [
+      { label: "GitHub", href: "https://github.com/openfilm/openfilm" },
+      { label: "openfilm.dev", href: "https://openfilm.dev/" },
+      { label: "Discord 社区", href: "https://discord.gg/dgk4MtNWFZ" },
+      { label: "哔哩哔哩", href: "https://space.bilibili.com/1229893183" },
+    ],
+  },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="credits">
+      <div className="credits__strip" aria-hidden="true" />
       <div className="container">
-        <div className="site-footer__top">
-          <div className="site-footer__intro">
-            <div className="site-footer__brand">
-              <span className="site-footer__mark">
+        <div className="credits__end">
+          <span className="credits__end-label">THE END</span>
+          <p className="credits__end-line">片尾字幕，也是下一部片的片头。</p>
+        </div>
+
+        <div className="credits__grid">
+          <div className="credits__intro">
+            <div className="credits__brand">
+              <span className="credits__mark">
                 <BrandMark />
                 <i aria-hidden="true" />
               </span>
@@ -42,57 +58,39 @@ export function SiteFooter() {
               <br />
               智能体做片子，你在旁边看着，再亲手修改。
             </p>
-            <span className="site-footer__license">MIT LICENSE · LOCAL FIRST</span>
+            <span className="credits__license">MIT LICENSE · LOCAL FIRST</span>
           </div>
-          <div className="site-footer__cols">
-            {COLUMNS.map((column) => (
-              <div key={column.title} className="site-footer__col">
-                <h3>{column.title}</h3>
-                <ul>
-                  {column.links.map((link) => (
+
+          {COLUMNS.map((column) => (
+            <div key={column.title} className="credits__col">
+              <h3>{column.title}</h3>
+              <ul>
+                {column.links.map((link) =>
+                  "to" in link ? (
                     <li key={link.label}>
                       <Link to={link.to}>{link.label}</Link>
                     </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="site-footer__col">
-              <h3>官方</h3>
-              <ul>
-                <li>
-                  <a href="https://github.com/openfilm/openfilm" target="_blank" rel="noreferrer">
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a href="https://openfilm.dev/" target="_blank" rel="noreferrer">
-                    openfilm.dev
-                  </a>
-                </li>
-                <li>
-                  <a href="https://discord.gg/dgk4MtNWFZ" target="_blank" rel="noreferrer">
-                    Discord 社区
-                  </a>
-                </li>
-                <li>
-                  <a href="https://space.bilibili.com/1229893183" target="_blank" rel="noreferrer">
-                    哔哩哔哩
-                  </a>
-                </li>
+                  ) : (
+                    <li key={link.label}>
+                      <a href={link.href} target="_blank" rel="noreferrer">
+                        {link.label}
+                      </a>
+                    </li>
+                  ),
+                )}
               </ul>
             </div>
-          </div>
+          ))}
         </div>
 
-        <div className="site-footer__word" aria-hidden="true">
+        <div className="credits__word" aria-hidden="true">
           OpenFilm<span>.</span>
         </div>
 
-        <div className="site-footer__bottom">
+        <div className="credits__bottom">
           <span>© 2026 OpenFilm 贡献者 · MIT 许可证</span>
-          <span className="site-footer__build">OPEN STANDARD / HTML / CSS / FRAME(t)</span>
-          <Link to="/#top" className="site-footer__top-link">
+          <span className="credits__build">A FILM BY YOUR CODING AGENT · 24 FPS</span>
+          <Link to="/#top" className="credits__top-link">
             回到开头
           </Link>
         </div>

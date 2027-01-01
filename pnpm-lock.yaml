@@ -191,6 +191,9 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: 6.0.3
         version: 6.0.3
+      '@fontsource/bebas-neue':
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/instrument-serif':
         specifier: 6.0.1
         version: 6.0.1
@@ -248,6 +251,9 @@ packages:
 
   '@fontsource-variable/jetbrains-mono@6.0.3':
     resolution: {integrity: sha512-XZiuWH+HXF2s0GmKXoNvMbKD7bMDPa027GpRsRdb6oly4OrgXtQ8lx0D0vXd8JGXi6jEZwIUTDYZsYE142bIkQ==}
+
+  '@fontsource/bebas-neue@6.0.1':
+    resolution: {integrity: sha512-qZNDN7TWMmv1gmuhk4d3gHo3HKaXQZbeN0NseGuSG5a1b2YRwoE7F+A5qroXwbCNCrI71iLOQagbNyYpGWRkow==}
 
   '@fontsource/instrument-serif@6.0.1':
     resolution: {integrity: sha512-cOXtS8K2nRXzTGoC5HCwDumAmkHs5jNpnuTx438hl/kAT02CV9JEc4TOq2iw20uMM/Td6SY8QbCjSbzbvSB0Rw==}
@@ -1479,6 +1485,8 @@ snapshots:
   '@fontsource-variable/instrument-sans@6.0.1': {}
 
   '@fontsource-variable/jetbrains-mono@6.0.3': {}
+
+  '@fontsource/bebas-neue@6.0.1': {}
 
   '@fontsource/instrument-serif@6.0.1': {}
 

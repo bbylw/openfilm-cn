@@ -6,7 +6,7 @@ const FILM_HTML = `<meta name="viewport" content="width=1920, height=1080">
 <section>
   <iframe src="title.html#t=0,4"
           overrides='[{"at":"h1","text":"Aura Pods",
-                      "style":{"color":"#7fd4ff"}}]'></iframe>
+                      "style":{"color":"#ffc06a"}}]'></iframe>
 </section>
 <section>
   <video src="assets/footage.mp4#t=12,18" at="4"

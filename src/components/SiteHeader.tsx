@@ -4,12 +4,12 @@ import { Link, useRoute } from "../lib/router";
 import { useActiveSection, useDocumentScrollProgress, useEscape, useScrolled } from "../lib/hooks";
 
 const NAV = [
+  { id: "editors", label: "四间剪辑室", to: "/#editors" },
   { id: "studio", label: "剪辑台", to: "/#studio" },
-  { id: "editors", label: "四间编辑室", to: "/#editors" },
   { id: "format", label: "开放格式", to: "/#format" },
   { id: "ecosystem", label: "生态目录", to: "/#ecosystem" },
 ];
-const SECTION_IDS = ["studio", "editors", "workflow", "format", "poster", "ecosystem", "start"];
+const SECTION_IDS = ["editors", "studio", "workflow", "format", "poster", "ecosystem", "start"];
 const DOCS_ID = "docs";
 
 function StarIcon() {
@@ -108,8 +108,8 @@ export function SiteHeader() {
               <span>12.9k</span>
             </a>
             <Link to="/docs/quickstart" className="site-header__cta">
-              开始制作
               <i aria-hidden="true" />
+              开始制作
             </Link>
             <button
               ref={toggleRef}
@@ -172,7 +172,7 @@ export function SiteHeader() {
           <div className="site-drawer__foot">
             <Link
               to="/docs/quickstart"
-              className="btn btn--ink site-drawer__cta"
+              className="btn btn--gold site-drawer__cta"
               onClick={() => setMenuOpen(false)}
             >
               开始制作
