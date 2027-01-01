@@ -23,6 +23,13 @@ type Plugin = {
 
 const ALL: Plugin[] = plugins as Plugin[];
 
+export const ECOSYSTEM_STATS = {
+  total: ALL.length,
+  mcp: ALL.filter((item) => item.hasMcp).length,
+  service: ALL.filter((item) => item.service).length,
+  categories: new Set(ALL.map((item) => item.category)).size,
+};
+
 const CATEGORY_LABELS: Record<string, string> = {
   all: "全部",
   edit: "剪辑",
@@ -71,7 +78,9 @@ export function EcosystemDirectory() {
   }, [query, category]);
 
   const visible = filtered.slice(0, limit);
-  const hasMore = filtered.length > visible.length;
+  const remaining = filtered.length - visible.length;
+  const hasMore = remaining > 0;
+  const canCollapse = limit > PAGE_SIZE && filtered.length > PAGE_SIZE;
 
   return (
     <div className="eco" id="eco-directory">
@@ -83,7 +92,13 @@ export function EcosystemDirectory() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="搜索 191 个条目：Canva、配音、字幕、剪映…"
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && query) {
+                event.preventDefault();
+                setQuery("");
+              }
+            }}
+            placeholder={`搜索 ${ECOSYSTEM_STATS.total} 个条目：Canva、配音、字幕、剪映…`}
             autoComplete="off"
           />
           {query && (
@@ -100,6 +115,7 @@ export function EcosystemDirectory() {
       <div className="eco__cats" role="group" aria-label="按类别筛选">
         {CATEGORY_ORDER.map((id) => {
           const active = category === id;
+          const Icon = CATEGORY_ICONS[id] ?? ToolGlyph;
           return (
             <button
               key={id}
@@ -109,10 +125,7 @@ export function EcosystemDirectory() {
               onClick={() => setCategory(id)}
             >
               <span className="eco__cat-icon" aria-hidden="true">
-                {(() => {
-                  const Icon = CATEGORY_ICONS[id] ?? ToolGlyph;
-                  return <Icon size={14} />;
-                })()}
+                <Icon size={14} />
               </span>
               <span>{CATEGORY_LABELS[id]}</span>
               <em>{counts.get(id) ?? 0}</em>
@@ -123,35 +136,35 @@ export function EcosystemDirectory() {
 
       {visible.length > 0 ? (
         <div className="eco__grid">
-          {visible.map((item) => (
-            <a
-              key={item.id}
-              className="eco-card"
-              href={`https://github.com/openfilm/openfilm/tree/main/plugins/${item.id}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div className="eco-card__top">
-                <span className="eco-card__cat-icon" aria-hidden="true">
-                  {(() => {
-                    const Icon = CATEGORY_ICONS[item.category] ?? ToolGlyph;
-                    return <Icon size={15} />;
-                  })()}
-                </span>
-                <span className="eco-card__name">{item.name}</span>
-                <span className="eco-card__cat">{CATEGORY_LABELS[item.category] ?? "工具"}</span>
-              </div>
-              <p className="eco-card__summary">{item.summary || "OpenFilm 生态中的一项扩展。"}</p>
-              <div className="eco-card__foot">
-                <span className="eco-card__tags">
-                  {item.workbench && <i className="is-workbench">工作台</i>}
-                  {item.service && <i>服务密钥</i>}
-                  {!item.service && item.hasMcp && <i>MCP</i>}
-                </span>
-                <span className="eco-card__id">/{item.id}</span>
-              </div>
-            </a>
-          ))}
+          {visible.map((item) => {
+            const Icon = CATEGORY_ICONS[item.category] ?? ToolGlyph;
+            return (
+              <a
+                key={item.id}
+                className="eco-card"
+                href={`https://github.com/openfilm/openfilm/tree/main/plugins/${item.id}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <div className="eco-card__top">
+                  <span className="eco-card__cat-icon" aria-hidden="true">
+                    <Icon size={15} />
+                  </span>
+                  <span className="eco-card__name">{item.name}</span>
+                  <span className="eco-card__cat">{CATEGORY_LABELS[item.category] ?? "工具"}</span>
+                </div>
+                <p className="eco-card__summary">{item.summary || "OpenFilm 生态中的一项扩展。"}</p>
+                <div className="eco-card__foot">
+                  <span className="eco-card__tags">
+                    {item.workbench && <i className="is-workbench">工作台</i>}
+                    {item.service && <i>服务密钥</i>}
+                    {!item.service && item.hasMcp && <i>MCP</i>}
+                  </span>
+                  <span className="eco-card__id">/{item.id}</span>
+                </div>
+              </a>
+            );
+          })}
         </div>
       ) : (
         <div className="eco__empty">
@@ -173,14 +186,23 @@ export function EcosystemDirectory() {
         <span>
           显示 {visible.length} / {filtered.length} 个条目 · 数据整理自 OpenFilm 官方插件目录
         </span>
-        {hasMore && (
-          <button
-            type="button"
-            className="eco__more"
-            onClick={() => setLimit((prev) => prev + PAGE_SIZE)}
-          >
-            再展开 9 个
-          </button>
+        {(hasMore || canCollapse) && (
+          <div className="eco__foot-actions">
+            {canCollapse && (
+              <button type="button" className="eco__collapse" onClick={() => setLimit(PAGE_SIZE)}>
+                收起
+              </button>
+            )}
+            {hasMore && (
+              <button
+                type="button"
+                className="eco__more"
+                onClick={() => setLimit((prev) => prev + PAGE_SIZE)}
+              >
+                再展开 {Math.min(PAGE_SIZE, remaining)} 个（余 {remaining} 个）
+              </button>
+            )}
+          </div>
         )}
       </div>
     </div>

@@ -459,59 +459,6 @@ export function ScreeningScene() {
 }
 
 /* --------------------------------------------------------------------------
-   画布卡片缩略图
-   -------------------------------------------------------------------------- */
-
-export function CanvasThumb() {
-  const uid = useArtId("thumb");
-  return (
-    <svg
-      className="art-canvas__thumb-svg"
-      viewBox="0 0 190 86"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#150d09" />
-          <stop offset="0.4" stopColor="#6b3518" />
-          <stop offset="0.68" stopColor="#e5964c" />
-          <stop offset="0.76" stopColor="#3a2113" />
-          <stop offset="1" stopColor="#120c08" />
-        </linearGradient>
-        <radialGradient id={`${uid}-sun`} cx="0.4" cy="0.32" r="0.75">
-          <stop offset="0" stopColor="#fff4dc" />
-          <stop offset="0.55" stopColor="#ffc46e" />
-          <stop offset="1" stopColor="#e27e37" />
-        </radialGradient>
-        {carGlowDefs(uid)}
-      </defs>
-      <rect width="190" height="86" fill={`url(#${uid}-sky)`} />
-      <circle cx="116" cy="36" r="34" fill="#ffb562" opacity="0.22" />
-      <circle cx="116" cy="36" r="15.5" fill={`url(#${uid}-sun)`} />
-      <path
-        d="M0 86V56 C18 50 34 40 52 44 C70 48 84 56 102 52 C122 48 138 42 158 46 C172 49 182 48 190 46 V86 Z"
-        fill="#2c1b10"
-      />
-      <path
-        d="M0 86V66 C22 60 42 56 62 60 C80 64 98 60 116 62 C138 64 158 58 190 64 V86 Z"
-        fill="#0f0a07"
-      />
-      <path d="M108 62 H120 L154 86 H78 Z" fill="#3a291b" />
-      <path
-        d="M114 64 L112 86"
-        stroke="#f5eddf"
-        strokeOpacity="0.3"
-        strokeWidth="0.9"
-        strokeDasharray="3 4"
-      />
-      <WagonCar cx={114} baseY={75} w={26} uid={uid} />
-    </svg>
-  );
-}
-
-/* --------------------------------------------------------------------------
    SC.05 / 01 发布片 —— 黑胶唱片（扇形反光、分组音轨纹、封套衬边）
    -------------------------------------------------------------------------- */
 
@@ -1113,7 +1060,7 @@ export function StorybookScene() {
         <rect x="309.5" y="195" width="15" height="5" rx="1" fill="#18130f" />
         <path d="M309 195 L317 189 L325 195 Z" fill="#18130f" />
         <circle cx="317" cy="197.5" r="2.2" fill="#ffd88f" />
-        <path d="M314 196 L226 176 L226 214 Z" fill="url(#${uid}-beam)" />
+        <path d="M314 196 L226 176 L226 214 Z" fill={`url(#${uid}-beam)`} />
 
         {/* sea horizon & swells */}
         <path

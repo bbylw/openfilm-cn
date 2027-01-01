@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useRef,
   useSyncExternalStore,
   type AnchorHTMLAttributes,
   type MouseEvent,
@@ -7,8 +8,7 @@ import {
 } from "react";
 
 const NAV_EVENT = "openfilm:navigate";
-const ENV = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
-const RAW_BASE = ENV?.BASE_URL || "/";
+const RAW_BASE = import.meta.env?.BASE_URL || "/";
 export const BASE_PATH = RAW_BASE.replace(/\/$/, "");
 export const SITE_URL =
   typeof window !== "undefined"
@@ -16,6 +16,11 @@ export const SITE_URL =
     : "https://openfilm.ndjp.net";
 
 export type Route = { path: string; hash: string };
+
+function preferredScrollBehavior(): ScrollBehavior {
+  if (typeof window === "undefined") return "instant";
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+}
 
 function normalizePath(pathname: string) {
   let value = pathname;
@@ -75,7 +80,7 @@ export function navigate(to: string, options: { replace?: boolean } = {}) {
   const current = window.location.pathname + window.location.search + window.location.hash;
   if (next === current) {
     window.dispatchEvent(new Event(NAV_EVENT));
-    scrollToHash(url.hash, "instant");
+    scrollToHash(url.hash, preferredScrollBehavior());
     return;
   }
   if (options.replace) window.history.replaceState(null, "", next);
@@ -145,17 +150,20 @@ export function scrollToHash(
 }
 
 export function useScrollManager(route: Route) {
+  const prevPathRef = useRef<string | null>(null);
   useEffect(() => {
+    const samePath = prevPathRef.current === route.path;
+    prevPathRef.current = route.path;
+    const behavior = samePath ? preferredScrollBehavior() : "instant";
     if (route.hash) {
       let cancelled = false;
-      let cancelScroll: (() => void) | undefined;
-      cancelScroll = scrollToHash(route.hash, "instant", () => cancelled);
+      const cancelScroll = scrollToHash(route.hash, behavior, () => cancelled);
       return () => {
         cancelled = true;
         cancelScroll?.();
       };
     }
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    window.scrollTo({ top: 0, left: 0, behavior });
   }, [route.path, route.hash]);
 }
 
@@ -164,18 +172,25 @@ function setMeta(selector: string, attr: "content" | "href", value: string) {
   if (node) node.setAttribute(attr, value);
 }
 
-export function usePageMeta(title: string, description: string, path: string) {
+export function usePageMeta(
+  title: string,
+  description: string,
+  path: string,
+  options?: { noindex?: boolean },
+) {
   const cleanPath =
     path === "/" ? "/" : path.startsWith("/docs/") ? `${path.replace(/\/+$/, "")}/` : path;
   const url = `${SITE_URL}${cleanPath}`;
+  const robots = options?.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
   useEffect(() => {
     document.title = title;
     setMeta('meta[name="description"]', "content", description);
+    setMeta('meta[name="robots"]', "content", robots);
     setMeta('link[rel="canonical"]', "href", url);
     setMeta('meta[property="og:title"]', "content", title);
     setMeta('meta[property="og:description"]', "content", description);
     setMeta('meta[property="og:url"]', "content", url);
     setMeta('meta[name="twitter:title"]', "content", title);
     setMeta('meta[name="twitter:description"]', "content", description);
-  }, [title, description, url]);
+  }, [title, description, url, robots]);
 }

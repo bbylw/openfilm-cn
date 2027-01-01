@@ -14,15 +14,17 @@ import {
   RoomScreeningArt,
 } from "../components/RoomArtwork";
 import { CopyCommand } from "../components/Copy";
-import { EcosystemDirectory } from "../components/EcosystemDirectory";
+import { EcosystemDirectory, ECOSYSTEM_STATS } from "../components/EcosystemDirectory";
 import { FormatLab } from "../components/FormatLab";
 import { HeroCinema } from "../components/HeroCinema";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { StartBlock } from "../components/StartBlock";
 import { StudioDemo } from "../components/StudioDemo";
-import { usePrefersReducedMotion } from "../lib/hooks";
+import { useInView, usePrefersReducedMotion } from "../lib/hooks";
+import { prefetchDocs } from "../lib/prefetch";
 import { Link, usePageMeta, withBase } from "../lib/router";
+import "../styles/landing.css";
 
 const EDITORS = [
   {
@@ -141,6 +143,17 @@ const TICKER = [
   "CUT. CHANGE. RENDER.",
 ];
 
+const MUSIC_WAVE_HEIGHTS = Array.from(
+  { length: 46 },
+  (_, i) =>
+    `${(
+      14 +
+      (Math.pow(Math.abs(Math.sin(i * 0.46) * Math.cos(i * 0.19 + 0.4)), 0.9) * 0.66 +
+        Math.pow(Math.abs(Math.sin(i * 0.22 + 0.9)), 1.4) * 0.34) *
+        82
+    ).toFixed(2)}%`,
+);
+
 function openStudio(mode: string) {
   window.dispatchEvent(new CustomEvent("openfilm:studio-mode", { detail: mode }));
 }
@@ -209,6 +222,7 @@ export function LandingPage() {
     "/",
   );
   const reducedMotion = usePrefersReducedMotion();
+  const [stageRef, stageInView] = useInView<HTMLElement>({ threshold: 0.05, initialInView: true });
 
   useEffect(() => {
     const root = document.documentElement;
@@ -239,11 +253,16 @@ export function LandingPage() {
       <SiteHeader />
 
       <main id="main" tabIndex={-1}>
-        <section className="stage" aria-labelledby="hero-title">
+        <section
+          ref={stageRef}
+          className="stage"
+          data-in-view={stageInView}
+          aria-labelledby="hero-title"
+        >
           <div className="stage__beam" aria-hidden="true" />
           <Dust />
           <div className="container stage__inner">
-            <div className="stage__marquee" data-reveal>
+            <div className="stage__marquee">
               <span className="stage__marquee-left">OPENFILM PICTURES 呈献</span>
               <span className="stage__marquee-mid">
                 <i aria-hidden="true" /> 开源的 AI 视频智能体
@@ -267,7 +286,12 @@ export function LandingPage() {
                   或任何编程智能体变成视频智能体，再给你一间能亲手改一切的剪辑室。
                 </p>
                 <div className="stage__actions">
-                  <Link to="/docs/quickstart" className="btn btn--gold">
+                  <Link
+                    to="/docs/quickstart"
+                    className="btn btn--gold"
+                    onPointerEnter={prefetchDocs}
+                    onFocus={prefetchDocs}
+                  >
                     开始制作
                     <span aria-hidden="true">+</span>
                   </Link>
@@ -600,7 +624,12 @@ export function LandingPage() {
                     </div>
                   </li>
                 </ul>
-                <Link to="/docs/film-format" className="text-link">
+                <Link
+                  to="/docs/film-format"
+                  className="text-link"
+                  onPointerEnter={prefetchDocs}
+                  onFocus={prefetchDocs}
+                >
                   读影片格式说明
                 </Link>
               </div>
@@ -689,14 +718,8 @@ export function LandingPage() {
                   </div>
                   <span className="poster-music__kicker">44.1 KHZ · STEREO</span>
                   <div className="poster-music__wave">
-                    {Array.from({ length: 46 }, (_, i) => (
-                      <i
-                        key={i}
-                        className={i >= 33 ? "is-ivory" : ""}
-                        style={{
-                          height: `${14 + (Math.pow(Math.abs(Math.sin(i * 0.46) * Math.cos(i * 0.19 + 0.4)), 0.9) * 0.66 + Math.pow(Math.abs(Math.sin(i * 0.22 + 0.9)), 1.4) * 0.34) * 82}%`,
-                        }}
-                      />
+                    {MUSIC_WAVE_HEIGHTS.map((height, i) => (
+                      <i key={i} className={i >= 33 ? "is-ivory" : ""} style={{ height }} />
                     ))}
                   </div>
                   <span className="poster-music__time">02:14</span>
@@ -823,47 +846,47 @@ export function LandingPage() {
             />
 
             <div className="community-types" data-reveal>
-              {COMMUNITY_TYPES.map((type) => (
-                <article key={type.num} className="community-type">
-                  <div className="community-type__top">
-                    <span className="community-type__num">{type.num}</span>
-                    <span className="community-type__icon" aria-hidden="true">
-                      {(() => {
-                        const Icon = COMMUNITY_ICONS[type.icon as keyof typeof COMMUNITY_ICONS];
-                        return <Icon size={34} />;
-                      })()}
-                    </span>
-                  </div>
-                  <h3>
-                    {type.zh}
-                    <em>{type.en}</em>
-                  </h3>
-                  <p>{type.body}</p>
-                </article>
-              ))}
+              {COMMUNITY_TYPES.map((type) => {
+                const Icon = COMMUNITY_ICONS[type.icon as keyof typeof COMMUNITY_ICONS];
+                return (
+                  <article key={type.num} className="community-type">
+                    <div className="community-type__top">
+                      <span className="community-type__num">{type.num}</span>
+                      <span className="community-type__icon" aria-hidden="true">
+                        <Icon size={34} />
+                      </span>
+                    </div>
+                    <h3>
+                      {type.zh}
+                      <em>{type.en}</em>
+                    </h3>
+                    <p>{type.body}</p>
+                  </article>
+                );
+              })}
             </div>
 
             <div className="eco-wrap" data-reveal>
               <div className="eco-wrap__head">
                 <div>
                   <span className="eco-wrap__eyebrow">OFFICIAL ECOSYSTEM / 官方生态目录</span>
-                  <h3>191 个条目，都能在一个普通文件夹里打开。</h3>
+                  <h3>{ECOSYSTEM_STATS.total} 个条目，都能在一个普通文件夹里打开。</h3>
                 </div>
                 <div className="eco-wrap__stats" aria-label="生态目录统计">
                   <div>
-                    <strong>191</strong>
+                    <strong>{ECOSYSTEM_STATS.total}</strong>
                     <span>生态条目</span>
                   </div>
                   <div>
-                    <strong>154</strong>
+                    <strong>{ECOSYSTEM_STATS.mcp}</strong>
                     <span>带 MCP</span>
                   </div>
                   <div>
-                    <strong>23</strong>
+                    <strong>{ECOSYSTEM_STATS.service}</strong>
                     <span>项按量服务</span>
                   </div>
                   <div>
-                    <strong>6</strong>
+                    <strong>{ECOSYSTEM_STATS.categories}</strong>
                     <span>大类别</span>
                   </div>
                 </div>
@@ -872,21 +895,36 @@ export function LandingPage() {
             </div>
 
             <div className="ecosystem__links">
-              <Link to="/docs/skills" className="ecosystem__link">
+              <Link
+                to="/docs/skills"
+                className="ecosystem__link"
+                onPointerEnter={prefetchDocs}
+                onFocus={prefetchDocs}
+              >
                 <span className="ecosystem__link-num">A</span>
                 <span>
                   <strong>写一个技能</strong>
                   <em>教智能体拍某一类片子</em>
                 </span>
               </Link>
-              <Link to="/docs/plugins" className="ecosystem__link">
+              <Link
+                to="/docs/plugins"
+                className="ecosystem__link"
+                onPointerEnter={prefetchDocs}
+                onFocus={prefetchDocs}
+              >
                 <span className="ecosystem__link-num">B</span>
                 <span>
                   <strong>做一个插件</strong>
                   <em>新增编辑器或连接外部服务</em>
                 </span>
               </Link>
-              <Link to="/docs/community" className="ecosystem__link">
+              <Link
+                to="/docs/community"
+                className="ecosystem__link"
+                onPointerEnter={prefetchDocs}
+                onFocus={prefetchDocs}
+              >
                 <span className="ecosystem__link-num">C</span>
                 <span>
                   <strong>分享到社区</strong>
@@ -926,7 +964,14 @@ export function LandingPage() {
 
             <div className="program__rows">
               {DOC_LINKS.map((doc) => (
-                <Link key={doc.to} to={doc.to} className="program__row" data-reveal>
+                <Link
+                  key={doc.to}
+                  to={doc.to}
+                  className="program__row"
+                  data-reveal
+                  onPointerEnter={prefetchDocs}
+                  onFocus={prefetchDocs}
+                >
                   <span className="program__num">{doc.num}</span>
                   <span className="program__title">{doc.title}</span>
                   <span className="program__desc">{doc.desc}</span>
@@ -938,7 +983,12 @@ export function LandingPage() {
               ))}
             </div>
             <div className="program__more">
-              <Link to="/docs/overview" className="btn btn--gold">
+              <Link
+                to="/docs/overview"
+                className="btn btn--gold"
+                onPointerEnter={prefetchDocs}
+                onFocus={prefetchDocs}
+              >
                 打开完整手册
                 <span aria-hidden="true">+</span>
               </Link>

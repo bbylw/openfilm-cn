@@ -1,9 +1,64 @@
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite-plus";
+import { DOCS } from "./src/data/docs";
 
-/** GitHub Pages serves 404.html for unknown paths; copy the SPA shell to every static docs route. */
+const SITE_ORIGIN = "https://openfilm.ndjp.net";
+
+function escapeAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function applyPageMeta(
+  html: string,
+  meta: { title: string; description: string; canonical: string; robots: string },
+): string {
+  const title = escapeAttr(meta.title);
+  const description = escapeAttr(meta.description);
+  const canonical = escapeAttr(meta.canonical);
+  const robots = escapeAttr(meta.robots);
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+      () => `<meta name="description" content="${description}" />`,
+    )
+    .replace(
+      /<meta\s+name="robots"\s+content="[\s\S]*?"\s*\/>/,
+      () => `<meta name="robots" content="${robots}" />`,
+    )
+    .replace(
+      /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/>/,
+      () => `<link rel="canonical" href="${canonical}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
+      () => `<meta property="og:title" content="${title}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+      () => `<meta property="og:description" content="${description}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/>/,
+      () => `<meta property="og:url" content="${canonical}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+      () => `<meta name="twitter:title" content="${title}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+      () => `<meta name="twitter:description" content="${description}" />`,
+    );
+}
+
+/** GitHub Pages serves 404.html for unknown paths; emit per-route SPA HTML with static SEO meta. */
 function spaFallback(): Plugin {
   let outDir = "dist";
   return {
@@ -14,16 +69,44 @@ function spaFallback(): Plugin {
     },
     closeBundle() {
       const indexFile = resolve(outDir, "index.html");
-      copyFileSync(indexFile, resolve(outDir, "404.html"));
       const html = readFileSync(indexFile, "utf8");
+
+      writeFileSync(
+        resolve(outDir, "404.html"),
+        applyPageMeta(html, {
+          title: "未找到页面 · OpenFilm",
+          description: "这个地址不在时间线上。",
+          canonical: `${SITE_ORIGIN}/404`,
+          robots: "noindex, nofollow",
+        }),
+      );
+
+      const overview = DOCS.find((doc) => doc.slug === "overview") ?? DOCS[0];
       mkdirSync(resolve(outDir, "docs"), { recursive: true });
-      writeFileSync(resolve(outDir, "docs", "index.html"), html);
-      const docsDir = resolve(process.cwd(), "src/content/docs");
-      for (const file of readdirSync(docsDir)) {
-        if (!file.endsWith(".md")) continue;
-        const routeDir = resolve(outDir, "docs", file.slice(0, -3));
+      if (overview) {
+        writeFileSync(
+          resolve(outDir, "docs", "index.html"),
+          applyPageMeta(html, {
+            title: `${overview.title} · OpenFilm 手册`,
+            description: overview.description,
+            canonical: `${SITE_ORIGIN}/docs/${overview.slug}/`,
+            robots: "index, follow, max-image-preview:large",
+          }),
+        );
+      }
+
+      for (const doc of DOCS) {
+        const routeDir = resolve(outDir, "docs", doc.slug);
         mkdirSync(routeDir, { recursive: true });
-        writeFileSync(resolve(routeDir, "index.html"), html);
+        writeFileSync(
+          resolve(routeDir, "index.html"),
+          applyPageMeta(html, {
+            title: `${doc.title} · OpenFilm 手册`,
+            description: doc.description,
+            canonical: `${SITE_ORIGIN}/docs/${doc.slug}/`,
+            robots: "index, follow, max-image-preview:large",
+          }),
+        );
       }
     },
   };

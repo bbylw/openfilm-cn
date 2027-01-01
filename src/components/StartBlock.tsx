@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CopyButton } from "./Copy";
 import { highlightCode } from "../lib/highlight";
+import { prefetchDocs } from "../lib/prefetch";
 import { Link } from "../lib/router";
 import { MonitorGlyph, PlugGlyph, PluginGlyph, TerminalGlyph } from "./Glyphs";
 
@@ -77,7 +78,12 @@ export function StartBlock() {
           </li>
         </ul>
         <div className="start__links">
-          <Link to="/docs/quickstart" className="btn btn--paper">
+          <Link
+            to="/docs/quickstart"
+            className="btn btn--paper"
+            onPointerEnter={prefetchDocs}
+            onFocus={prefetchDocs}
+          >
             阅读快速开始
           </Link>
           <a

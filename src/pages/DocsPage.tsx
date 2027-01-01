@@ -2,36 +2,82 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { DOC_SECTIONS, DOCS, getDoc, getDocNeighbours, type DocEntry } from "../data/docs";
 import { getRawMarkdown, renderMarkdown, type TocItem } from "../data/docsContent";
 import { writeClipboard } from "../lib/clipboard";
-import { useDocumentScrollProgress, useEscape } from "../lib/hooks";
+import { useEscape } from "../lib/hooks";
 import { Link, navigate, usePageMeta, useRoute } from "../lib/router";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { SearchGlyph } from "../components/Glyphs";
 import { NotFound } from "./NotFound";
+import "../styles/docs.css";
 
 const SHORTCUT_LABEL =
   typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform)
     ? "⌘ K"
     : "Ctrl K";
 
+function plainMarkdown(markdown: string) {
+  return markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^[>#*-]+\s*/gm, "")
+    .replace(/[*_~|#]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 const SEARCH_INDEX = new Map(
-  DOCS.map((doc) => [
-    doc.slug,
-    {
-      meta: [doc.title, doc.nav, doc.description, doc.slug].join(" ").toLowerCase(),
-      body: (getRawMarkdown(doc.slug) ?? "").toLowerCase(),
-    },
-  ]),
+  DOCS.map((doc) => {
+    const raw = getRawMarkdown(doc.slug) ?? "";
+    const plain = plainMarkdown(raw);
+    return [
+      doc.slug,
+      {
+        meta: [doc.title, doc.nav, doc.description, doc.slug].join(" ").toLowerCase(),
+        plain,
+        plainLower: plain.toLowerCase(),
+      },
+    ];
+  }),
 );
 
-function filterDocs(query: string) {
+type SearchResult = {
+  doc: DocEntry;
+  score: number;
+  snippet: string;
+};
+
+function extractSnippet(plain: string, plainLower: string, query: string) {
+  const idx = plainLower.indexOf(query);
+  if (idx < 0) return "";
+  const radius = 20;
+  const start = Math.max(0, idx - radius);
+  const end = Math.min(plain.length, idx + query.length + radius);
+  return `${start > 0 ? "…" : ""}${plain.slice(start, end)}${end < plain.length ? "…" : ""}`;
+}
+
+function filterDocs(query: string): SearchResult[] {
   const q = query.trim().toLowerCase();
-  if (!q) return DOCS;
-  return DOCS.filter((doc) => {
+  if (!q) return DOCS.map((doc) => ({ doc, score: 0, snippet: "" }));
+  const results: SearchResult[] = [];
+  for (const doc of DOCS) {
     const entry = SEARCH_INDEX.get(doc.slug);
-    if (!entry) return false;
-    return entry.meta.includes(q) || entry.body.includes(q);
-  });
+    if (!entry) continue;
+    const navMatch = doc.nav.toLowerCase().includes(q);
+    const titleMatch = doc.title.toLowerCase().includes(q) || doc.slug.toLowerCase().includes(q);
+    const descMatch = doc.description.toLowerCase().includes(q);
+    const bodyMatch = entry.plainLower.includes(q);
+    if (!navMatch && !titleMatch && !descMatch && !bodyMatch) continue;
+    const score =
+      (navMatch ? 40 : 0) + (titleMatch ? 30 : 0) + (descMatch ? 15 : 0) + (bodyMatch ? 5 : 0);
+    const snippet = bodyMatch
+      ? extractSnippet(entry.plain, entry.plainLower, q)
+      : descMatch
+        ? doc.description
+        : "";
+    results.push({ doc, score, snippet });
+  }
+  return results.sort((a, b) => b.score - a.score);
 }
 
 function SearchIcon() {
@@ -39,18 +85,50 @@ function SearchIcon() {
 }
 
 function DocNavList({
-  docs,
+  results,
   activeSlug,
+  showSnippets,
   onSelect,
 }: {
-  docs: DocEntry[];
+  results: SearchResult[];
   activeSlug: string;
+  showSnippets?: boolean;
   onSelect?: () => void;
 }) {
+  if (showSnippets) {
+    return (
+      <nav className="docs-nav" aria-label="搜索结果">
+        <ul className="docs-nav__results">
+          {results.map(({ doc, snippet }) => {
+            const index = DOCS.findIndex((item) => item.slug === doc.slug);
+            const active = doc.slug === activeSlug;
+            return (
+              <li key={doc.slug}>
+                <Link
+                  to={`/docs/${doc.slug}`}
+                  className={`docs-nav__link docs-nav__link--result${active ? " is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                  onClick={onSelect}
+                >
+                  <span className="docs-nav__num">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="docs-nav__label">
+                    <span>{doc.nav}</span>
+                    {snippet && <span className="docs-nav__snippet">{snippet}</span>}
+                  </span>
+                  <span className="docs-nav__read">{doc.read}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    );
+  }
+
   return (
     <nav className="docs-nav" aria-label="手册章节">
       {DOC_SECTIONS.map((section) => {
-        const items = docs.filter((doc) => doc.section === section.id);
+        const items = results.filter(({ doc }) => doc.section === section.id);
         if (items.length === 0) return null;
         return (
           <div key={section.id} className="docs-nav__group">
@@ -59,7 +137,7 @@ function DocNavList({
               <em>{section.latin}</em>
             </div>
             <ul>
-              {items.map((doc) => {
+              {items.map(({ doc }) => {
                 const index = DOCS.findIndex((item) => item.slug === doc.slug);
                 const active = doc.slug === activeSlug;
                 return (
@@ -96,11 +174,14 @@ export function DocsPage() {
   const [drawerSearch, setDrawerSearch] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
   const articleRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const drawerToggleRef = useRef<HTMLButtonElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
   const drawerSearchRef = useRef<HTMLInputElement | null>(null);
+  const closingByNavRef = useRef(false);
+  const copyTimersRef = useRef<WeakMap<HTMLButtonElement, number>>(new WeakMap());
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -119,20 +200,23 @@ export function DocsPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  useDocumentScrollProgress();
-  useEscape(drawerOpen, () => setDrawerOpen(false));
+  useEscape(drawerOpen, () => {
+    closingByNavRef.current = false;
+    setDrawerOpen(false);
+  });
 
   const title = doc ? `${doc.title} · OpenFilm 手册` : "未找到页面 · OpenFilm";
   const description = doc?.description ?? "未找到对应章节。";
-  usePageMeta(title, description, `/docs/${slug}`);
+  usePageMeta(title, description, `/docs/${slug}`, { noindex: !doc || !raw || !rendered });
 
   useEffect(() => {
+    closingByNavRef.current = true;
     setDrawerOpen(false);
-    setActiveId("");
   }, [slug]);
 
   useEffect(() => {
     if (!drawerOpen) return;
+    closingByNavRef.current = false;
     document.body.classList.add("menu-open");
     const drawer = drawerRef.current;
     const timer = window.setTimeout(() => {
@@ -160,13 +244,17 @@ export function DocsPage() {
       document.body.classList.remove("menu-open");
       window.clearTimeout(timer);
       window.removeEventListener("keydown", onKeyDown);
-      drawerToggleRef.current?.focus({ preventScroll: true });
+      if (!closingByNavRef.current) {
+        drawerToggleRef.current?.focus({ preventScroll: true });
+      }
+      closingByNavRef.current = false;
     };
   }, [drawerOpen]);
 
-  // Scrollspy for the table of contents on the right.
+  // Scrollspy for the table of contents on the right, defaulting to the first heading and honoring page bottom.
   const toc: TocItem[] = rendered?.toc ?? [];
   useEffect(() => {
+    setActiveId(toc[0]?.id ?? "");
     if (!toc.length || typeof IntersectionObserver === "undefined") return;
     const headings = toc
       .map((item) => document.getElementById(item.id))
@@ -182,14 +270,33 @@ export function DocsPage() {
       { rootMargin: "-16% 0px -70% 0px", threshold: [0, 1] },
     );
     headings.forEach((heading) => observer.observe(heading));
-    return () => observer.disconnect();
+
+    let frame = 0;
+    const checkBottom = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 120 && window.scrollY >= max - 64) {
+        setActiveId(toc[toc.length - 1].id);
+      } else if (window.scrollY < 48) {
+        setActiveId(toc[0].id);
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(checkBottom);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, [toc, slug]);
 
   useEffect(() => {
     const root = articleRef.current;
     if (!root) return;
 
-    const onClick = async (event: MouseEvent) => {
+    const onClick = async (event: globalThis.MouseEvent) => {
       const target = event.target as HTMLElement;
 
       const copyButton = target.closest<HTMLButtonElement>(".doc-code__copy");
@@ -201,15 +308,28 @@ export function DocsPage() {
         } catch {
           code = encoded;
         }
+        const prevTimer = copyTimersRef.current.get(copyButton);
+        if (prevTimer) window.clearTimeout(prevTimer);
+        copyButton.classList.remove("is-copied", "is-error");
         try {
           await writeClipboard(code);
           copyButton.textContent = "已复制";
+          copyButton.classList.add("is-copied");
+          setCopyStatus("代码已复制");
         } catch {
           copyButton.textContent = "复制失败";
+          copyButton.classList.add("is-error");
+          setCopyStatus("代码复制失败");
         }
-        window.setTimeout(() => {
-          if (copyButton.isConnected) copyButton.textContent = "复制";
+        const timer = window.setTimeout(() => {
+          if (copyButton.isConnected) {
+            copyButton.textContent = "复制";
+            copyButton.classList.remove("is-copied", "is-error");
+          }
+          setCopyStatus("");
+          copyTimersRef.current.delete(copyButton);
         }, 1600);
+        copyTimersRef.current.set(copyButton, timer);
         return;
       }
 
@@ -240,8 +360,8 @@ export function DocsPage() {
       }
     };
 
-    root.addEventListener("click", onClick as unknown as EventListener);
-    return () => root.removeEventListener("click", onClick as unknown as EventListener);
+    root.addEventListener("click", onClick);
+    return () => root.removeEventListener("click", onClick);
   }, [slug, rendered]);
 
   if (!doc || !raw || !rendered) {
@@ -274,10 +394,18 @@ export function DocsPage() {
     setActiveId(id);
   };
 
+  const scrollTop = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+
   return (
     <>
       <SiteHeader />
       <main id="main" tabIndex={-1} className="docs-page">
+        <span className="sr-only" aria-live="polite">
+          {copyStatus}
+        </span>
         <div className="container docs-mobile-bar">
           <button
             ref={drawerToggleRef}
@@ -313,7 +441,10 @@ export function DocsPage() {
               type="button"
               className="docs-drawer__close"
               aria-label="关闭手册目录"
-              onClick={() => setDrawerOpen(false)}
+              onClick={() => {
+                closingByNavRef.current = false;
+                setDrawerOpen(false);
+              }}
             >
               <span />
               <span />
@@ -334,6 +465,11 @@ export function DocsPage() {
                 if (event.key === "Escape" && drawerSearch) {
                   event.stopPropagation();
                   setDrawerSearch("");
+                } else if (event.key === "Enter" && drawerFiltered.length > 0) {
+                  event.preventDefault();
+                  closingByNavRef.current = true;
+                  setDrawerOpen(false);
+                  navigate(`/docs/${drawerFiltered[0].doc.slug}`);
                 }
               }}
               placeholder="搜索章节与正文"
@@ -353,11 +489,20 @@ export function DocsPage() {
               </button>
             ) : null}
           </div>
+          {drawerSearch && (
+            <p className="docs-sidebar__result" aria-live="polite">
+              找到 {drawerFiltered.length} 篇相关手册
+            </p>
+          )}
           {drawerFiltered.length > 0 ? (
             <DocNavList
-              docs={drawerFiltered}
+              results={drawerFiltered}
               activeSlug={doc.slug}
-              onSelect={() => setDrawerOpen(false)}
+              showSnippets={Boolean(drawerSearch.trim())}
+              onSelect={() => {
+                closingByNavRef.current = true;
+                setDrawerOpen(false);
+              }}
             />
           ) : (
             <div className="docs-sidebar__empty">
@@ -374,7 +519,10 @@ export function DocsPage() {
             className="docs-drawer__backdrop"
             aria-label="关闭手册目录"
             tabIndex={-1}
-            onClick={() => setDrawerOpen(false)}
+            onClick={() => {
+              closingByNavRef.current = false;
+              setDrawerOpen(false);
+            }}
           />
         ) : null}
 
@@ -403,6 +551,9 @@ export function DocsPage() {
                   if (event.key === "Escape" && search) {
                     event.stopPropagation();
                     setSearch("");
+                  } else if (event.key === "Enter" && filtered.length > 0) {
+                    event.preventDefault();
+                    navigate(`/docs/${filtered[0].doc.slug}`);
                   }
                 }}
                 placeholder="搜索章节与正文…"
@@ -433,7 +584,11 @@ export function DocsPage() {
               </p>
             )}
             {filtered.length > 0 ? (
-              <DocNavList docs={filtered} activeSlug={doc.slug} />
+              <DocNavList
+                results={filtered}
+                activeSlug={doc.slug}
+                showSnippets={Boolean(search.trim())}
+              />
             ) : (
               <div className="docs-sidebar__empty">
                 <p>没有匹配的章节。</p>
@@ -449,7 +604,7 @@ export function DocsPage() {
               <Link to="/#studio" className="text-link">
                 回到剪辑台
               </Link>
-              <span className="mono-note">MIT · 12 CHAPTERS</span>
+              <span className="mono-note">MIT · {DOCS.length} CHAPTERS</span>
             </div>
           </aside>
 
@@ -549,6 +704,11 @@ export function DocsPage() {
               </ol>
               <div className="docs-toc__foot">
                 <span>本篇约 {doc.read}</span>
+                <button type="button" className="docs-toc__top" onClick={scrollTop}>
+                  回到顶部
+                </button>
+              </div>
+              <div className="docs-toc__links">
                 <a href="https://github.com/openfilm/openfilm" target="_blank" rel="noreferrer">
                   GitHub
                 </a>

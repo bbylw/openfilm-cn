@@ -39,10 +39,16 @@ function buildWavePath(
 /* ---------------- 01 放映 ---------------- */
 
 export function RoomScreeningArt() {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   return (
     <div className="room-art room-art--screening" aria-hidden="true">
       <ScreeningScene />
       <svg className="room-art__overlay" viewBox="0 0 360 270">
+        <defs>
+          <filter id={`${uid}-cursor`} x="-35%" y="-35%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="2" stdDeviation="1.8" floodColor="#000" floodOpacity="0.65" />
+          </filter>
+        </defs>
         {/* subtle pointer guide from the note to an uncluttered sky marker */}
         <path
           d="M144 86 C156 92 160 104 161 115"
@@ -103,7 +109,7 @@ export function RoomScreeningArt() {
         </text>
 
         {/* crisp SVG cursor arrow */}
-        <g transform="translate(169 131)" filter={`drop-shadow(0 2px 3px rgba(0,0,0,0.65))`}>
+        <g transform="translate(169 131)" filter={`url(#${uid}-cursor)`}>
           <path
             d="M0 0 L0 16 L4.4 12.4 L8 18 L10.8 16.6 L7.2 11 L13 11 Z"
             fill="#fff8ec"

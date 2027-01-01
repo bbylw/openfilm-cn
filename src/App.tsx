@@ -1,13 +1,27 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
+import { loadDocsPage } from "./lib/prefetch";
 import { usePageMeta, useRoute, useScrollManager } from "./lib/router";
-import { DocsPage } from "./pages/DocsPage";
 import { LandingPage } from "./pages/LandingPage";
 import { NotFound } from "./pages/NotFound";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 
+const DocsPage = lazy(() => loadDocsPage().then((module) => ({ default: module.DocsPage })));
+
+function DocsFallback() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" tabIndex={-1} className="docs-loading" aria-busy="true">
+        <p className="docs-loading__label">加载中…</p>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
+
 function MissingPage() {
-  usePageMeta("未找到页面 · OpenFilm", "这个地址不在时间线上。", "/404");
+  usePageMeta("未找到页面 · OpenFilm", "这个地址不在时间线上。", "/404", { noindex: true });
   return (
     <>
       <SiteHeader />
@@ -40,7 +54,9 @@ export function App() {
       {route.path === "/" || route.path === "/index.html" ? (
         <LandingPage />
       ) : route.path === "/docs" || route.path.startsWith("/docs/") ? (
-        <DocsPage />
+        <Suspense fallback={<DocsFallback />}>
+          <DocsPage />
+        </Suspense>
       ) : (
         <MissingPage />
       )}

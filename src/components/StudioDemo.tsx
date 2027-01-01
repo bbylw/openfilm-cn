@@ -22,13 +22,18 @@ import {
   type LayerId,
   type TitleColor,
 } from "../data/film";
-import { useInView, usePrefersReducedMotion } from "../lib/hooks";
+import { useDocumentHidden, useInView, usePrefersReducedMotion } from "../lib/hooks";
 import { BoardMoodScene, BoardShotScene } from "./Artwork";
 import { FilmFrame } from "./FilmFrame";
 import { EyeGlyph, LayerGlyph, PlayPauseGlyph, ProjectGlyph } from "./Glyphs";
 
 type Mode = "edit" | "screening" | "canvas" | "color";
 type BoardId = "mood" | "script" | "sound" | "shot";
+
+const DEFAULT_TITLE = "把一句话，剪成一部片。";
+const DEFAULT_SUBTITLE = "一句话，先有画面。";
+const DEFAULT_END_TITLE = "开拍。";
+const RULER_TICKS = [0, 3, 6, 9, 12];
 
 const MODES: Array<{ id: Mode; zh: string; en: string }> = [
   { id: "edit", zh: "剪辑", en: "EDIT" },
@@ -121,7 +126,8 @@ function smoothScopeLine(points: Array<[number, number]>) {
 }
 
 export function StudioDemo() {
-  const [rootRef, inView] = useInView<HTMLDivElement>({ threshold: 0.18 });
+  const [rootRef, inView] = useInView<HTMLDivElement>({ threshold: 0.18, initialInView: false });
+  const hidden = useDocumentHidden();
   const reducedMotion = usePrefersReducedMotion();
   const autoStarted = useRef(false);
   const rawScopeId = useId();
@@ -131,13 +137,13 @@ export function StudioDemo() {
   const [t, setT] = useState(0.9);
   const [playing, setPlaying] = useState(false);
 
-  const [title, setTitle] = useState("把一句话，剪成一部片。");
+  const [title, setTitle] = useState(DEFAULT_TITLE);
   const [titleColor, setTitleColor] = useState<TitleColor>("ink");
   const [titleScale, setTitleScale] = useState(1);
-  const [subtitle, setSubtitle] = useState("一句话，先有画面。");
+  const [subtitle, setSubtitle] = useState(DEFAULT_SUBTITLE);
   const [showSubtitle, setShowSubtitle] = useState(true);
   const [split, setSplit] = useState(true);
-  const [endTitle, setEndTitle] = useState("开拍。");
+  const [endTitle, setEndTitle] = useState(DEFAULT_END_TITLE);
 
   const [selected, setSelected] = useState<LayerId>("title");
   const [grade, setGrade] = useState<GradeState>(DEFAULT_GRADE);
@@ -149,7 +155,6 @@ export function StudioDemo() {
   ]);
 
   const logId = useRef(0);
-  const stageWrapRef = useRef<HTMLDivElement | null>(null);
 
   const addLog = useCallback((target: string, text: string) => {
     logId.current += 1;
@@ -157,21 +162,41 @@ export function StudioDemo() {
     setLogs((prev) => [{ id, target, text }, ...prev].slice(0, 4));
   }, []);
 
+  const isEditDirty =
+    title !== DEFAULT_TITLE ||
+    titleColor !== "ink" ||
+    titleScale !== 1 ||
+    subtitle !== DEFAULT_SUBTITLE ||
+    !showSubtitle ||
+    !split ||
+    endTitle !== DEFAULT_END_TITLE;
+
+  const resetEdit = useCallback(() => {
+    setTitle(DEFAULT_TITLE);
+    setTitleColor("ink");
+    setTitleScale(1);
+    setSubtitle(DEFAULT_SUBTITLE);
+    setShowSubtitle(true);
+    setSplit(true);
+    setEndTitle(DEFAULT_END_TITLE);
+    addLog("已恢复", "已恢复原样：默认标题、副标题、分镜与片尾");
+  }, [addLog]);
+
   // Start playing once when the console scrolls into view.
   useEffect(() => {
-    if (!inView || reducedMotion || autoStarted.current) return;
+    if (!inView || hidden || reducedMotion || autoStarted.current) return;
     autoStarted.current = true;
     if (mode !== "canvas") setPlaying(true);
-  }, [inView, reducedMotion, mode]);
+  }, [inView, hidden, reducedMotion, mode]);
 
-  // Pause while off screen or on the board view.
+  // Pause while off screen, hidden in a background tab, or on the board view.
   useEffect(() => {
-    if (!inView || reducedMotion || mode === "canvas") setPlaying(false);
-  }, [inView, reducedMotion, mode]);
+    if (!inView || hidden || reducedMotion || mode === "canvas") setPlaying(false);
+  }, [inView, hidden, reducedMotion, mode]);
 
   // Playback loop, stepped at 24 fps like a film.
   useEffect(() => {
-    if (!playing || mode === "canvas") return;
+    if (!playing || hidden || mode === "canvas") return;
     let raf = 0;
     let last = performance.now();
     let acc = 0;
@@ -191,7 +216,7 @@ export function StudioDemo() {
     };
     raf = window.requestAnimationFrame(step);
     return () => window.cancelAnimationFrame(raf);
-  }, [playing, mode]);
+  }, [playing, hidden, mode]);
 
   const seek = useCallback((next: number) => {
     setPlaying(false);
@@ -239,7 +264,7 @@ export function StudioDemo() {
     (kind: "title" | "split" | "subtitle" | "grade") => {
       setPlaying(false);
       if (kind === "title") {
-        const next = title === "现在，开拍。" ? "把一句话，剪成一部片。" : "现在，开拍。";
+        const next = title === "现在，开拍。" ? DEFAULT_TITLE : "现在，开拍。";
         setTitle(next);
         setSelected("title");
         setT(LAYER_TIME.title);
@@ -256,13 +281,14 @@ export function StudioDemo() {
       } else if (kind === "subtitle") {
         const next = subtitle.startsWith("一句话")
           ? "Every frame is a function of t."
-          : "一句话，先有画面。";
+          : DEFAULT_SUBTITLE;
         setSubtitle(next);
         setShowSubtitle(true);
         setSelected("subtitle");
         setT(LAYER_TIME.subtitle);
         addLog("第 2 镜 · 副标题", `已写入 overrides[1].text：「${next}」`);
       } else {
+        setCompare(false);
         if (grade.saturation === 0) {
           setGrade(DEFAULT_GRADE);
           addLog("整部影片 · 调色", "已恢复原片色彩，预览与导出保持一致");
@@ -313,11 +339,12 @@ export function StudioDemo() {
   const currentScene = SCENES[sceneAt(t)];
   const isCanvas = mode === "canvas";
   const showFilterOverlay = mode === "color" && compare;
+  const effectiveGrade = showFilterOverlay ? DEFAULT_GRADE : grade;
 
   const scope = useMemo(() => {
-    const c = grade.contrast / 100;
-    const s = Math.max(0.25, grade.saturation / 100);
-    const w = grade.warm / 60;
+    const c = effectiveGrade.contrast / 100;
+    const s = Math.max(0.25, effectiveGrade.saturation / 100);
+    const w = effectiveGrade.warm / 60;
     const defs = [
       { key: "amber", color: "#e7a84e", opacity: 0.5, width: 1.1, phase: 0.5, gain: 0.82 },
       { key: "luma", color: "#f3ecdf", opacity: 0.92, width: 1.35, phase: 2.15, gain: 0.94 },
@@ -341,11 +368,11 @@ export function StudioDemo() {
       return { ...trace, d: smoothScopeLine(pts) };
     });
     return { traces, lumaFill: `${traces[1].d} L234 138 L34 138 Z` };
-  }, [grade]);
+  }, [effectiveGrade]);
 
   const vecScope = useMemo(() => {
-    const w = grade.warm / 60; // 0..1 warm shift
-    const sat = Math.max(0.2, grade.saturation / 100);
+    const w = effectiveGrade.warm / 60; // 0..1 warm shift
+    const sat = Math.max(0.2, effectiveGrade.saturation / 100);
     const cx = 128;
     const cy = 88;
     const r = 54;
@@ -355,8 +382,8 @@ export function StudioDemo() {
     const dist = (12 + sat * 20) * (r / 54);
     const centerX = cx + Math.cos(ang) * dist;
     const centerY = cy + Math.sin(ang) * dist;
-    const rx = (14 + sat * 12) * (0.8 + (grade.contrast - 80) / 220);
-    const ry = (7 + sat * 6) * (0.85 + (grade.contrast - 80) / 240);
+    const rx = (14 + sat * 12) * (0.8 + (effectiveGrade.contrast - 80) / 220);
+    const ry = (7 + sat * 6) * (0.85 + (effectiveGrade.contrast - 80) / 240);
     const rotDeg = (ang * 180) / Math.PI + 90;
 
     const dots: Array<[number, number, number]> = [];
@@ -376,7 +403,7 @@ export function StudioDemo() {
     }
 
     return { cx, cy, r, centerX, centerY, rx, ry, rotDeg, dots };
-  }, [grade]);
+  }, [effectiveGrade]);
 
   const activeBoard = BOARD_ITEMS.find((item) => item.id === boardSelected) ?? BOARD_ITEMS[0];
 
@@ -569,7 +596,7 @@ export function StudioDemo() {
             )}
 
             <div className="studio__viewport">
-              <div className="studio__monitor" ref={stageWrapRef}>
+              <div className="studio__monitor">
                 <FilmFrame
                   t={t}
                   title={title}
@@ -776,8 +803,15 @@ export function StudioDemo() {
                 )}
 
                 <div className="studio__save-note">
-                  <i aria-hidden="true" />
-                  已写入 film.html 的 overrides
+                  <span className="studio__save-status">
+                    <i aria-hidden="true" />
+                    已写入 film.html 的 overrides
+                  </span>
+                  {isEditDirty && (
+                    <button type="button" className="studio__reset" onClick={resetEdit}>
+                      重置
+                    </button>
+                  )}
                 </div>
               </div>
             )}
@@ -1083,9 +1117,10 @@ export function StudioDemo() {
                       max="60"
                       step="2"
                       value={grade.warm}
-                      onChange={(event) =>
-                        setGrade((prev) => ({ ...prev, warm: Number(event.target.value) }))
-                      }
+                      onChange={(event) => {
+                        if (compare) setCompare(false);
+                        setGrade((prev) => ({ ...prev, warm: Number(event.target.value) }));
+                      }}
                     />
                   </div>
                   <div className="studio__range">
@@ -1100,9 +1135,10 @@ export function StudioDemo() {
                       max="140"
                       step="2"
                       value={grade.contrast}
-                      onChange={(event) =>
-                        setGrade((prev) => ({ ...prev, contrast: Number(event.target.value) }))
-                      }
+                      onChange={(event) => {
+                        if (compare) setCompare(false);
+                        setGrade((prev) => ({ ...prev, contrast: Number(event.target.value) }));
+                      }}
                     />
                   </div>
                   <div className="studio__range">
@@ -1117,9 +1153,10 @@ export function StudioDemo() {
                       max="160"
                       step="2"
                       value={grade.saturation}
-                      onChange={(event) =>
-                        setGrade((prev) => ({ ...prev, saturation: Number(event.target.value) }))
-                      }
+                      onChange={(event) => {
+                        if (compare) setCompare(false);
+                        setGrade((prev) => ({ ...prev, saturation: Number(event.target.value) }));
+                      }}
                     />
                   </div>
                 </div>
@@ -1128,8 +1165,8 @@ export function StudioDemo() {
                     className="studio__wheel"
                     style={
                       {
-                        "--wheel-angle": `${Math.round((grade.warm / 60) * 160 + 20)}deg`,
-                        "--wheel-radius": `${Math.round(24 + (Math.max(0.25, grade.saturation / 100) - 0.25) * 13)}px`,
+                        "--wheel-angle": `${Math.round((effectiveGrade.warm / 60) * 160 + 20)}deg`,
+                        "--wheel-radius": `${Math.round((Math.min(160, Math.max(0, effectiveGrade.saturation)) / 160) * 15)}px`,
                       } as CSSProperties
                     }
                     aria-hidden="true"
@@ -1171,18 +1208,15 @@ export function StudioDemo() {
                 </div>
                 <div className="studio__scrub" onPointerDown={handleScrubPointer}>
                   <div className="studio__ruler" aria-hidden="true">
-                    {SCENES.map((scene) => (
+                    {RULER_TICKS.map((sec) => (
                       <span
-                        key={scene.num}
+                        key={sec}
                         className="studio__ruler-mark"
-                        style={{ left: `${(scene.start / FILM_DURATION) * 100}%` }}
+                        style={{ left: `${(sec / FILM_DURATION) * 100}%` }}
                       >
-                        {String(Math.floor(scene.start)).padStart(2, "0")}
+                        {String(sec).padStart(2, "0")}
                       </span>
                     ))}
-                    <span className="studio__ruler-mark" style={{ left: "100%" }}>
-                      12
-                    </span>
                   </div>
                   <div className="studio__track studio__track--video">
                     {SCENES.map((scene) => {

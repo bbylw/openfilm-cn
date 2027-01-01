@@ -6,8 +6,7 @@ import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@fontsource-variable/instrument-sans/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./styles/base.css";
-import "./styles/landing.css";
-import "./styles/docs.css";
+import "./styles/chrome.css";
 import { App } from "./App";
 
 createRoot(document.getElementById("root") as HTMLElement).render(

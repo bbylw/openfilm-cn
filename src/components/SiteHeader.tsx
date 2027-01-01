@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Brand, BrandMark } from "./Brand";
 import { Link, useRoute } from "../lib/router";
-import { useActiveSection, useDocumentScrollProgress, useEscape, useScrolled } from "../lib/hooks";
+import {
+  useActiveSection,
+  useDocumentScrollProgress,
+  useEscape,
+  useMediaQuery,
+  useScrolled,
+} from "../lib/hooks";
+import { prefetchDocs } from "../lib/prefetch";
 
 const NAV = [
   { id: "editors", label: "四间剪辑室", to: "/#editors" },
@@ -29,14 +36,20 @@ export function SiteHeader() {
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const isDocs = route.path.startsWith("/docs");
+  const isLanding = route.path === "/" || route.path === "/index.html";
+  const isDesktop = useMediaQuery("(min-width: 1081px)");
   const scrolled = useScrolled(18);
-  const activeSection = useActiveSection(SECTION_IDS);
+  const activeSection = useActiveSection(SECTION_IDS, isLanding);
   useDocumentScrollProgress();
   useEscape(menuOpen, () => setMenuOpen(false));
 
   useEffect(() => {
     setMenuOpen(false);
   }, [route.path, route.hash]);
+
+  useEffect(() => {
+    if (isDesktop && menuOpen) setMenuOpen(false);
+  }, [isDesktop, menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -76,7 +89,7 @@ export function SiteHeader() {
           <Brand />
           <nav className="site-nav" aria-label="主导航">
             {NAV.map((item) => {
-              const active = !isDocs && route.path === "/" && activeSection === item.id;
+              const active = isLanding && activeSection === item.id;
               return (
                 <Link
                   key={item.id}
@@ -92,6 +105,8 @@ export function SiteHeader() {
               to="/docs/overview"
               className={`site-nav__link${isDocs ? " is-active" : ""}`}
               aria-current={isDocs ? "page" : undefined}
+              onPointerEnter={prefetchDocs}
+              onFocus={prefetchDocs}
             >
               手册
             </Link>
@@ -107,7 +122,12 @@ export function SiteHeader() {
               <StarIcon />
               <span>12.9k</span>
             </a>
-            <Link to="/docs/quickstart" className="site-header__cta">
+            <Link
+              to="/docs/quickstart"
+              className="site-header__cta"
+              onPointerEnter={prefetchDocs}
+              onFocus={prefetchDocs}
+            >
               <i aria-hidden="true" />
               开始制作
             </Link>
@@ -117,6 +137,7 @@ export function SiteHeader() {
               className="site-header__menu"
               aria-label="打开导航菜单"
               aria-expanded={menuOpen}
+              aria-controls="site-drawer"
               onClick={() => setMenuOpen(true)}
             >
               <span />
@@ -128,6 +149,7 @@ export function SiteHeader() {
 
       {menuOpen && (
         <div
+          id="site-drawer"
           ref={drawerRef}
           className="site-drawer"
           role="dialog"
@@ -162,6 +184,8 @@ export function SiteHeader() {
             <Link
               to="/docs/overview"
               className="site-drawer__link"
+              onPointerEnter={prefetchDocs}
+              onFocus={prefetchDocs}
               onClick={() => setMenuOpen(false)}
             >
               <span className="site-drawer__num">05</span>
@@ -173,6 +197,8 @@ export function SiteHeader() {
             <Link
               to="/docs/quickstart"
               className="btn btn--gold site-drawer__cta"
+              onPointerEnter={prefetchDocs}
+              onFocus={prefetchDocs}
               onClick={() => setMenuOpen(false)}
             >
               开始制作

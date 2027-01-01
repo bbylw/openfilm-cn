@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { useInView, usePrefersReducedMotion } from "../lib/hooks";
+import { useDocumentHidden, useInView, usePrefersReducedMotion } from "../lib/hooks";
 import { PlayPauseGlyph } from "./Glyphs";
 
 const TOTAL = 24;
@@ -520,8 +520,8 @@ function drawPanel(
   vig.addColorStop(1, "rgba(5, 4, 3, 0.6)");
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, pw, ph);
-  ctx.restore();
   drawSpeckles(ctx, pw, ph, frame + index * 13, 22, 0.2);
+  ctx.restore();
 }
 
 function drawTriptych(ctx: Ctx, w: number, h: number, t: number, frame: number) {
@@ -588,22 +588,15 @@ function drawEnd(ctx: Ctx, w: number, h: number, tIn: number, frame: number) {
 
 export function HeroCinema() {
   const [rootRef, inView] = useInView<HTMLDivElement>({ threshold: 0.1 });
+  const hidden = useDocumentHidden();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const boxRef = useRef<HTMLDivElement | null>(null);
   const timeRef = useRef(0);
   const lastFrameRef = useRef(-1);
   const sizeRef = useRef({ w: 0, h: 0, dpr: 1 });
-  const dirtyRef = useRef(true);
   const reduced = usePrefersReducedMotion();
   const [playing, setPlaying] = useState(true);
   const [time, setTime] = useState(0);
-
-  const seek = useCallback((next: number) => {
-    const wrapped = ((next % TOTAL) + TOTAL) % TOTAL;
-    timeRef.current = wrapped;
-    dirtyRef.current = true;
-    setTime(wrapped);
-  }, []);
 
   const paint = useCallback((t: number, frame: number) => {
     const canvas = canvasRef.current;
@@ -622,6 +615,18 @@ export function HeroCinema() {
     else drawEnd(ctx, w, h, t - CHAPTERS[4].start, frame);
   }, []);
 
+  const seek = useCallback(
+    (next: number) => {
+      const wrapped = ((next % TOTAL) + TOTAL) % TOTAL;
+      timeRef.current = wrapped;
+      const frame = Math.floor(wrapped * FPS);
+      lastFrameRef.current = frame;
+      paint(wrapped, frame);
+      setTime(wrapped);
+    },
+    [paint],
+  );
+
   // Reduced motion: hold on the title shot.
   useEffect(() => {
     if (!reduced) return;
@@ -629,7 +634,7 @@ export function HeroCinema() {
     seek(STATIC_T);
   }, [reduced, seek]);
 
-  // Size canvas to its container.
+  // Size canvas to its container and repaint immediately.
   useEffect(() => {
     const box = boxRef.current;
     const canvas = canvasRef.current;
@@ -642,18 +647,23 @@ export function HeroCinema() {
       sizeRef.current = { w, h, dpr };
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      lastFrameRef.current = -1;
-      dirtyRef.current = true;
+      const frame = Math.floor(timeRef.current * FPS);
+      lastFrameRef.current = frame;
+      paint(timeRef.current, frame);
     };
     resize();
-    if (typeof ResizeObserver === "undefined") return;
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", resize);
+      return () => window.removeEventListener("resize", resize);
+    }
     const observer = new ResizeObserver(resize);
     observer.observe(box);
     return () => observer.disconnect();
-  }, []);
+  }, [paint]);
 
-  // 24 fps drawing loop, paused off-screen or when hidden.
+  // Run the 24 fps loop strictly while playing, on screen, and in a visible tab.
   useEffect(() => {
+    if (!playing || !inView || hidden) return;
     let raf = 0;
     let last = performance.now();
     let lastSync = 0;
@@ -661,23 +671,20 @@ export function HeroCinema() {
       raf = window.requestAnimationFrame(tick);
       const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
       last = now;
-      if (playing && inView && !document.hidden) {
-        timeRef.current = (timeRef.current + dt) % TOTAL;
-        if (now - lastSync > 90) {
-          lastSync = now;
-          setTime(timeRef.current);
-        }
+      timeRef.current = (timeRef.current + dt) % TOTAL;
+      if (now - lastSync > 90) {
+        lastSync = now;
+        setTime(timeRef.current);
       }
       const frame = Math.floor(timeRef.current * FPS);
-      if (frame !== lastFrameRef.current || dirtyRef.current) {
-        dirtyRef.current = false;
+      if (frame !== lastFrameRef.current) {
         lastFrameRef.current = frame;
         paint(timeRef.current, frame);
       }
     };
     raf = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(raf);
-  }, [playing, inView, paint]);
+  }, [playing, inView, hidden, paint]);
 
   const chapterIndex = chapterAt(time);
   const chapter = CHAPTERS[chapterIndex];
@@ -697,13 +704,20 @@ export function HeroCinema() {
     <div className="cinema" ref={rootRef} data-chapter={chapter.id} data-playing={playing}>
       <div className="cinema__strip cinema__strip--top" aria-hidden="true" />
       <div className="cinema__frame">
-        <div className="cinema__screen" ref={boxRef} role="group" aria-label="OpenFilm 概念预告片">
+        <div
+          className="cinema__screen"
+          ref={boxRef}
+          role="group"
+          aria-label="OpenFilm 概念预告片，点击画面播放或暂停"
+          onClick={togglePlay}
+        >
           <canvas ref={canvasRef} className="cinema__canvas" aria-hidden="true" />
           <div className="cinema__grain" aria-hidden="true" />
           <div className="cinema__vignette" aria-hidden="true" />
 
           <div className="cinema__hud cinema__hud--tl" aria-hidden="true">
-            <i /> OPENFILM · REEL 01
+            <i className={playing ? undefined : "is-paused"} />{" "}
+            {playing ? "OPENFILM · REEL 01" : "OPENFILM · PAUSED"}
           </div>
           <div className="cinema__hud cinema__hud--tr" aria-hidden="true">
             {chapter.code} · {chapter.zh}
@@ -775,6 +789,13 @@ export function HeroCinema() {
             </div>
           )}
 
+          {!playing && (
+            <div className="cinema__paused-hint" aria-hidden="true">
+              <PlayPauseGlyph playing={false} />
+              <span>已暂停 · 点击继续</span>
+            </div>
+          )}
+
           {chapter.subtitle && (
             <p className="cinema__subtitle" aria-live="off">
               {chapter.subtitle}
@@ -806,12 +827,14 @@ export function HeroCinema() {
               className={`cinema__chapter${index === chapterIndex ? " is-active" : ""}`}
               onClick={() => jumpTo(index)}
               onKeyDown={(event) => {
-                if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+                let next = -1;
+                if (event.key === "ArrowRight") next = (index + 1) % CHAPTERS.length;
+                else if (event.key === "ArrowLeft")
+                  next = (index - 1 + CHAPTERS.length) % CHAPTERS.length;
+                else if (event.key === "Home") next = 0;
+                else if (event.key === "End") next = CHAPTERS.length - 1;
+                if (next < 0) return;
                 event.preventDefault();
-                const next =
-                  event.key === "ArrowRight"
-                    ? (index + 1) % CHAPTERS.length
-                    : (index - 1 + CHAPTERS.length) % CHAPTERS.length;
                 jumpTo(next);
                 const parent = event.currentTarget.parentElement;
                 parent?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();

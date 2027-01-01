@@ -26,11 +26,21 @@ export function useMediaQuery(query: string) {
 
 /** Adds data-in-view so off-screen animations can pause; keeps initial state visible for reduced motion. */
 export function useInView<T extends HTMLElement>(
-  options: { threshold?: number; rootMargin?: string; once?: boolean } = {},
+  options: {
+    threshold?: number;
+    rootMargin?: string;
+    once?: boolean;
+    initialInView?: boolean;
+  } = {},
 ): [RefObject<T | null>, boolean] {
-  const { threshold = 0.15, rootMargin = "0px 0px -8% 0px", once = false } = options;
+  const {
+    threshold = 0.15,
+    rootMargin = "0px 0px -8% 0px",
+    once = false,
+    initialInView = true,
+  } = options;
   const ref = useRef<T | null>(null);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(initialInView);
 
   useEffect(() => {
     const node = ref.current;
@@ -47,6 +57,20 @@ export function useInView<T extends HTMLElement>(
   }, [threshold, rootMargin, once]);
 
   return [ref, inView];
+}
+
+/** Tracks whether the browser tab is hidden via the Page Visibility API. */
+export function useDocumentHidden() {
+  const [hidden, setHidden] = useState(() =>
+    typeof document !== "undefined" ? document.hidden : false,
+  );
+  useEffect(() => {
+    const update = () => setHidden(document.hidden);
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+  return hidden;
 }
 
 /** Scroll progress 0..1, updated in rAF; writes a CSS variable on <html> for transform-only progress bars. */
@@ -73,13 +97,29 @@ export function useDocumentScrollProgress() {
   }, []);
 }
 
-/** Tracks which landing section owns the middle of the viewport. */
-export function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState(ids[0] ?? "");
+/** Tracks which landing section owns the middle of the viewport; clears near the hero top. */
+export function useActiveSection(ids: string[], enabled = true) {
+  const [active, setActive] = useState("");
   useEffect(() => {
+    if (!enabled) {
+      setActive("");
+      return;
+    }
     if (typeof IntersectionObserver === "undefined") return;
+    let frame = 0;
+    const clearIfTop = () => {
+      frame = 0;
+      if (window.scrollY < 260) setActive("");
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(clearIfTop);
+    };
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 260) {
+          setActive("");
+          return;
+        }
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -91,8 +131,14 @@ export function useActiveSection(ids: string[]) {
       const node = document.getElementById(id);
       if (node) observer.observe(node);
     }
-    return () => observer.disconnect();
-  }, [ids]);
+    clearIfTop();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [ids, enabled]);
   return active;
 }
 

@@ -34,14 +34,19 @@ export function CopyButton({
   };
 
   return (
-    <button
-      type="button"
-      className={`copy-btn${state === "copied" ? " is-copied" : ""}${className ? ` ${className}` : ""}`}
-      onClick={handleCopy}
-      aria-label={ariaLabel ?? `${label}：${text}`}
-    >
-      {state === "copied" ? "已复制" : state === "error" ? "复制失败" : label}
-    </button>
+    <>
+      <button
+        type="button"
+        className={`copy-btn${state === "copied" ? " is-copied" : ""}${state === "error" ? " is-error" : ""}${className ? ` ${className}` : ""}`}
+        onClick={handleCopy}
+        aria-label={ariaLabel ?? `${label}：${text}`}
+      >
+        {state === "copied" ? "已复制" : state === "error" ? "复制失败" : label}
+      </button>
+      <span className="sr-only" aria-live="polite">
+        {state === "copied" ? "已复制" : state === "error" ? "复制失败" : ""}
+      </span>
+    </>
   );
 }
 

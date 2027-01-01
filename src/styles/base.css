@@ -6,35 +6,21 @@
 @font-face {
   font-family: "OpenFilm Sans SC";
   src: url("../assets/fonts/openfilm-sans-sc-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "OpenFilm Sans SC";
-  src: url("../assets/fonts/openfilm-sans-sc-500.woff2") format("woff2");
-  font-weight: 500;
+  font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "OpenFilm Sans SC";
   src: url("../assets/fonts/openfilm-sans-sc-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "OpenFilm Serif SC";
-  src: url("../assets/fonts/openfilm-serif-sc-600.woff2") format("woff2");
-  font-weight: 600;
+  font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "OpenFilm Serif SC";
   src: url("../assets/fonts/openfilm-serif-sc-900.woff2") format("woff2");
-  font-weight: 900;
+  font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
@@ -484,6 +470,12 @@ button:disabled {
   border-color: var(--signal);
   background: rgba(231, 168, 78, 0.14);
   color: var(--signal-bright);
+}
+
+.copy-btn.is-error {
+  border-color: var(--ember-bright);
+  background: rgba(226, 65, 31, 0.14);
+  color: #ffb09c;
 }
 
 .copy-command {

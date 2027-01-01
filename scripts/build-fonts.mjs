@@ -51,20 +51,16 @@ const manifest =
 
 const faces = [
   { family: "sans", weight: 400, file: "NotoSansCJK-Regular.ttc" },
-  { family: "sans", weight: 500, file: "NotoSansCJK-Medium.ttc" },
   { family: "sans", weight: 700, file: "NotoSansCJK-Bold.ttc" },
-  { family: "serif", weight: 600, file: "NotoSerifCJK-SemiBold.ttc" },
   { family: "serif", weight: 900, file: "NotoSerifCJK-Black.ttc" },
 ];
 
 const FALLBACK_FONTS = {
   sans: {
     400: "NotoSansCJK-Regular.ttc",
-    500: "NotoSansCJK-Regular.ttc",
     700: "NotoSansCJK-Bold.ttc",
   },
   serif: {
-    600: "NotoSerifCJK-Bold.ttc",
     900: "NotoSerifCJK-Bold.ttc",
   },
 };

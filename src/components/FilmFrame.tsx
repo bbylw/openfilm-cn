@@ -572,6 +572,9 @@ export function FilmFrame({
   label = "影片预览",
 }: FilmFrameProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const sizeRef = useRef({ width: 0, height: 0 });
+  const drawStateRef = useRef({ t, split });
+  drawStateRef.current = { t, split };
   const scene = sceneAt(t);
   const sceneMeta = SCENES[scene];
 
@@ -582,32 +585,53 @@ export function FilmFrame({
     if (!ctx) return;
 
     let disposed = false;
-    const paint = () => {
+    const measureAndPaint = () => {
       if (disposed || !canvasRef.current) return;
       const rect = canvasRef.current.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       const cssWidth = Math.max(320, rect.width || 960);
       const width = Math.min(1920, Math.round(cssWidth * dpr));
       const height = Math.round((width * 9) / 16);
+      sizeRef.current = { width, height };
       if (canvasRef.current.width !== width || canvasRef.current.height !== height) {
         canvasRef.current.width = width;
         canvasRef.current.height = height;
       }
-      drawFilm(ctx, width, height, t, split);
+      drawFilm(ctx, width, height, drawStateRef.current.t, drawStateRef.current.split);
     };
 
-    paint();
-    const onResize = () => window.requestAnimationFrame(paint);
-    window.addEventListener("resize", onResize);
+    measureAndPaint();
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(() => measureAndPaint());
+      observer.observe(canvas);
+    } else {
+      window.addEventListener("resize", measureAndPaint);
+    }
     let alive = true;
     document.fonts?.ready.then(() => {
-      if (alive) paint();
+      if (alive) {
+        const { width, height } = sizeRef.current;
+        if (width && height) {
+          drawFilm(ctx, width, height, drawStateRef.current.t, drawStateRef.current.split);
+        }
+      }
     });
     return () => {
       alive = false;
       disposed = true;
-      window.removeEventListener("resize", onResize);
+      if (observer) observer.disconnect();
+      else window.removeEventListener("resize", measureAndPaint);
     };
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const { width, height } = sizeRef.current;
+    if (!canvas || !width || !height) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    drawFilm(ctx, width, height, t, split);
   }, [t, split]);
 
   const lines = splitTitleLines(title);
