@@ -75,6 +75,7 @@ export function navigate(to: string, options: { replace?: boolean } = {}) {
   const current = window.location.pathname + window.location.search + window.location.hash;
   if (next === current) {
     window.dispatchEvent(new Event(NAV_EVENT));
+    scrollToHash(url.hash, "instant");
     return;
   }
   if (options.replace) window.history.replaceState(null, "", next);
