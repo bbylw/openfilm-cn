@@ -1,5 +1,7 @@
 import { BrandMark } from "./Brand";
+import { ArrowUpGlyph } from "./Glyphs";
 import { Link } from "../lib/router";
+import { prefetchDocs } from "../lib/prefetch";
 
 const COLUMNS = [
   {
@@ -67,7 +69,13 @@ export function SiteFooter() {
                 {column.links.map((link) =>
                   "to" in link ? (
                     <li key={link.label}>
-                      <Link to={link.to}>{link.label}</Link>
+                      <Link
+                        to={link.to}
+                        onPointerEnter={link.to.startsWith("/docs") ? prefetchDocs : undefined}
+                        onFocus={link.to.startsWith("/docs") ? prefetchDocs : undefined}
+                      >
+                        {link.label}
+                      </Link>
                     </li>
                   ) : (
                     <li key={link.label}>
@@ -85,10 +93,13 @@ export function SiteFooter() {
         <div className="credits__word" aria-hidden="true" />
 
         <div className="credits__bottom">
-          <span>© {new Date().getFullYear()} OpenFilm 贡献者 · MIT 许可证</span>
+          <span className="credits__copy">
+            © {new Date().getFullYear()} OpenFilm 贡献者 · MIT 许可证
+          </span>
           <span className="credits__build">A FILM BY YOUR CODING AGENT · 24 FPS</span>
           <Link to="/#top" className="credits__top-link">
-            回到开头
+            <span>回到开头</span>
+            <ArrowUpGlyph size={14} />
           </Link>
         </div>
       </div>

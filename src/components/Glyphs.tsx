@@ -285,3 +285,11 @@ export function FolderGlyph({ size = 20, className }: IconProps) {
     </LineIcon>
   );
 }
+
+export function ArrowUpGlyph({ size = 16, className }: IconProps) {
+  return (
+    <LineIcon size={size} className={className} strokeWidth={1.75}>
+      <path d="M12 19V5.5M6.5 11 12 5.5 17.5 11" />
+    </LineIcon>
+  );
+}
